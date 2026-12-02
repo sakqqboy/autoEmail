@@ -1,0 +1,1127 @@
+<title>Attendance Mail Sender Blueprint</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Spectral:ital,wght@0,500;0,600;1,500&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Sans+Thai:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+
+<style>
+  :root {
+    --paper:       #F2F5F9;
+    --surface:     #FFFFFF;
+    --surface-2:   #E8EEF6;
+    --ink:         #10192A;
+    --ink-2:       #3B475B;
+    --ink-3:       #667287;
+    --rule:        #DCE3ED;
+    --rule-strong: #BFC9D9;
+    --navy:        #0E2A47;
+    --gold:        #8F6A1C;
+    --gold-bright: #C09328;
+    --gold-wash:   #F7F0DC;
+    --orange:      #B8540A;
+    --orange-wash: #FBEDE1;
+    --danger:      #A72219;
+    --danger-wash: #FBE9E6;
+    --warn:        #7E5310;
+    --warn-wash:   #F8F0DC;
+    --calm:        #29527A;
+    --calm-wash:   #E6EDF6;
+    --ok:          #1C6446;
+    --ok-wash:     #E2F0E9;
+
+    --f-display: "Spectral", Georgia, "Times New Roman", serif;
+    --f-body: "IBM Plex Sans", "IBM Plex Sans Thai", "Segoe UI", Tahoma, sans-serif;
+    --f-thai: "IBM Plex Sans Thai", "IBM Plex Sans", Tahoma, sans-serif;
+    --f-mono: "IBM Plex Mono", "Cascadia Mono", Consolas, monospace;
+
+    --measure: 68ch;
+    --shell: 1360px;
+  }
+
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --paper:       #08111C;
+      --surface:     #0E1B2B;
+      --surface-2:   #152537;
+      --ink:         #E7EDF6;
+      --ink-2:       #B4C0D1;
+      --ink-3:       #8391A6;
+      --rule:        #22344B;
+      --rule-strong: #33485F;
+      --navy:        #16324F;
+      --gold:        #DCB55E;
+      --gold-bright: #F0CE80;
+      --gold-wash:   #221B0C;
+      --orange:      #FF9E55;
+      --orange-wash: #2A1608;
+      --danger:      #F08B81;
+      --danger-wash: #2D1310;
+      --warn:        #DFB159;
+      --warn-wash:   #271E0D;
+      --calm:        #93B9DB;
+      --calm-wash:   #12243A;
+      --ok:          #6CC79A;
+      --ok-wash:     #0D2A1D;
+    }
+  }
+
+  :root[data-theme="dark"] {
+    --paper:       #08111C;
+    --surface:     #0E1B2B;
+    --surface-2:   #152537;
+    --ink:         #E7EDF6;
+    --ink-2:       #B4C0D1;
+    --ink-3:       #8391A6;
+    --rule:        #22344B;
+    --rule-strong: #33485F;
+    --navy:        #16324F;
+    --gold:        #DCB55E;
+    --gold-bright: #F0CE80;
+    --gold-wash:   #221B0C;
+    --orange:      #FF9E55;
+    --orange-wash: #2A1608;
+    --danger:      #F08B81;
+    --danger-wash: #2D1310;
+    --warn:        #DFB159;
+    --warn-wash:   #271E0D;
+    --calm:        #93B9DB;
+    --calm-wash:   #12243A;
+    --ok:          #6CC79A;
+    --ok-wash:     #0D2A1D;
+  }
+
+  * { box-sizing: border-box; }
+
+  body {
+    margin: 0;
+    background: var(--paper);
+    color: var(--ink);
+    font-family: var(--f-body);
+    font-size: 16px;
+    line-height: 1.65;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  .shell {
+    max-width: var(--shell);
+    margin: 0 auto;
+    padding: 0 28px 120px;
+  }
+
+  /* ---------- masthead ---------- */
+
+  .masthead {
+    border-bottom: 1px solid var(--rule);
+    padding: 64px 0 40px;
+    display: grid;
+    gap: 22px;
+  }
+  .eyebrow {
+    font-family: var(--f-mono);
+    font-size: 11.5px;
+    font-weight: 500;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--gold);
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+  .eyebrow::after {
+    content: "";
+    flex: 1;
+    height: 1px;
+    background: linear-gradient(to right, var(--gold-bright), transparent);
+    opacity: 0.5;
+  }
+  h1 {
+    font-family: var(--f-display);
+    font-weight: 600;
+    font-size: clamp(2.4rem, 5.2vw, 3.9rem);
+    line-height: 1.06;
+    letter-spacing: -0.018em;
+    margin: 0;
+    text-wrap: balance;
+    max-width: 20ch;
+  }
+  .standfirst {
+    font-family: var(--f-display);
+    font-style: italic;
+    font-size: clamp(1.05rem, 2vw, 1.28rem);
+    line-height: 1.55;
+    color: var(--ink-2);
+    max-width: 58ch;
+    margin: 0;
+  }
+  .meta-strip {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px 28px;
+    font-family: var(--f-mono);
+    font-size: 12px;
+    color: var(--ink-3);
+    padding-top: 6px;
+  }
+  .meta-strip b {
+    color: var(--ink-2);
+    font-weight: 500;
+  }
+
+  /* ---------- layout ---------- */
+
+  .body-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 0;
+  }
+  @media (min-width: 1080px) {
+    .body-grid {
+      grid-template-columns: 214px minmax(0, 1fr);
+      gap: 56px;
+      align-items: start;
+    }
+  }
+
+  nav.toc { display: none; }
+  @media (min-width: 1080px) {
+    nav.toc {
+      display: block;
+      position: sticky;
+      top: 32px;
+      padding-top: 56px;
+      font-size: 13px;
+      line-height: 1.45;
+    }
+    nav.toc ol {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: grid;
+      gap: 9px;
+      border-left: 1px solid var(--rule);
+    }
+    nav.toc a {
+      display: grid;
+      grid-template-columns: 2.2em 1fr;
+      gap: 4px;
+      color: var(--ink-3);
+      text-decoration: none;
+      padding: 2px 0 2px 14px;
+      margin-left: -1px;
+      border-left: 2px solid transparent;
+    }
+    nav.toc a:hover { color: var(--ink); border-left-color: var(--gold-bright); }
+    nav.toc a:focus-visible { outline: 2px solid var(--gold-bright); outline-offset: 2px; }
+    nav.toc .n { font-family: var(--f-mono); font-size: 11px; color: var(--gold); }
+  }
+
+  main { min-width: 0; padding-top: 8px; }
+
+  section { padding-top: 60px; scroll-margin-top: 24px; }
+
+  h2 {
+    font-family: var(--f-display);
+    font-weight: 600;
+    font-size: clamp(1.5rem, 3vw, 1.95rem);
+    line-height: 1.18;
+    letter-spacing: -0.012em;
+    margin: 0 0 6px;
+    text-wrap: balance;
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: 16px;
+    align-items: baseline;
+  }
+  h2 .n {
+    font-family: var(--f-mono);
+    font-size: 0.72rem;
+    font-weight: 500;
+    color: var(--gold);
+    letter-spacing: 0.08em;
+  }
+  .h2-rule {
+    height: 2px;
+    background: var(--gold-bright);
+    width: 46px;
+    margin: 14px 0 24px;
+    opacity: 0.75;
+  }
+  h3 {
+    font-family: var(--f-body);
+    font-weight: 600;
+    font-size: 1.02rem;
+    letter-spacing: -0.005em;
+    margin: 34px 0 10px;
+    color: var(--ink);
+  }
+  h4 {
+    font-family: var(--f-mono);
+    font-weight: 500;
+    font-size: 11.5px;
+    letter-spacing: 0.13em;
+    text-transform: uppercase;
+    color: var(--ink-3);
+    margin: 26px 0 10px;
+  }
+
+  p, ul, ol { max-width: var(--measure); }
+  p { margin: 0 0 15px; }
+  ul, ol { margin: 0 0 15px; padding-left: 1.15em; }
+  li { margin-bottom: 7px; }
+  li::marker { color: var(--ink-3); }
+
+  strong { font-weight: 600; }
+  em.lede { font-style: normal; font-weight: 600; color: var(--ink); }
+
+  code {
+    font-family: var(--f-mono);
+    font-size: 0.855em;
+    background: var(--surface-2);
+    border-radius: 3px;
+    padding: 0.12em 0.38em;
+    color: var(--ink);
+    word-break: break-word;
+  }
+  .th { font-family: var(--f-thai); }
+
+  a { color: var(--calm); text-decoration-thickness: 1px; text-underline-offset: 2px; }
+  a:focus-visible { outline: 2px solid var(--gold-bright); outline-offset: 2px; border-radius: 2px; }
+
+  /* ---------- blocks ---------- */
+
+  .scroll-x { overflow-x: auto; margin: 18px 0 24px; }
+
+  table {
+    border-collapse: collapse;
+    width: 100%;
+    min-width: 560px;
+    font-size: 14px;
+    font-variant-numeric: tabular-nums;
+  }
+  caption {
+    text-align: left;
+    font-family: var(--f-mono);
+    font-size: 11.5px;
+    letter-spacing: 0.11em;
+    text-transform: uppercase;
+    color: var(--ink-3);
+    padding-bottom: 9px;
+  }
+  th {
+    text-align: left;
+    font-weight: 600;
+    font-size: 11.5px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--ink-3);
+    border-bottom: 1px solid var(--rule-strong);
+    padding: 0 16px 8px 0;
+    vertical-align: bottom;
+  }
+  td {
+    padding: 11px 16px 11px 0;
+    border-bottom: 1px solid var(--rule);
+    vertical-align: top;
+    color: var(--ink-2);
+  }
+  td:first-child { color: var(--ink); }
+  tbody tr:last-child td { border-bottom: 1px solid var(--rule-strong); }
+  td code { font-size: 0.8rem; background: none; padding: 0; }
+
+  pre {
+    font-family: var(--f-mono);
+    font-size: 12.6px;
+    line-height: 1.72;
+    background: var(--surface);
+    border: 1px solid var(--rule);
+    border-left: 3px solid var(--gold-bright);
+    border-radius: 0 6px 6px 0;
+    padding: 18px 20px;
+    margin: 18px 0 24px;
+    overflow-x: auto;
+    color: var(--ink-2);
+    tab-size: 2;
+  }
+  pre b { color: var(--ink); font-weight: 500; }
+  pre i { color: var(--ink-3); font-style: normal; }
+  pre u { color: var(--gold); text-decoration: none; }
+
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--rule);
+    border-radius: 8px;
+    padding: 22px 24px;
+    margin: 18px 0 24px;
+  }
+  .card > :last-child { margin-bottom: 0; }
+  .card p, .card ul, .card ol { max-width: none; }
+
+  .callout {
+    background: var(--surface);
+    border: 1px solid var(--rule);
+    border-top: 3px solid var(--danger);
+    border-radius: 0 0 8px 8px;
+    padding: 22px 24px;
+    margin: 22px 0 26px;
+  }
+  .callout > :last-child { margin-bottom: 0; }
+  .callout h4 { margin-top: 0; color: var(--danger); }
+  .callout p, .callout ol, .callout ul { max-width: none; }
+
+  .grid-2 {
+    display: grid;
+    gap: 16px;
+    margin: 18px 0 24px;
+  }
+  @media (min-width: 720px) { .grid-2 { grid-template-columns: 1fr 1fr; } }
+
+  .chip {
+    display: inline-block;
+    font-family: var(--f-mono);
+    font-size: 10.5px;
+    font-weight: 500;
+    letter-spacing: 0.07em;
+    text-transform: uppercase;
+    padding: 3px 8px;
+    border-radius: 3px;
+    white-space: nowrap;
+  }
+  .chip.blocker { background: var(--danger-wash); color: var(--danger); }
+  .chip.high    { background: var(--warn-wash);   color: var(--warn); }
+  .chip.med     { background: var(--calm-wash);   color: var(--calm); }
+  .chip.low     { background: var(--surface-2);   color: var(--ink-3); }
+  .chip.ok      { background: var(--ok-wash);     color: var(--ok); }
+  .chip.gold    { background: var(--gold-wash);   color: var(--gold); }
+
+  /* decision card */
+  .decision {
+    display: grid;
+    gap: 4px;
+    background: var(--surface);
+    border: 1px solid var(--rule);
+    border-radius: 8px;
+    padding: 20px 22px;
+  }
+  .decision .pick {
+    font-family: var(--f-body);
+    font-weight: 600;
+    font-size: 1.02rem;
+    color: var(--ink);
+  }
+  .decision .role {
+    font-family: var(--f-mono);
+    font-size: 11px;
+    letter-spacing: 0.11em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 3px;
+  }
+  .decision p { font-size: 14px; color: var(--ink-2); margin: 6px 0 0; }
+  .decision .alt {
+    font-size: 13px;
+    color: var(--ink-3);
+    margin-top: 10px;
+    padding-top: 10px;
+    border-top: 1px solid var(--rule);
+  }
+
+  /* pipeline */
+  .flow {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    align-items: stretch;
+    margin: 20px 0 26px;
+  }
+  .flow .step {
+    background: var(--surface);
+    border: 1px solid var(--rule);
+    border-radius: 6px;
+    padding: 10px 14px;
+    font-size: 13px;
+    display: grid;
+    gap: 2px;
+    min-width: 118px;
+    flex: 1 1 118px;
+  }
+  .flow .step .k {
+    font-family: var(--f-mono);
+    font-size: 10px;
+    letter-spacing: 0.1em;
+    color: var(--gold);
+  }
+  .flow .step .v { color: var(--ink); font-weight: 500; line-height: 1.3; }
+  .flow .arrow {
+    align-self: center;
+    color: var(--rule-strong);
+    font-size: 15px;
+    padding: 0 1px;
+  }
+
+  /* Q list */
+  ol.questions { counter-reset: q; list-style: none; padding: 0; max-width: none; }
+  ol.questions > li {
+    counter-increment: q;
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: 16px;
+    padding: 16px 0;
+    border-bottom: 1px solid var(--rule);
+    margin: 0;
+  }
+  ol.questions > li::before {
+    content: "Q" counter(q);
+    font-family: var(--f-mono);
+    font-size: 12px;
+    font-weight: 500;
+    color: var(--gold);
+    padding-top: 2px;
+  }
+  ol.questions .q { font-weight: 600; color: var(--ink); display: block; margin-bottom: 2px; }
+  ol.questions .a { font-size: 14px; color: var(--ink-2); }
+
+  footer.end {
+    margin-top: 84px;
+    padding-top: 26px;
+    border-top: 1px solid var(--rule);
+    font-family: var(--f-mono);
+    font-size: 12px;
+    color: var(--ink-3);
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px 26px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    * { animation: none !important; transition: none !important; }
+  }
+</style>
+
+<div class="shell">
+
+  <header class="masthead">
+    <div class="eyebrow">Phase 1 · Requirements &amp; Architecture</div>
+    <h1>Attendance Mail Sender</h1>
+    <p class="standfirst">A Windows desktop utility that matches each employee to their attendance PDF and sends it, one email at a time, through the company mail server.</p>
+    <div class="meta-strip">
+      <span><b>Status</b> Awaiting approval</span>
+      <span><b>Date</b> 21 August 2026</span>
+      <span><b>Scope</b> No coding yet</span>
+      <span><b>Blockers</b> 1 (SMTP access)</span>
+    </div>
+  </header>
+
+  <div class="body-grid">
+
+    <nav class="toc" aria-label="Contents">
+      <ol>
+        <li><a href="#s1"><span class="n">01</span><span>What I inspected</span></a></li>
+        <li><a href="#s2"><span class="n">02</span><span>Where the brief meets reality</span></a></li>
+        <li><a href="#s3"><span class="n">03</span><span>Questions for you</span></a></li>
+        <li><a href="#s4"><span class="n">04</span><span>Technology stack</span></a></li>
+        <li><a href="#s5"><span class="n">05</span><span>Architecture</span></a></li>
+        <li><a href="#s6"><span class="n">06</span><span>Filename parsing</span></a></li>
+        <li><a href="#s7"><span class="n">07</span><span>Matching engine</span></a></li>
+        <li><a href="#s8"><span class="n">08</span><span>Attendance period</span></a></li>
+        <li><a href="#s9"><span class="n">09</span><span>Email composition</span></a></li>
+        <li><a href="#s10"><span class="n">10</span><span>Sending &amp; errors</span></a></li>
+        <li><a href="#s11"><span class="n">11</span><span>Project structure</span></a></li>
+        <li><a href="#s12"><span class="n">12</span><span>Risks</span></a></li>
+        <li><a href="#s13"><span class="n">13</span><span>On approval</span></a></li>
+      </ol>
+    </nav>
+
+    <main>
+
+      <!-- ============================================ 01 -->
+      <section id="s1">
+        <h2><span class="n">01</span><span>What I inspected</span></h2>
+        <div class="h2-rule"></div>
+
+        <p>Before proposing anything I read every file in the project folder. Three of them changed the design materially, so the findings come first.</p>
+
+        <div class="scroll-x">
+          <table>
+            <caption>Files present in the project</caption>
+            <thead>
+              <tr><th style="width:34%">File</th><th style="width:22%">What it actually is</th><th>Bearing on the build</th></tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><code>template/HR-Attendance_Lalmisa.xml</code><br><code>template/HR-Attendance_Janissata.xml</code></td>
+                <td>eM Client <em>settings</em> export, <code>format-version 15</code> — a <strong>signature</strong>, not an email template</td>
+                <td>Defines the whole email-composition approach. See <a href="#s2">§02</a> and <a href="#s9">§09</a>.</td>
+              </tr>
+              <tr>
+                <td><code>template/generate.py</code></td>
+                <td>The script that produced the XML files</td>
+                <td>Gives us stable structural markers to inject the body into, and the exact palette. Also confirms sender details.</td>
+              </tr>
+              <tr>
+                <td><code>template/README-import-guide-TH.md</code></td>
+                <td>Thai usage guide</td>
+                <td>States outright: <span class="th">"แนบไฟล์ตารางการเข้างานจริงด้วยปุ่มคลิป"</span> — attachments are manual today. That manual step is what this app replaces.</td>
+              </tr>
+              <tr>
+                <td><code>template/*.bat</code>, <code>*.zip</code>, <code>*_preview.html</code></td>
+                <td>Importers, archive, design preview</td>
+                <td>Not consumed by the app. The preview HTML is our visual reference for verifying rendered output.</td>
+              </tr>
+              <tr>
+                <td>Employee list (.xlsx/.csv)</td>
+                <td><strong>Not supplied</strong></td>
+                <td>See <a href="#s3">Q7</a>.</td>
+              </tr>
+              <tr>
+                <td>Sample attendance PDFs</td>
+                <td><strong>Not supplied</strong></td>
+                <td>See <a href="#s3">Q7</a>.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h4>Toolchain available on this machine</h4>
+        <p>Node <code>v24.18.0</code>, npm <code>11.16.0</code>, Python <code>3.11.9</code>. No .NET SDK. That availability informs the stack choice in <a href="#s4">§04</a>.</p>
+      </section>
+
+      <!-- ============================================ 02 -->
+      <section id="s2">
+        <h2><span class="n">02</span><span>Where the brief meets reality</span></h2>
+        <div class="h2-rule"></div>
+
+        <p>The brief anticipated an XML email template with placeholders. What exists is something different, and the difference is worth being precise about because it drives three decisions.</p>
+
+        <h3>The XML is a signature, and it carries no subject and no placeholders</h3>
+
+        <p>I searched both files. There are no <code>{EmployeeName}</code>-style tokens — none at all — and no subject element anywhere:</p>
+
+        <pre>placeholders <b>{..}</b> found : <b>[]</b>
+subject tags           : <b>[]</b>
+top-level elements     : settings › format-version, crypted,
+                         signatures › signature › <b>UseFor</b>, <b>content</b></pre>
+
+        <p>The whole email lives HTML-escaped inside a single <code>&lt;content&gt;</code> element. Its body region is <em class="lede">deliberately empty</em>, fenced by two comment markers that <code>generate.py</code> writes on every run:</p>
+
+        <pre><i>&lt;!-- ============ BODY : intentionally empty (type here) ============ --&gt;</i>
+&lt;tr&gt;&lt;td style="padding:6px 28px 8px 28px; …"&gt;
+  <u>&lt;!-- ▼▼▼ พิมพ์ข้อความของคุณที่นี่ / Type your message here ▼▼▼ --&gt;</u>
+  &lt;div style="min-height:70px;"&gt;&amp;nbsp;&lt;/div&gt;
+  <u>&lt;!-- ▲▲▲ end body ▲▲▲ --&gt;</u>
+&lt;/td&gt;&lt;/tr&gt;</pre>
+
+        <p>Three consequences follow, and each one needs a decision from you:</p>
+
+        <ol>
+          <li><strong>The app must generate the subject itself.</strong> The XML contributes nothing to it. The brief supplies the exact wording, so this is straightforward — but it means the subject rule lives in our code, not in the template. Covered in <a href="#s8">§08</a>.</li>
+          <li><strong>The app must supply the body text.</strong> The template leaves a blank slot on purpose because a human types into it in eM Client. Nobody will be typing here, so <em class="lede">we need to know what the body should say</em>. This is <a href="#s3">Q3</a> and it blocks Phase 6.</li>
+          <li><strong>The email is not personalised beyond the attachment.</strong> The template has no employee-name field. Every recipient gets an identical HTML shell with a different PDF attached. That is a legitimate design — it is how the template was built — but it is worth confirming rather than assuming, since the brief's placeholder list implied otherwise.</li>
+        </ol>
+
+        <h3>There are two sender identities, not one</h3>
+
+        <p>Lalmisa and Janissata each have their own signature XML, differing only in name, mobile number, and UID. The app therefore needs a <strong>sender profile</strong> concept: pick who is sending, and the matching signature XML plus the matching <code>From</code> address follow.</p>
+
+        <div class="card">
+          <h4 style="margin-top:0">New capability — justified per §3 of the brief</h4>
+          <p>The brief asks me to explain any addition before implementing it. This is one: a one-time <strong>sender profile</strong> selection on the Settings screen. It is not a user-management feature — there is no login, no roles, no permissions. It is a dropdown with two entries, because two signature files exist and the app cannot guess which one to use.</p>
+        </div>
+
+        <h3>The subject line's hyphen looks misplaced</h3>
+
+        <p>The brief specifies this exact string:</p>
+
+        <pre class="th">บันทึกเวลาการเข้า - งานประจำเดือนกรกฎาคม 2569</pre>
+
+        <p>Read literally that breaks the compound word <span class="th">เข้างาน</span> across the hyphen. The natural phrasing would put the hyphen one word later:</p>
+
+        <pre class="th">บันทึกเวลาการเข้างาน - ประจำเดือนกรกฎาคม 2569</pre>
+
+        <p>I will implement whichever you confirm — the subject is a single format string in config either way, so the cost of changing it later is zero. I am raising it now because 70 employees will read it. See <a href="#s3">Q4</a>.</p>
+      </section>
+
+      <!-- ============================================ 03 -->
+      <section id="s3">
+        <h2><span class="n">03</span><span>Questions for you</span></h2>
+        <div class="h2-rule"></div>
+
+        <div class="callout">
+          <h4>One true blocker</h4>
+          <p><strong>Q1 is the only question that can stop the project.</strong> Everything else can be built against a reasonable default and adjusted. If the company mail server will not accept SMTP authentication from a third-party application, the entire premise of "standalone app + company SMTP" fails and we need a different integration. Please raise Q1 with IT first; the rest can be answered in parallel and none of them block Phase 2.</p>
+        </div>
+
+        <ol class="questions">
+          <li>
+            <span class="q">What are the SMTP details, and is SMTP AUTH actually enabled for the sending mailbox? <span class="chip blocker">Blocker</span></span>
+            <span class="a">I need host, port, encryption (STARTTLS vs implicit TLS), and the authentication method. The specific worry: if these mailboxes are on <strong>Microsoft 365</strong>, Microsoft disables SMTP AUTH by default on new tenants, and IT must enable it per mailbox — or we integrate via the Graph API instead. eM Client working today does <em>not</em> prove SMTP AUTH is available, because eM Client may be using Exchange/EWS or OAuth rather than plain SMTP. Please ask IT to confirm explicitly.</span>
+          </li>
+          <li>
+            <span class="q">Which mailbox sends the emails?</span>
+            <span class="a">Lalmisa's, Janissata's, a shared HR mailbox, or should the app let the operator choose at send time? This also determines whether the sending account needs "send as" permission on another address.</span>
+          </li>
+          <li>
+            <span class="q">What should the email body say? <span class="chip high">Blocks Phase 6</span></span>
+            <span class="a">The template body is intentionally blank. Please give me the Thai (and English, if bilingual) text you want in it. My proposal, if you'd like one: store a default body in config and show it on the Review screen, editable before a run, so HR can adjust the wording without it becoming a template editor.</span>
+          </li>
+          <li>
+            <span class="q">Confirm the subject wording — is the hyphen where you want it?</span>
+            <span class="a">Per <a href="#s2">§02</a>: <span class="th">บันทึกเวลาการเข้า - งานประจำเดือน…</span> as written, or <span class="th">บันทึกเวลาการเข้างาน - ประจำเดือน…</span>?</span>
+          </li>
+          <li>
+            <span class="q">Is the reporting month always the month of the period's <em>start</em> date?</span>
+            <span class="a">That rule turns 2026-07-21 → 2026-08-20 into <span class="th">กรกฎาคม 2569</span>, matching your example, and it handles the year rollover (2026-12-21 → 2027-01-20 becomes <span class="th">ธันวาคม 2569</span>) without a special case. See <a href="#s8">§08</a>.</span>
+          </li>
+          <li>
+            <span class="q">Should a name mismatch hard-block sending?</span>
+            <span class="a">My recommendation is yes, no override. If the ID matches but the name does not, something is wrong with the data and sending the wrong person's attendance record is a personal-data incident. HR fixes the source and re-runs.</span>
+          </li>
+          <li>
+            <span class="q">Can I get one real employee list and a handful of real PDF filenames? <span class="chip high">Blocks Phases 4–5</span></span>
+            <span class="a">Anonymised is fine — I mainly need the true column headers, the real ID format, and genuine filenames with real Thai nicknames. The PDFs can be empty files; only the names matter. Testing the matching engine against invented data is how mismatches slip through to production.</span>
+          </li>
+          <li>
+            <span class="q">Is the PDF folder flat, or does it have subfolders?</span>
+            <span class="a">I plan to scan the top level only, so that an <code>archive/</code> or <code>old/</code> subfolder cannot silently produce duplicate matches. Tell me if the files are nested.</span>
+          </li>
+          <li>
+            <span class="q">Are Employee IDs always plain numbers with no leading zeros?</span>
+            <span class="a">This matters because Excel converts <code>05002</code> to the number <code>5002</code>, and a matching key that changes shape on import produces silent misses. I will read IDs as text and warn on anything unusual, but knowing the real format lets me validate properly.</span>
+          </li>
+          <li>
+            <span class="q">Is a Windows code-signing certificate available?</span>
+            <span class="a">Without one, Windows SmartScreen will warn on first run of the installer — the same warning your README already mentions for the <code>.bat</code> files. Not a blocker, but worth knowing before Phase 13 so nobody is surprised.</span>
+          </li>
+        </ol>
+      </section>
+
+      <!-- ============================================ 04 -->
+      <section id="s4">
+        <h2><span class="n">04</span><span>Technology stack</span></h2>
+        <div class="h2-rule"></div>
+
+        <p>The constraints that decide this: a Windows desktop app with a genuinely polished corporate UI, HTML email with attachments over SMTP, XLSX and CSV parsing, Thai text throughout, no database, and business logic that must be unit-testable in isolation.</p>
+
+        <div class="grid-2">
+          <div class="decision">
+            <div class="role">Recommended</div>
+            <div class="pick">Electron + React + TypeScript</div>
+            <p>Built with electron-vite, packaged by electron-builder into an NSIS installer. Node is already on this machine, <code>nodemailer</code> is the most predictable sequential SMTP sender available anywhere, and Electron gives us the CSS control needed for the navy-and-gold design without fighting a native widget toolkit.</p>
+            <p class="alt"><strong>Also telling:</strong> the brief's own error examples — <code>ECONNRESET</code>, <code>ENOENT</code> — are Node error codes. The requirements were written with this runtime in mind.</p>
+          </div>
+          <div class="decision">
+            <div class="role">Considered, not chosen</div>
+            <div class="pick">Tauri, Python + PySide6, WPF</div>
+            <p><strong>Tauri</strong> produces a far smaller installer but needs a Rust toolchain and a WebView2 runtime, and moves email sending into Rust for no functional gain. <strong>PySide6</strong> makes the specified visual design hard work. <strong>WPF</strong> would be a fine choice, but no .NET SDK is installed here.</p>
+            <p class="alt"><strong>The honest cost of Electron:</strong> a roughly 90–120&nbsp;MB installer for what is a modest utility. For a single internal user on a company workstation, I judge that acceptable. Say so if you disagree and I will re-plan around Tauri.</p>
+          </div>
+        </div>
+
+        <h3>Runtime dependencies</h3>
+
+        <p>Nine, each earning its place. No UI component library — the components are hand-built on a token system, which is both smaller and the only way to hit the exact specified palette.</p>
+
+        <div class="scroll-x">
+          <table>
+            <caption>Dependency budget</caption>
+            <thead><tr><th style="width:30%">Package</th><th>Why it is here</th></tr></thead>
+            <tbody>
+              <tr><td><code>electron</code>, <code>react</code>, <code>react-dom</code></td><td>Application shell and UI runtime.</td></tr>
+              <tr><td><code>exceljs</code></td><td>Reads the employee <code>.xlsx</code> and writes the <code>.xlsx</code> report. One dependency covering both directions.</td></tr>
+              <tr><td><code>papaparse</code></td><td>CSV parsing that handles quoting, embedded commas, and BOM correctly. Hand-rolled CSV splitting breaks on the first quoted Thai name containing a comma.</td></tr>
+              <tr><td><code>fast-xml-parser</code></td><td>Reads the eM Client settings XML and un-escapes the <code>&lt;content&gt;</code> payload.</td></tr>
+              <tr><td><code>nodemailer</code></td><td>SMTP with attachments, UTF-8 headers, and a promise per message — which is what makes strict sequential sending easy to guarantee.</td></tr>
+              <tr><td><code>zustand</code></td><td>Session state for the renderer. About 1&nbsp;KB; avoids prop-drilling the run state through every screen.</td></tr>
+              <tr><td><code>lucide-react</code></td><td>Icons. The brief requires status to be conveyed by icon and text, never colour alone.</td></tr>
+              <tr><td><code>vitest</code> <span class="chip low">dev</span></td><td>Unit tests for the matching, period, template, and error-mapping modules.</td></tr>
+              <tr><td><code>electron-builder</code> <span class="chip low">dev</span></td><td>NSIS installer, icon, version stamping.</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h3>Credentials</h3>
+        <p>Nothing hard-coded, and no password written in plaintext. Host, port, sender profile, and username go in a JSON file under <code>app.getPath('userData')</code>. The password is encrypted with Electron's built-in <code>safeStorage</code>, which is backed by Windows DPAPI and tied to the Windows user account — so only the ciphertext is ever on disk, and no extra native dependency is needed.</p>
+      </section>
+
+      <!-- ============================================ 05 -->
+      <section id="s5">
+        <h2><span class="n">05</span><span>Architecture and data flow</span></h2>
+        <div class="h2-rule"></div>
+
+        <p>Three layers, with one rule that matters more than the rest: <em class="lede">the <code>core/</code> layer imports nothing from Electron.</em> It is plain TypeScript operating on plain data, which is what makes the matching engine and the email builder testable without launching an application.</p>
+
+        <div class="scroll-x">
+          <table>
+            <caption>Process boundaries</caption>
+            <thead><tr><th style="width:20%">Layer</th><th style="width:22%">Runs in</th><th>Responsibility</th></tr></thead>
+            <tbody>
+              <tr><td><strong>Renderer</strong></td><td>Chromium, sandboxed</td><td>React UI, screens, session state. No filesystem access, no Node APIs, no SMTP.</td></tr>
+              <tr><td><strong>Preload</strong></td><td>Bridge</td><td>A single typed API surface exposed through <code>contextBridge</code>. <code>contextIsolation</code> on, <code>nodeIntegration</code> off.</td></tr>
+              <tr><td><strong>Main</strong></td><td>Node</td><td>Native dialogs, file I/O, config, SMTP transport, and the run loop. Owns everything that touches the outside world.</td></tr>
+              <tr><td><strong><code>core/</code></strong></td><td>Imported by main</td><td>Pure logic: parsing, matching, period derivation, template composition, error mapping, report building. The SMTP transport is injected, so tests use a fake.</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h3>The run pipeline</h3>
+
+        <div class="flow">
+          <div class="step"><span class="k">01</span><span class="v">Import list</span></div><span class="arrow">→</span>
+          <div class="step"><span class="k">02</span><span class="v">Scan folder</span></div><span class="arrow">→</span>
+          <div class="step"><span class="k">03</span><span class="v">Parse filenames</span></div><span class="arrow">→</span>
+          <div class="step"><span class="k">04</span><span class="v">Match &amp; classify</span></div><span class="arrow">→</span>
+          <div class="step"><span class="k">05</span><span class="v">Review</span></div><span class="arrow">→</span>
+          <div class="step"><span class="k">06</span><span class="v">Send, one at a time</span></div><span class="arrow">→</span>
+          <div class="step"><span class="k">07</span><span class="v">Summary</span></div><span class="arrow">→</span>
+          <div class="step"><span class="k">08</span><span class="v">Save report</span></div>
+        </div>
+
+        <p>Steps 1 through 5 are pure and repeatable — the operator can re-scan as many times as they like. Step 6 is the only one with outside effects, and it is the only irreversible one, which is why the Review gate sits immediately before it.</p>
+
+        <h3>Progress reporting during a run</h3>
+
+        <p>The renderer calls <code>startRun()</code> once. Main then drives the loop and pushes one event per employee back over IPC — <code>sending</code>, then <code>sent</code> or <code>failed</code>. The renderer never controls the loop's pace, so there is no path by which a UI event could start a second send while the first is in flight.</p>
+
+        <pre>renderer  ──<b>invoke</b>('run:start', { employeeIds })──▶  main
+renderer  ◀──<b>event</b>('run:progress', { index, total, status })──  main
+renderer  ◀──<b>event</b>('run:done', summary)──────────────────────  main</pre>
+      </section>
+
+      <!-- ============================================ 06 -->
+      <section id="s6">
+        <h2><span class="n">06</span><span>Filename parsing</span></h2>
+        <div class="h2-rule"></div>
+
+        <p>The naming convention has one genuine ambiguity. The separator between fields is <code>_</code>, but the period field contains hyphens both <em>inside</em> each date and <em>between</em> the two dates:</p>
+
+        <pre>5002_Surasak_Nakngam_nickname_<b>2026-07-21</b>-<b>2026-08-20</b>.pdf
+                              └────────┬────────┘
+                       four hyphens, three different jobs</pre>
+
+        <p>Splitting left-to-right on delimiters gets tangled here. Anchoring from the right does not, because both dates are fixed at ten characters — so the tail is unambiguous, and whatever precedes it is the name block.</p>
+
+        <pre><i># 1 — pull the period off the end. Fixed-width dates make this exact.</i>
+m = /_(\d{4}-\d{2}-\d{2})-(\d{4}-\d{2}-\d{2})\.pdf$/i
+    <u>no match  →  INVALID_PDF_FILENAME  ("period not recognised")</u>
+
+<i># 2 — everything before it is the name block</i>
+head  = "5002_Surasak_Nakngam_nickname"
+parts = head.split("_")
+    <u>parts.length &lt; 4  →  INVALID_PDF_FILENAME  ("missing fields")</u>
+
+<i># 3 — assign; the nickname absorbs any extra underscores</i>
+employeeId = parts[0]                  <i>→ "5002"</i>
+firstName  = parts[1]                  <i>→ "Surasak"</i>
+lastName   = parts[2]                  <i>→ "Nakngam"</i>
+nickname   = parts.slice(3).join("_")  <i>→ "nickname"</i>
+
+<i># 4 — validate</i>
+employeeId matches /^[A-Za-z0-9]+$/
+both dates are real calendar dates
+start &lt;= end</pre>
+
+        <p>Step 3 is a deliberate choice worth stating: extra underscores are absorbed by the <strong>nickname</strong>, not the surname. So <code>5002_Surasak_Nakngam_ต้น_ใหญ่_2026-…</code> parses correctly, while a first or last name containing an underscore would not. That is the safer default — nicknames are the free-form field in practice. <a href="#s3">Q7</a> will confirm it against real filenames.</p>
+      </section>
+
+      <!-- ============================================ 07 -->
+      <section id="s7">
+        <h2><span class="n">07</span><span>The matching engine</span></h2>
+        <div class="h2-rule"></div>
+
+        <p>Fully deterministic, with no configurable rules and no fuzzy matching anywhere. Employee ID is the key; the name is a second gate that can only ever reject, never confirm on its own.</p>
+
+        <h4>Normalisation</h4>
+        <pre>normId(s)   = s.trim().toUpperCase()          <i>← never zero-stripped</i>
+normName(s) = s.normalize("NFC").trim()
+               .replace(/\s+/g, " ").toLocaleLowerCase()</pre>
+
+        <p>NFC normalisation matters for Thai and for any accented Latin name: two strings that look identical can hold different code points, and without normalising, a correct row fails its own name check.</p>
+
+        <h4>Resolution, per employee row</h4>
+        <pre>candidates = byId.get(normId(row.employeeId))  <i>// parsed PDFs</i>
+
+  <b>2 or more</b>  →  <u>DUPLICATE_PDF</u>       <i>never auto-choose; HR resolves</i>
+  <b>exactly 1</b>  →  names agree ? <u>READY</u> : <u>NAME_MISMATCH</u>
+  <b>zero</b>       →  an unparseable file starts with this ID?
+                     yes → <u>INVALID_PDF_FILENAME</u>
+                     no  → <u>MISSING_PDF</u></pre>
+
+        <p>That last branch is the one subtlety. If a file's name is malformed we cannot read an ID out of it properly — so strictly, its employee would show as <code>MISSING_PDF</code>, and the operator would never learn that a nearly-correct file was sitting right there. Instead the scanner keeps a second, loose index keyed on whatever precedes the first underscore. When an employee has no valid match but a malformed file starts with their ID, they get <code>INVALID_PDF_FILENAME</code> and the UI names the offending file. Same underlying data, an actionable message instead of a dead end.</p>
+
+        <div class="scroll-x">
+          <table>
+            <caption>Row states and what the operator sees</caption>
+            <thead><tr><th style="width:22%">State</th><th style="width:12%">Sendable</th><th>Message shown</th></tr></thead>
+            <tbody>
+              <tr><td><code>READY</code></td><td><span class="chip ok">Yes</span></td><td>Matched and verified.</td></tr>
+              <tr><td><code>MISSING_PDF</code></td><td><span class="chip low">No</span></td><td>"No attendance PDF was found for employee ID 5002."</td></tr>
+              <tr><td><code>INVALID_PDF_FILENAME</code></td><td><span class="chip low">No</span></td><td>"A file for 5002 exists but its name does not follow the required format: <code>5002-Surasak.pdf</code>"</td></tr>
+              <tr><td><code>DUPLICATE_PDF</code></td><td><span class="chip low">No</span></td><td>"Two PDFs were found for employee ID 5002. Remove one and scan again."</td></tr>
+              <tr><td><code>NAME_MISMATCH</code></td><td><span class="chip low">No</span></td><td>"The PDF for 5002 is named Surasak Nakngam, but the list says Surasak Nakngham."</td></tr>
+              <tr><td><code>SENT</code></td><td><span class="chip low">No</span></td><td>Send action disabled for the rest of the session.</td></tr>
+              <tr><td><code>FAILED</code></td><td><span class="chip gold">Manual</span></td><td>Reason shown, with a per-row Send button.</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="card">
+          <h4 style="margin-top:0">New capability — justified per §3 of the brief</h4>
+          <p>A read-only <strong>unmatched files</strong> panel on the Matching screen, listing PDFs in the folder that belong to no one on the list. It adds no settings and no actions — but without it, a PDF for an employee missing from the list is invisible, and nobody finds out until that person asks where their report went.</p>
+        </div>
+      </section>
+
+      <!-- ============================================ 08 -->
+      <section id="s8">
+        <h2><span class="n">08</span><span>Attendance period, Thai month, Buddhist Era</span></h2>
+        <div class="h2-rule"></div>
+
+        <p>The brief is emphatic that the reporting month is not simply the end date's month — 2026-07-21 to 2026-08-20 is July, not August. The rule that produces this needs no special cases:</p>
+
+        <pre><b>reportingMonth</b>  = calendar month of the period <u>start</u> date
+<b>reportingYearBE</b> = calendar year  of the period <u>start</u> date + 543</pre>
+
+        <p>Deriving from the start date rather than subtracting a month from the end date is the more robust of the two, because it stays correct even if a cycle's length ever changes:</p>
+
+        <div class="scroll-x">
+          <table>
+            <caption>Rule applied across cases</caption>
+            <thead><tr><th style="width:32%">Period in filename</th><th style="width:20%">Derived</th><th>Rendered</th></tr></thead>
+            <tbody>
+              <tr><td><code>2026-07-21 → 2026-08-20</code></td><td>July 2026</td><td><span class="th">กรกฎาคม 2569</span> &nbsp;<span class="chip ok">matches the brief</span></td></tr>
+              <tr><td><code>2026-12-21 → 2027-01-20</code></td><td>December 2026</td><td><span class="th">ธันวาคม 2569</span> &nbsp;<span class="chip low">year rollover, no special case</span></td></tr>
+              <tr><td><code>2026-08-01 → 2026-08-31</code></td><td>August 2026</td><td><span class="th">สิงหาคม 2569</span> &nbsp;<span class="chip low">calendar month, still correct</span></td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <p>The twelve Thai month names are a fixed lookup, taken verbatim from §27 of the brief. No date library is involved and no locale data is consulted — the conversion is a table and an addition, which makes it trivially testable and immune to environment differences.</p>
+
+        <h4>Subject construction</h4>
+        <pre>subjectFormat = "<span class="th">บันทึกเวลาการเข้า - งานประจำเดือน{month} {yearBE}</span>"
+
+  {month}   ← <span class="th">กรกฎาคม</span>
+  {yearBE}  ← 2569
+  result    ← <b class="th">บันทึกเวลาการเข้า - งานประจำเดือนกรกฎาคม 2569</b></pre>
+
+        <p>The format string lives in config, not in code, so the wording in <a href="#s3">Q4</a> can be settled at any point without a rebuild. The month and year are always derived from the PDF filename — the operator is never asked to type a month.</p>
+      </section>
+
+      <!-- ============================================ 09 -->
+      <section id="s9">
+        <h2><span class="n">09</span><span>Email composition</span></h2>
+        <div class="h2-rule"></div>
+
+        <p>Given that the XML is a signature rather than a template, composition works by extraction and injection:</p>
+
+        <pre><b>1.</b> read the sender profile's XML
+<b>2.</b> extract /settings/signatures/signature/<b>content</b>
+<b>3.</b> HTML-un-escape it            <i>→ the full table-based email</i>
+<b>4.</b> find the body slot between the two marker comments
+        <u>&lt;!-- ▼▼▼ … ▼▼▼ --&gt;</u>  …  <u>&lt;!-- ▲▲▲ end body ▲▲▲ --&gt;</u>
+<b>5.</b> replace the placeholder &lt;div&gt; with the configured body text
+<b>6.</b> attach the matched PDF; set subject from §08
+<b>7.</b> send as multipart/alternative — HTML plus a plain-text fallback</pre>
+
+        <p>Step 4 depends on those marker comments, which is a dependency worth naming: if someone regenerates the signature with a modified <code>generate.py</code> and drops the markers, injection fails. The app will handle that explicitly — <em>"The email template could not be read: its message area is missing."</em> — rather than sending an email with an empty body. If you would rather not depend on the markers, the fallback is to match the placeholder <code>&lt;div style="min-height:70px;"&gt;</code> instead; the markers are the cleaner anchor and I would prefer them.</p>
+
+        <h4>Verification before sending anything</h4>
+        <p>Immediately before each send, and never earlier, the app re-checks that the attachment still exists, is readable, and is the file the match resolved to. Files can move between the scan and the run. If any check fails the row becomes <code>FAILED</code> with a clear reason, and the run continues to the next employee.</p>
+
+        <p>Source PDFs are opened read-only, and are never renamed, moved, modified, or deleted.</p>
+      </section>
+
+      <!-- ============================================ 10 -->
+      <section id="s10">
+        <h2><span class="n">10</span><span>Sending, failures, and error messages</span></h2>
+        <div class="h2-rule"></div>
+
+        <p>One transport, created once per run with pooling explicitly off, driven by an <code>await</code> inside a sequential loop. There is no concurrency primitive anywhere in the send path — not a <code>Promise.all</code>, not a queue with a worker count. The loop cannot overlap because there is nothing in it that could.</p>
+
+        <pre>for (const row of readyRows) {
+  emit('sending', row)
+  try {
+    <b>await</b> transport.sendMail(build(row))   <i>← one at a time, always</i>
+    row.status = SENT
+  } catch (err) {
+    row.status = FAILED
+    row.reason = <b>humanise</b>(err)             <i>← no retry, no abort</i>
+  }
+  <b>await</b> delay(config.sendDelayMs)
+  emit(row.status, row)
+}</pre>
+
+        <div class="card">
+          <h4 style="margin-top:0">New capability — justified per §3 of the brief</h4>
+          <p>A configurable <strong>delay between messages</strong>, defaulting to about one second. It is a single number in config, not a feature. Mail servers throttle bursts, and a throttled burst does not fail once — it fails for every message after the trigger point, turning a clean run into forty failures the operator has to send by hand. A one-second pause across 70 employees costs just over a minute and removes that failure mode. This is not an automatic retry, which the brief rules out and which I am not implementing.</p>
+        </div>
+
+        <h3>Human-readable errors</h3>
+        <p>Every error passes through one mapping module, tested independently. Technical detail is preserved but tucked behind a "Technical details" disclosure, exactly as §25 requires.</p>
+
+        <div class="scroll-x">
+          <table>
+            <caption>Error mapping</caption>
+            <thead><tr><th style="width:32%">Underlying</th><th>Shown to the operator</th></tr></thead>
+            <tbody>
+              <tr><td><code>ECONNREFUSED</code> <code>ECONNRESET</code> <code>ETIMEDOUT</code></td><td>Could not reach the email server. Check the connection and the server settings.</td></tr>
+              <tr><td><code>EAUTH</code> · <code>535</code></td><td>The email server rejected the sign-in. Check the account and password in Settings.</td></tr>
+              <tr><td><code>EENVELOPE</code> · <code>550 5.1.1</code></td><td>The email server rejected this address — it may not exist.</td></tr>
+              <tr><td><code>552</code> · <code>523</code></td><td>The attachment is too large for the email server to accept.</td></tr>
+              <tr><td><code>421</code> · <code>4.7.0</code></td><td>The email server is temporarily refusing new messages. Wait a few minutes and send the remaining ones.</td></tr>
+              <tr><td><code>ENOENT</code></td><td>The attendance PDF could not be found. It may have been moved since scanning.</td></tr>
+              <tr><td><code>EACCES</code> · <code>EBUSY</code></td><td>The attendance PDF could not be opened. It may be open in another program.</td></tr>
+              <tr><td><em>anything else</em></td><td>The email could not be sent. See technical details.</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h3>Duplicate prevention, and the risk of holding state only in memory</h3>
+
+        <p>A row that reaches <code>SENT</code> has its action disabled for the rest of the session, per §14. Failed rows stay individually sendable. There is no database and no persisted history — which is what you asked for, and which has one consequence I want on the record:</p>
+
+        <div class="callout" style="border-top-color: var(--warn)">
+          <h4 style="color: var(--warn)">If the app closes mid-run, the record of who was already sent is gone</h4>
+          <p>Reopening it starts from zero, and there is no way to distinguish an employee already sent from one never attempted — so a second run risks sending duplicates. Two mitigations, neither of which is a database: the app <strong>warns before closing</strong> while a run is in progress or has finished without the report being saved, and the completion screen puts <strong>Save Report</strong> in front of the operator as the natural next step. Saving stays entirely optional, as §16 requires. If you would like something stronger, a plain session file written to disk during a run would make recovery possible — I have not planned it in, since it edges toward the persistence you ruled out. Your call.</p>
+        </div>
+      </section>
+
+      <!-- ============================================ 11 -->
+      <section id="s11">
+        <h2><span class="n">11</span><span>Project structure</span></h2>
+        <div class="h2-rule"></div>
+
+        <pre>attendance-mail-sender/
+├─ <b>src/</b>
+│  ├─ <b>main/</b>                  <i>Electron main — the only Node code</i>
+│  │  ├─ index.ts                window, lifecycle, close guard
+│  │  ├─ ipc/                    one handler per channel, thin
+│  │  └─ config/                 settings store + safeStorage
+│  ├─ <b>preload/</b>index.ts        typed contextBridge surface
+│  ├─ <b>core/</b>                  <i>pure TypeScript · no electron imports</i>
+│  │  ├─ employees/              xlsx + csv import, validation
+│  │  ├─ pdf/                    folder scan, filename parser
+│  │  ├─ matching/               matching engine, status calculation
+│  │  ├─ period/                 period → Thai month → BE year
+│  │  ├─ template/               XML load, body injection, subject
+│  │  ├─ email/                  message builder, sequential sender
+│  │  ├─ report/                 xlsx + csv report writer
+│  │  ├─ errors/                 error code → human message
+│  │  └─ types.ts                shared domain types
+│  └─ <b>renderer/</b>src/
+│     ├─ screens/                Dashboard · Matching · Review
+│     │                          Sending · Results · Settings
+│     ├─ components/             Button Table Badge Card Progress …
+│     ├─ theme/                  navy · gold · neutral tokens
+│     └─ state/                  session store
+├─ <b>templates/</b>                the supplied signature XML files
+├─ <b>samples/</b>                  fixture list + fixture PDFs
+├─ <b>tests/</b>                    vitest suites, mirroring core/
+└─ electron-builder.yml</pre>
+
+        <p>Everything under <code>core/</code> is reachable by a plain <code>vitest</code> run with no Electron process, no window, and no network. That is the property that makes the twenty test cases in §11 of the brief cheap to write and fast to run — including the send loop, since the transport is injected.</p>
+      </section>
+
+      <!-- ============================================ 12 -->
+      <section id="s12">
+        <h2><span class="n">12</span><span>Risks</span></h2>
+        <div class="h2-rule"></div>
+
+        <div class="scroll-x">
+          <table>
+            <caption>Ranked by consequence</caption>
+            <thead><tr><th style="width:13%">Level</th><th style="width:32%">Risk</th><th>Mitigation</th></tr></thead>
+            <tbody>
+              <tr>
+                <td><span class="chip blocker">Blocker</span></td>
+                <td>SMTP AUTH may be unavailable — Microsoft 365 disables it by default</td>
+                <td>Confirm with IT now (<a href="#s3">Q1</a>). The sender sits behind a small interface, so a Graph API implementation could replace the SMTP one without touching matching, templating, or UI.</td>
+              </tr>
+              <tr>
+                <td><span class="chip high">High</span></td>
+                <td>Sending the wrong person's attendance record — a personal-data incident</td>
+                <td>ID is the only matching key, the name is a hard second gate, duplicates and mismatches block rather than guess, and no fuzzy matching exists anywhere in the code.</td>
+              </tr>
+              <tr>
+                <td><span class="chip high">High</span></td>
+                <td>Excel silently coerces Employee ID to a number, dropping leading zeros</td>
+                <td>Read every ID cell as text, never as a number; normalise consistently on both sides; surface a warning on any ID that is not a clean token.</td>
+              </tr>
+              <tr>
+                <td><span class="chip med">Medium</span></td>
+                <td>Thai text in CSV arrives as TIS-620/CP874 and imports as mojibake</td>
+                <td>Sniff the BOM, decode UTF-8 by default, and detect undecodable bytes rather than importing garbage. The UI recommends <code>.xlsx</code>, which has no encoding ambiguity.</td>
+              </tr>
+              <tr>
+                <td><span class="chip med">Medium</span></td>
+                <td>A burst of 70 messages with attachments trips rate limits or spam heuristics</td>
+                <td>Strictly sequential, a configurable inter-message delay, and 4xx responses recorded as failures rather than hammered with retries.</td>
+              </tr>
+              <tr>
+                <td><span class="chip med">Medium</span></td>
+                <td>The signature HTML renders wrongly once sent — inline SVG, Thai glyphs, table layout</td>
+                <td>Send UTF-8 HTML with a plain-text alternative, and check the real output against the supplied <code>preview.html</code> during Phase 6 rather than assuming.</td>
+              </tr>
+              <tr>
+                <td><span class="chip med">Medium</span></td>
+                <td>A crash mid-run loses the sent list, risking duplicates on a re-run</td>
+                <td>Close guard while a run is active or unsaved, and Save Report offered prominently. See the note in <a href="#s10">§10</a>.</td>
+              </tr>
+              <tr>
+                <td><span class="chip low">Low</span></td>
+                <td>SmartScreen and corporate AV flag an unsigned installer</td>
+                <td>Sign it if a certificate exists (<a href="#s3">Q10</a>); otherwise document the "More info → Run anyway" step, as the existing README already does for the <code>.bat</code> files.</td>
+              </tr>
+              <tr>
+                <td><span class="chip low">Low</span></td>
+                <td>Installer weight of roughly 90–120&nbsp;MB</td>
+                <td>Accepted for a single internal workstation. Reversible: say the word and I re-plan on Tauri before Phase 3 begins.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h3>Assumptions I am proceeding on unless corrected</h3>
+        <ul>
+          <li>Filename fields are separated by <code>_</code>, and any surplus underscores belong to the nickname rather than to a name.</li>
+          <li>The PDF folder is scanned at the top level only; subfolders are ignored.</li>
+          <li>Each employee has at most one attendance PDF per run.</li>
+          <li>The employee list has a header row on the first worksheet.</li>
+          <li>All state is session-only; closing the app discards it, per §15.</li>
+          <li>Every recipient receives the same body text — the template has no per-employee field. Only the attachment differs.</li>
+          <li>The app runs on a workstation that can reach the mail server directly, with no proxy in between.</li>
+        </ul>
+      </section>
+
+      <!-- ============================================ 13 -->
+      <section id="s13">
+        <h2><span class="n">13</span><span>What happens on approval</span></h2>
+        <div class="h2-rule"></div>
+
+        <p>Phase 2 is UX/UI design: screen-by-screen layouts for the dashboard, matching, review, sending, results, and settings screens, plus the empty, loading, and error states — in the specified dark navy and gold. It produces no code and needs no answers beyond this document, so <em class="lede">it can start the moment you approve, in parallel with your asking IT about Q1.</em></p>
+
+        <div class="scroll-x">
+          <table>
+            <caption>What each subsequent phase needs from you</caption>
+            <thead><tr><th style="width:34%">Phase</th><th style="width:22%">Needs</th><th>Status</th></tr></thead>
+            <tbody>
+              <tr><td>2 · UX/UI design</td><td>Approval of this document</td><td><span class="chip ok">Ready to start</span></td></tr>
+              <tr><td>3 · Project foundation</td><td>Nothing further</td><td><span class="chip ok">Ready to start</span></td></tr>
+              <tr><td>4 · Employee list import</td><td>Q7, Q9</td><td><span class="chip high">Waiting</span></td></tr>
+              <tr><td>5 · PDF matching</td><td>Q6, Q7, Q8</td><td><span class="chip high">Waiting</span></td></tr>
+              <tr><td>6 · XML template</td><td>Q3, Q4, Q5</td><td><span class="chip high">Waiting</span></td></tr>
+              <tr><td>7 · Email engine</td><td>Q1, Q2</td><td><span class="chip blocker">Blocked</span></td></tr>
+              <tr><td>8–13</td><td>Nothing further</td><td><span class="chip low">Follows</span></td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <p>I have written no application code and created no project scaffolding, per §34. Approve this and I will move to Phase 2; correct any of it and I will revise before going further.</p>
+      </section>
+
+      <footer class="end">
+        <span>Attendance Mail Sender · Phase 1</span>
+        <span>Prepared 21 August 2026</span>
+        <span>Awaiting approval to begin Phase 2</span>
+      </footer>
+
+    </main>
+  </div>
+</div>

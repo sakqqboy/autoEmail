@@ -1,0 +1,131 @@
+diff --git a/node_modules/@graphland/zkteco/dist/transport/tcp.js b/node_modules/@graphland/zkteco/dist/transport/tcp.js
+index 31f5609..6fe9eea 100644
+--- a/node_modules/@graphland/zkteco/dist/transport/tcp.js
++++ b/node_modules/@graphland/zkteco/dist/transport/tcp.js
+@@ -25,6 +25,12 @@ export class TcpTransport {
+                 onError?.(err);
+                 reject(err);
+             });
++            // setTimeout only emits an event; explicitly terminate an unreachable socket.
++            socket.once("timeout", () => {
++              const error = Object.assign(new Error("TCP connection timed out"), { code: "ETIMEDOUT" });
++              socket.destroy(error);
++            });
++            
+             socket.once("connect", () => resolve(socket));
+             socket.once("close", () => {
+                 this.socket = null;
+@@ -172,8 +178,13 @@ export class TcpTransport {
+                         clearTimeout(timer);
+                     timer = setTimeout(() => finish(replyData, new Error(`TIME OUT !! ${totalPackets} PACKETS REMAIN !`)), timeout);
+                     totalBuffer = Buffer.concat([totalBuffer, packet]);
+-                    const packetLength = totalBuffer.readUIntLE(4, 2);
+-                    if (totalBuffer.length >= 8 + packetLength) {
++                    // A single Node `data` event can contain several complete ZK TCP
++                    // frames. Drain all of them now; waiting for a later event leaves
++                    // the final coalesced frames stranded in `totalBuffer` forever.
++                    while (totalBuffer.length >= 8) {
++                        const packetLength = totalBuffer.readUIntLE(4, 2);
++                        if (totalBuffer.length < 8 + packetLength)
++                            break;
+                         realTotalBuffer = Buffer.concat([
+                             realTotalBuffer,
+                             totalBuffer.subarray(16, 8 + packetLength),
+@@ -190,8 +201,14 @@ export class TcpTransport {
+                             realTotalBuffer = Buffer.alloc(0);
+                             totalPackets -= 1;
+                             onProgress?.(replyData.length, size);
+-                            if (totalPackets <= 0)
++                            if (totalPackets <= 0) {
+                                 finish(replyData);
++                                return;
++                            }
++                            // Ask for the next block only after this one is complete. The
++                            // terminal drops requests when all 20+ blocks are written at
++                            // once, which makes large attendance histories intermittent.
++                            this.sendChunkRequest(replyData.length, Math.min(MAX_CHUNK, size - replyData.length));
+                         }
+                     }
+                 };
+@@ -199,14 +216,7 @@ export class TcpTransport {
+                     finish(replyData, new Error("Socket is disconnected unexpectedly"));
+                 });
+                 this.socket.on("data", onData);
+-                for (let i = 0; i <= numberChunks; i++) {
+-                    if (i === numberChunks) {
+-                        this.sendChunkRequest(numberChunks * MAX_CHUNK, remain);
+-                    }
+-                    else {
+-                        this.sendChunkRequest(i * MAX_CHUNK, MAX_CHUNK);
+-                    }
+-                }
++                this.sendChunkRequest(0, Math.min(MAX_CHUNK, size));
+             })
+                 .catch(reject);
+         });
+diff --git a/node_modules/@graphland/zkteco/src/transport/tcp.ts b/node_modules/@graphland/zkteco/src/transport/tcp.ts
+index 5d3afc6..4105f27 100644
+--- a/node_modules/@graphland/zkteco/src/transport/tcp.ts
++++ b/node_modules/@graphland/zkteco/src/transport/tcp.ts
+@@ -58,6 +58,12 @@ export class TcpTransport implements Transport {
+         reject(err);
+       });
+ 
++      // setTimeout only emits an event; explicitly terminate an unreachable socket.
++      socket.once("timeout", () => {
++        const error = Object.assign(new Error("TCP connection timed out"), { code: "ETIMEDOUT" });
++        socket.destroy(error);
++      });
++      
+       socket.once("connect", () => resolve(socket));
+ 
+       socket.once("close", () => {
+@@ -260,8 +266,12 @@ export class TcpTransport implements Transport {
+             );
+ 
+             totalBuffer = Buffer.concat([totalBuffer, packet]);
+-            const packetLength = totalBuffer.readUIntLE(4, 2);
+-            if (totalBuffer.length >= 8 + packetLength) {
++            // A single Node `data` event can contain several complete ZK TCP
++            // frames. Drain all of them now; waiting for a later event leaves
++            // the final coalesced frames stranded in `totalBuffer` forever.
++            while (totalBuffer.length >= 8) {
++              const packetLength = totalBuffer.readUIntLE(4, 2);
++              if (totalBuffer.length < 8 + packetLength) break;
+               realTotalBuffer = Buffer.concat([
+                 realTotalBuffer,
+                 totalBuffer.subarray(16, 8 + packetLength),
+@@ -281,7 +291,17 @@ export class TcpTransport implements Transport {
+                 realTotalBuffer = Buffer.alloc(0);
+                 totalPackets -= 1;
+                 onProgress?.(replyData.length, size);
+-                if (totalPackets <= 0) finish(replyData);
++                if (totalPackets <= 0) {
++                  finish(replyData);
++                  return;
++                }
++                // Ask for the next block only after this one is complete. The
++                // terminal drops requests when all 20+ blocks are written at
++                // once, which makes large attendance histories intermittent.
++                this.sendChunkRequest(
++                  replyData.length,
++                  Math.min(MAX_CHUNK, size - replyData.length),
++                );
+               }
+             }
+           };
+@@ -291,13 +311,7 @@ export class TcpTransport implements Transport {
+           });
+           this.socket!.on("data", onData);
+ 
+-          for (let i = 0; i <= numberChunks; i++) {
+-            if (i === numberChunks) {
+-              this.sendChunkRequest(numberChunks * MAX_CHUNK, remain);
+-            } else {
+-              this.sendChunkRequest(i * MAX_CHUNK, MAX_CHUNK);
+-            }
+-          }
++          this.sendChunkRequest(0, Math.min(MAX_CHUNK, size));
+         })
+         .catch(reject);
+     });

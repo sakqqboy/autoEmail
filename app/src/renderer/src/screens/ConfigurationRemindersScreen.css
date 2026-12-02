@@ -1,0 +1,137 @@
+.config-reminder-form,
+.config-reminder-list,
+.config-reminder-completed,
+.config-secret {
+  max-width: var(--read-width);
+}
+
+.config-area-grid,
+.config-domain-list,
+.config-area-content { max-width: var(--read-width); }
+.config-area-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; margin-top: 24px; }
+.config-area-grid button,
+.config-domain-list button { position: relative; display: grid; gap: 11px; align-content: start; min-height: 160px; padding: 20px; border: 1px solid var(--portal-card-edge-lit); border-radius: 14px; background: linear-gradient(145deg, var(--portal-panel), var(--portal-inset)); color: var(--text-muted); font: inherit; text-align: left; cursor: pointer; }
+.config-area-grid button:hover,
+.config-domain-list button:hover { border-color: var(--portal-gold); }
+.config-area-grid button:focus-visible,
+.config-domain-list button:focus-visible { outline: 2px solid var(--portal-gold); outline-offset: 3px; }
+.config-area-grid button strong,
+.config-domain-list button strong { color: var(--white); font-size: 19px; overflow-wrap: anywhere; }
+.config-area-grid button span,
+.config-domain-list button span { font-size: var(--text-body); line-height: 1.45; }
+.config-area-grid button svg,
+.config-domain-list button svg { position: absolute; top: 20px; right: 20px; color: var(--portal-gold); }
+.config-area-grid .config-area-grid__number { color: var(--portal-gold); font-weight: 700; }
+.config-domain-list { display: grid; gap: 10px; margin-top: 24px; }
+.config-domain-list button { min-height: 96px; gap: 5px; }
+.config-domain-list button strong { font-size: var(--text-body); }
+.config-mapping-list { display: grid; gap: 2px; }
+.config-mapping-list > div { display: flex; justify-content: space-between; gap: 15px; padding: 8px 0; border-top: 1px solid var(--portal-edge); color: var(--text-muted); font-size: var(--text-body); }
+.config-mapping-list strong { color: var(--white); font-weight: 600; }
+
+.config-secret {
+  margin-top: 22px;
+  padding: 18px;
+  border: 1px solid var(--portal-card-edge-lit);
+  border-radius: 14px;
+  background: linear-gradient(145deg, var(--portal-panel), var(--portal-inset));
+}
+.config-secret > header { display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+.config-secret > header > div { display: flex; align-items: center; gap: 8px; color: var(--portal-gold); }
+.config-secret h2 { margin: 0; color: var(--white); font-size: 16px; }
+.config-secret > p { margin: 8px 0 14px; color: var(--text-muted); font-size: var(--text-body); line-height: 1.5; }
+.config-kind { padding: 4px 9px; border-radius: 999px; font-size: var(--text-hint); font-weight: 700; }
+.config-kind--permanent { background: var(--portal-action); color: var(--portal-gold); }
+.config-kind--expiring { background: color-mix(in srgb, var(--danger-600) 18%, transparent); color: var(--danger-text); }
+.config-secret__status { display: grid; grid-template-columns: 28px 1fr auto; gap: 10px; align-items: center; padding: 13px; border: 1px solid var(--portal-edge); border-radius: 11px; background: var(--portal-inset); color: var(--portal-gold); }
+.config-secret__status > div { display: grid; gap: 3px; min-width: 0; }
+.config-secret__status strong { color: var(--white); font-size: var(--text-body); }
+.config-secret__status span,
+.config-secret__status small { color: var(--text-muted); font-size: var(--text-hint); }
+.config-secret__actions { display: flex; gap: 7px; }
+.config-secret__connection { display: flex; align-items: flex-start; gap: 10px; margin-top: 10px; padding: 11px 13px; border: 1px solid var(--portal-edge); border-radius: 10px; background: var(--portal-inset); }
+.config-secret__connection > div { display: grid; gap: 2px; }
+.config-secret__connection strong { color: var(--white); font-size: var(--text-body); }
+.config-secret__connection span,
+.config-secret__connection small { color: var(--text-muted); font-size: var(--text-hint); }
+.config-secret__connection.is-connected { border-color: var(--ok-600); color: var(--ok-600); }
+.config-secret__connection.is-failed { border-color: var(--danger-600); color: var(--danger-600); }
+.config-secret__editor { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.shared-mail-editor { min-width: 0; margin: 0; padding: 0; border: 0; }
+.shared-mail-editor select { width: 100%; padding: 9px 11px; border: 1px solid var(--portal-edge); border-radius: 9px; background: var(--portal-inset); color: var(--white); font: inherit; font-size: var(--text-body); }
+.config-secret__editor label { display: grid; gap: 5px; color: var(--text-secondary); font-size: var(--text-hint); font-weight: 600; text-transform: uppercase; letter-spacing: .04em; }
+.config-secret__editor input { width: 100%; padding: 9px 11px; border: 1px solid var(--portal-edge); border-radius: 9px; background: var(--portal-inset); color: var(--white); font: inherit; font-size: var(--text-body); text-transform: none; }
+.config-secret__editor > small { grid-column: 1 / -1; color: var(--text-muted); font-size: var(--text-hint); }
+.config-secret__editor > div { grid-column: 1 / -1; display: flex; gap: 8px; }
+.config-secret__editor--single { grid-template-columns: 1fr; }
+.config-secret__editor--single > small,
+.config-secret__editor--single > div { grid-column: auto; }
+
+.config-reminder-form {
+  margin-top: 22px;
+  padding: 18px;
+  border: 1px solid var(--portal-inner-edge);
+  border-radius: 14px;
+  background: var(--portal-panel);
+}
+.config-reminder-form header { display: flex; align-items: baseline; justify-content: space-between; gap: 20px; margin-bottom: 14px; }
+.config-reminder-form header > div { display: flex; align-items: center; gap: 8px; color: var(--portal-gold); }
+.config-reminder-form h2 { margin: 0; color: var(--white); font-size: 16px; }
+.config-reminder-form header p { margin: 0; color: var(--text-muted); font-size: var(--text-hint); }
+.config-reminder-form__grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.config-reminder-form label { display: grid; gap: 5px; color: var(--text-secondary); font-size: var(--text-hint); font-weight: 600; text-transform: uppercase; letter-spacing: .04em; }
+.config-reminder-form input,
+.config-reminder-form textarea { width: 100%; padding: 9px 11px; border: 1px solid var(--portal-edge); border-radius: 9px; background: var(--portal-inset); color: var(--white); font: inherit; font-size: var(--text-body); text-transform: none; }
+.config-reminder-form textarea { resize: vertical; }
+.config-reminder-form input:focus-visible,
+.config-reminder-form textarea:focus-visible { outline: none; border-color: var(--portal-card-edge-lit); }
+.config-reminder-form__details { grid-column: 1 / -1; }
+.config-reminder-form .button { margin-top: 14px; }
+.config-reminder-form__error { color: var(--danger-text); font-size: var(--text-hint); }
+.config-reminder-form label small { color: var(--portal-gold); font-size: var(--text-hint); font-weight: 500; letter-spacing: 0; text-transform: none; }
+.config-reminder-form__actions { display: flex; gap: 8px; }
+.config-type-picker { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin: 0 0 14px; padding: 0; border: 0; }
+.config-type-picker legend { margin-bottom: 6px; color: var(--text-secondary); font-size: var(--text-hint); font-weight: 650; text-transform: uppercase; letter-spacing: .04em; }
+.config-type-picker button { display: grid; gap: 3px; padding: 11px 12px; border: 1px solid var(--portal-edge); border-radius: 10px; background: var(--portal-inset); color: var(--text-muted); text-align: left; cursor: pointer; }
+.config-type-picker button strong { color: var(--text-secondary); font-size: var(--text-body); }
+.config-type-picker button span { font-size: var(--text-hint); }
+.config-type-picker button.is-chosen { border-color: var(--portal-gold); box-shadow: inset 3px 0 0 var(--portal-gold); }
+.config-type-picker button.is-chosen strong { color: var(--white); }
+
+.config-reminder-list { margin-top: 26px; }
+.config-reminder-list > h2 { display: flex; align-items: center; gap: 8px; margin: 0 0 10px; color: var(--text-secondary); font-size: var(--text-body); }
+.config-reminder-list > h2 svg { color: var(--portal-gold); }
+.config-reminder-list > h2 span { padding: 2px 7px; border-radius: 999px; background: var(--portal-action); color: var(--text-muted); font-size: var(--text-hint); }
+.config-reminder-empty { color: var(--text-muted); font-size: var(--text-body); }
+.config-reminder-card { display: grid; grid-template-columns: 34px 1fr auto; gap: 12px; align-items: center; margin-bottom: 9px; padding: 13px 14px; border: 1px solid var(--portal-edge); border-radius: 12px; background: var(--portal-inset); }
+.config-reminder-card.is-due { border-color: var(--portal-gold); box-shadow: inset 3px 0 0 var(--portal-gold); }
+.config-reminder-card.is-complete { opacity: .68; }
+.config-reminder-card__status { display: grid; place-items: center; width: 32px; height: 32px; border-radius: 50%; background: var(--portal-action); color: var(--portal-gold); }
+.config-reminder-card__copy { min-width: 0; }
+.config-reminder-card h3 { margin: 0; color: var(--white); font-size: var(--text-body); }
+.config-reminder-card strong { display: block; margin-top: 2px; color: var(--text-secondary); font-size: var(--text-cell); }
+.config-reminder-card p,
+.config-reminder-card small { display: block; margin: 4px 0 0; color: var(--text-muted); font-size: var(--text-hint); line-height: 1.45; }
+.config-reminder-card__done { color: var(--ok-600); font-size: var(--text-hint); font-weight: 650; }
+.config-reminder-card__actions { display: flex; gap: 7px; }
+.config-reminder-completed { margin-top: 18px; color: var(--text-secondary); }
+.config-reminder-completed summary { margin-bottom: 10px; cursor: pointer; font-size: var(--text-body); }
+
+@media (max-width: 860px) {
+  .config-area-grid { grid-template-columns: 1fr; }
+  .config-area-grid button { min-height: 120px; }
+  .config-mapping-list > div { display: grid; gap: 3px; }
+  .config-reminder-form__grid { grid-template-columns: 1fr; }
+  .config-type-picker,
+  .config-secret__editor { grid-template-columns: 1fr; }
+  .config-secret__editor > small,
+  .config-secret__editor > div { grid-column: auto; }
+  .config-secret__status { grid-template-columns: 28px 1fr; }
+  .config-secret__status > .button { grid-column: 2; justify-self: start; }
+  .config-secret__actions { grid-column: 2; justify-self: start; flex-wrap: wrap; }
+  .config-reminder-form__details { grid-column: auto; }
+  .config-reminder-card { grid-template-columns: 34px 1fr; }
+  .config-reminder-card > .button,
+  .config-reminder-card__done { grid-column: 2; justify-self: start; }
+}
+

@@ -1,0 +1,46 @@
+# Dependencies and generated output
+node_modules/
+.venv/
+__pycache__/
+*.pyc
+*.tsbuildinfo
+out/
+dist/
+release/
+coverage/
+/output/
+/app/work/
+*.log
+*.bak
+*.tmp
+
+# Local configuration, credentials, databases and sessions
+.local/
+.env
+.env.*
+!.env.example
+!.env.*.example
+*.env
+*.key
+*.pfx
+*.p12
+*.sqlite
+*.sqlite3
+*.sqlite-*
+*.db
+*.db-*
+*.session*
+
+# Packaged copies; retain their source and build scripts
+/tcf-asset/deploy/*.tar.gz
+/design/**/*.zip
+/template/*.zip
+
+# Separate repository checked out inside this workspace
+/tcfconnect/
+
+# Workstation files
+desktop.ini
+Thumbs.db
+.DS_Store
+*.lnk

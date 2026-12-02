@@ -1,0 +1,3 @@
+import test from 'node:test';import assert from 'node:assert/strict';import {localMode} from '../src/local.mjs';
+test('real-scanner Local mode retains the native reader and rejects simulated records',()=>{const mode=localMode('http://127.0.0.1:12345/api/v1','fixture',{realScanner:true});assert.equal(mode.dependencies,undefined);assert.throws(()=>mode.scan('DEV00017'),/disabled/);});
+test('Local mode refuses Production and non-loopback API destinations',()=>{for(const url of ['https://kpconnext.com/api/v1','http://192.168.1.163/api/v1','http://user:pass@127.0.0.1/api/v1'])assert.throws(()=>localMode(url,'fixture',{realScanner:true}));});

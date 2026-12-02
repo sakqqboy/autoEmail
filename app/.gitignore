@@ -1,0 +1,8 @@
+node_modules/
+scripts/pc-setup/media/
+out/
+dist/
+release/
+work/my-sign-in-enterprise/
+*.local
+.DS_Store

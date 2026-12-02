@@ -1,0 +1,191 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Sans+Thai:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+  <style>
+    * { box-sizing: border-box; }
+    body { margin: 0; background: #E8EDF4; }
+    a { color: #1F4A76; text-decoration: none; }
+    a:hover { color: #0E2A47; }
+    .lbl { font-family: 'IBM Plex Mono', monospace; font-size: 10px; font-weight: 500; letter-spacing: 0.12em; text-transform: uppercase; color: #667287; }
+    .m { font-family: 'IBM Plex Mono', monospace; }
+    .cap { font-family: 'IBM Plex Mono', monospace; font-size: 10.5px; font-weight: 500; letter-spacing: 0.12em; text-transform: uppercase; color: #5C6B80; }
+    .frame { background: #F4F6F9; border: 1px solid #CFD8E4; border-radius: 6px; overflow: hidden; }
+    .btnP { height: 34px; padding: 0 16px; border-radius: 4px; background: #0E2A47; color: #FFFFFF; border: none; font-family: inherit; font-size: 12.5px; font-weight: 500; }
+    .btnS { height: 34px; padding: 0 16px; border-radius: 4px; background: #FFFFFF; color: #17222F; border: 1px solid #C4CDDA; font-family: inherit; font-size: 12.5px; font-weight: 500; }
+    .btnG { height: 34px; padding: 0 18px; border-radius: 4px; background: #C8A02C; color: #12212F; border: none; font-family: inherit; font-size: 12.5px; font-weight: 600; }
+  </style>
+</helmet>
+
+<div style="width: 1280px; min-height: 1180px; padding: 34px 40px 44px; font-family: 'IBM Plex Sans', 'IBM Plex Sans Thai', 'Segoe UI', Tahoma, sans-serif; color: #17222F; background: #E8EDF4; display: flex; flex-direction: column; gap: 30px;">
+
+  <div style="display: flex; flex-direction: column; gap: 5px;">
+    <span class="cap" style="color: #8A6D12;">Attendance Mail Sender · Phase 2</span>
+    <h1 style="margin: 0; font-size: 25px; font-weight: 600; letter-spacing: -0.014em;">Empty, loading, and error states</h1>
+    <p style="margin: 0; font-size: 13.5px; color: #5C6B80; max-width: 74ch; line-height: 1.6;">Every message is written for someone who does not know what a socket or an exit code is. The technical text is kept, but folded away behind one disclosure.</p>
+  </div>
+
+  <!-- ================= ROW 1 : loading + empty ================= -->
+  <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 22px;">
+
+    <div style="display: flex; flex-direction: column; gap: 9px;">
+      <span class="cap">Loading · scanning a folder</span>
+      <div class="frame" style="padding: 44px 32px; display: flex; flex-direction: column; align-items: center; gap: 17px; text-align: center;">
+        <div style="width: 46px; height: 46px; border-radius: 50%; border: 3px solid #DDE3EC; border-top-color: #C8A02C;"></div>
+        <div style="display: flex; flex-direction: column; gap: 5px;">
+          <span style="font-size: 14.5px; font-weight: 600;">Reading attendance PDFs…</span>
+          <span class="m" style="font-size: 12px; color: #667287;">48 of 68 files</span>
+        </div>
+        <div style="width: 260px; height: 5px; border-radius: 3px; background: #DDE3EC; overflow: hidden; display: flex;"><div style="width: 70%; background: #0E2A47;"></div></div>
+        <span style="font-size: 12px; color: #667287;">Reading only. No file is renamed, moved, or changed.</span>
+      </div>
+    </div>
+
+    <div style="display: flex; flex-direction: column; gap: 9px;">
+      <span class="cap">Empty · folder has no PDFs</span>
+      <div class="frame" style="padding: 40px 32px; display: flex; flex-direction: column; align-items: center; gap: 15px; text-align: center;">
+        <div style="width: 52px; height: 52px; border-radius: 7px; background: #FFFFFF; border: 1px solid #DDE3EC; display: flex; align-items: center; justify-content: center; color: #A9B4C2;">
+          <svg width="25" height="25" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"></path></svg>
+        </div>
+        <div style="display: flex; flex-direction: column; gap: 6px;">
+          <span style="font-size: 14.5px; font-weight: 600;">No attendance PDF files were found in this folder</span>
+          <span style="font-size: 12.5px; color: #667287; line-height: 1.6; max-width: 46ch;">The folder <span class="m" style="font-size: 11.5px; color: #3B475B;">D:\HR\Attendance\2026-07</span> is empty, or it holds only subfolders. Only files in the folder itself are read.</span>
+        </div>
+        <div style="display: flex; gap: 10px;">
+          <button class="btnP">Choose a different folder</button>
+          <button class="btnS">Open this folder</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= ROW 2 : error dialog + confirm dialog ================= -->
+  <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 22px;">
+
+    <div style="display: flex; flex-direction: column; gap: 9px;">
+      <span class="cap">Error dialog · with technical details opened</span>
+      <div class="frame" style="padding: 26px; display: flex; align-items: center; justify-content: center; background: #C6CFDC;">
+        <div style="width: 100%; background: #FFFFFF; border-radius: 7px; box-shadow: 0 8px 26px rgba(11, 30, 51, .22); overflow: hidden;">
+          <div style="padding: 20px 22px 16px; display: flex; gap: 14px;">
+            <div style="width: 36px; height: 36px; flex: 0 0 36px; border-radius: 50%; background: #FBE9E6; color: #A72219; display: flex; align-items: center; justify-content: center;">
+              <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><line x1="15" y1="9" x2="9" y2="15"></line><line x1="9" y1="9" x2="15" y2="15"></line></svg>
+            </div>
+            <div style="display: flex; flex-direction: column; gap: 7px; flex: 1;">
+              <span style="font-size: 15px; font-weight: 600;">Could not reach the email server</span>
+              <span style="font-size: 12.5px; color: #3B475B; line-height: 1.6;">The connection to <span class="m" style="font-size: 11.5px;">smtp.tokyoconsultingfirmthailand.com</span> was refused. Check that you are on the company network, then try again.</span>
+              <span style="font-size: 12.5px; color: #667287; line-height: 1.6;">No email was sent. Nothing has been lost — the run is paused where it stopped.</span>
+            </div>
+          </div>
+
+          <div style="margin: 0 22px 16px; border: 1px solid #E4E9F0; border-radius: 5px; overflow: hidden;">
+            <div style="padding: 9px 12px; background: #F7F9FC; display: flex; align-items: center; gap: 8px; border-bottom: 1px solid #E4E9F0;">
+              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#667287" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg>
+              <span style="font-size: 11.5px; color: #3B475B; font-weight: 500;">Technical details</span>
+            </div>
+            <div class="m" style="padding: 11px 12px; font-size: 10.5px; line-height: 1.75; color: #5C6B80; background: #FFFFFF;">Error: connect ECONNREFUSED 203.0.113.24:587<br>&nbsp;&nbsp;code: ECONNREFUSED<br>&nbsp;&nbsp;syscall: connect · port: 587<br>&nbsp;&nbsp;at 2026-08-21T14:33:36+07:00</div>
+          </div>
+
+          <div style="padding: 13px 22px; background: #F7F9FC; border-top: 1px solid #E4E9F0; display: flex; align-items: center; justify-content: flex-end; gap: 10px;">
+            <button class="btnS">Copy details</button>
+            <button class="btnS">Open Settings</button>
+            <button class="btnP">Try again</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div style="display: flex; flex-direction: column; gap: 9px;">
+      <span class="cap">Confirm · the point of no return</span>
+      <div class="frame" style="padding: 26px; display: flex; align-items: center; justify-content: center; background: #C6CFDC;">
+        <div style="width: 100%; background: #FFFFFF; border-radius: 7px; box-shadow: 0 8px 26px rgba(11, 30, 51, .22); overflow: hidden;">
+          <div style="padding: 20px 22px 16px; display: flex; gap: 14px;">
+            <div style="width: 36px; height: 36px; flex: 0 0 36px; border-radius: 50%; background: #F6EBCB; color: #8A6D12; display: flex; align-items: center; justify-content: center;">
+              <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><line x1="22" y1="2" x2="11" y2="13"></line><polygon points="22 2 15 22 11 13 2 9 22 2"></polygon></svg>
+            </div>
+            <div style="display: flex; flex-direction: column; gap: 9px; flex: 1;">
+              <span style="font-size: 15px; font-weight: 600;">Send 64 attendance emails?</span>
+              <span style="font-size: 12.5px; color: #3B475B; line-height: 1.6;">Each employee receives their own PDF, one email at a time. This cannot be undone.</span>
+
+              <div style="display: flex; flex-direction: column; gap: 7px; padding: 12px 14px; background: #F7F9FC; border: 1px solid #E4E9F0; border-radius: 5px;">
+                <div style="display: flex; justify-content: space-between; font-size: 12px;"><span style="color: #667287;">From</span><span style="color: #17222F; font-weight: 500;">Lalmisa Phacharahemwong</span></div>
+                <div style="display: flex; justify-content: space-between; font-size: 12px; gap: 16px;"><span style="color: #667287; flex: 0 0 auto;">Subject</span><span style="font-family: 'IBM Plex Sans Thai', 'IBM Plex Sans', Tahoma, sans-serif; color: #17222F; font-weight: 500; text-align: right;">บันทึกเวลาการเข้า - งานประจำเดือนกรกฎาคม 2569</span></div>
+                <div style="display: flex; justify-content: space-between; font-size: 12px;"><span style="color: #667287;">Excluded</span><span style="color: #9A5B18; font-weight: 500;">6 employees will not be sent</span></div>
+              </div>
+            </div>
+          </div>
+          <div style="padding: 13px 22px; background: #F7F9FC; border-top: 1px solid #E4E9F0; display: flex; align-items: center; justify-content: flex-end; gap: 10px;">
+            <button class="btnS">Cancel</button>
+            <button class="btnG">Yes, start sending</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= ROW 3 : close guard + bad file + toast ================= -->
+  <div style="display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: 22px;">
+
+    <div style="display: flex; flex-direction: column; gap: 9px;">
+      <span class="cap">Close guard · protects the session-only record</span>
+      <div class="frame" style="padding: 26px; display: flex; align-items: center; justify-content: center; background: #C6CFDC;">
+        <div style="width: 100%; background: #FFFFFF; border-radius: 7px; box-shadow: 0 8px 26px rgba(11, 30, 51, .22); overflow: hidden;">
+          <div style="padding: 20px 22px 16px; display: flex; gap: 14px;">
+            <div style="width: 36px; height: 36px; flex: 0 0 36px; border-radius: 50%; background: #F8EDE0; color: #9A5B18; display: flex; align-items: center; justify-content: center;">
+              <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"></path><line x1="12" y1="9" x2="12" y2="13"></line><line x1="12" y1="17" x2="12.01" y2="17"></line></svg>
+            </div>
+            <div style="display: flex; flex-direction: column; gap: 7px; flex: 1;">
+              <span style="font-size: 15px; font-weight: 600;">Close without saving the report?</span>
+              <span style="font-size: 12.5px; color: #3B475B; line-height: 1.6;">61 emails were sent in this session. The app keeps no history, so once it closes there will be no record of who has already received their report — and a second run could send duplicates.</span>
+            </div>
+          </div>
+          <div style="padding: 13px 22px; background: #F7F9FC; border-top: 1px solid #E4E9F0; display: flex; align-items: center; justify-content: flex-end; gap: 10px;">
+            <button class="btnS" style="color: #A72219; border-color: #E3B7B1;">Close anyway</button>
+            <button class="btnP">Save report first</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div style="display: flex; flex-direction: column; gap: 22px;">
+
+      <div style="display: flex; flex-direction: column; gap: 9px;">
+        <span class="cap">Inline error · wrong kind of file</span>
+        <div class="frame" style="padding: 18px;">
+          <div style="background: #FBE9E6; border: 1px solid #EFC7C1; border-radius: 6px; padding: 14px 16px; display: flex; gap: 12px;">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#A72219" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" style="flex: 0 0 17px; margin-top: 1px;"><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="8" x2="12" y2="12"></line><line x1="12" y1="16" x2="12.01" y2="16"></line></svg>
+            <div style="display: flex; flex-direction: column; gap: 5px;">
+              <span style="font-size: 13px; font-weight: 600; color: #7A1A13;">This file cannot be used as an employee list</span>
+              <span style="font-size: 12.5px; color: #7A1A13; line-height: 1.6;">The column <span class="m" style="font-size: 11.5px;">Employee ID</span> was not found. The list needs Employee ID, Email, First Name, and Last Name in the first row.</span>
+              <span style="font-size: 12px; color: #9A3A32;">Choose another file</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div style="display: flex; flex-direction: column; gap: 9px;">
+        <span class="cap">Confirmation · report saved</span>
+        <div class="frame" style="padding: 18px; display: flex; justify-content: flex-end; background: #F4F6F9;">
+          <div style="display: flex; align-items: center; gap: 12px; background: #FFFFFF; border: 1px solid #DDE3EC; border-left: 3px solid #1C6446; border-radius: 5px; padding: 12px 15px; box-shadow: 0 3px 12px rgba(11, 30, 51, .10);">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#1C6446" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex: 0 0 17px;"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path><polyline points="22 4 12 14.01 9 11.01"></polyline></svg>
+            <div style="display: flex; flex-direction: column; gap: 2px;">
+              <span style="font-size: 12.5px; font-weight: 500;">Report saved</span>
+              <span class="m" style="font-size: 11px; color: #667287;">D:\HR\Reports\attendance-2026-07.xlsx</span>
+            </div>
+            <span style="font-size: 12px; color: #1F4A76; font-weight: 500; margin-left: 8px;">Open</span>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+</div>
+</x-dc>
+</body>
+</html>

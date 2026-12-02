@@ -1,0 +1,25 @@
+#!/bin/bash
+# One connection attempt per explicitly requested service start. No reconnect loop.
+set -euo pipefail
+umask 077
+exec 9>/run/lock/tcf-office-vpn.lock
+flock -n 9 || exit 78
+install -d -m 700 /run/tcf-office-vpn
+ip -4 route show default > /run/tcf-office-vpn/default-before
+sha256sum /etc/resolv.conf > /run/tcf-office-vpn/dns-before
+ipsec_ready() { ipsec status tcf-office 2>/dev/null | grep -q 'INSTALLED, TRANSPORT'; }
+route_ready() { ip -4 route get 192.168.1.163 2>/dev/null | grep -q 'dev tcfvpn0'; }
+if ! ipsec_ready; then
+  timeout 8s ipsec up tcf-office > /run/tcf-office-vpn/connect.log 2>&1 || exit 78
+fi
+if ! route_ready; then
+  timeout 2s xl2tpd-control connect-lac tcf-office >/dev/null || exit 78
+  deadline=$((SECONDS + 6))
+  until route_ready; do
+    [ "$SECONDS" -lt "$deadline" ] || exit 78
+    sleep 0.5
+  done
+fi
+diff -q /run/tcf-office-vpn/default-before <(ip -4 route show default) >/dev/null || exit 78
+sha256sum -c /run/tcf-office-vpn/dns-before >/dev/null || exit 78
+printf 'Office connection ready for the requested operation.\n'

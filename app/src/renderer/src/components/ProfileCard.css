@@ -1,0 +1,93 @@
+/* Transparent welcome lock-up inside the home hero. */
+.profile-card {
+  position: relative;
+  z-index: 2;
+  width: min(57%, 760px);
+  min-width: 0;
+  padding: clamp(18px, 2.4vh, 28px) clamp(18px, 2.1vw, 32px);
+  background: transparent;
+}
+
+.profile-card__brandline {
+  display: grid;
+  grid-template-columns: minmax(0, max-content);
+  width: fit-content;
+  max-width: 100%;
+}
+
+.profile-card__welcome {
+  margin: 0;
+  padding-bottom: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  color: var(--white);
+  font-family: Georgia, 'Times New Roman', serif;
+  font-size: clamp(27px, 3.3vw, 50px);
+  font-weight: 400;
+  line-height: 1.08;
+  letter-spacing: -.03em;
+  text-shadow: 0 2px 3px var(--portal-cosmic-shadow);
+}
+
+.profile-card__welcome strong {
+  display: inline-block;
+  color: var(--portal-gold);
+  font-weight: 400;
+  background: var(--home-name-gloss);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  -webkit-text-stroke: .2px var(--home-name-rim);
+  text-shadow: none;
+  filter: drop-shadow(0 1px 0 var(--home-name-shadow));
+}
+
+.profile-card__promise {
+  /* The heading supplies the intrinsic width; this row fills that exact width. */
+  contain: inline-size;
+  display: grid;
+  grid-template-columns: minmax(24px, 1fr) auto auto auto;
+  width: 100%;
+  align-items: center;
+  gap: clamp(8px, 1.1vw, 18px);
+  margin: clamp(9px, 1.2vh, 13px) 0 0;
+  color: var(--home-caption);
+  font-size: clamp(8px, .76vw, 12px);
+  font-weight: 500;
+  letter-spacing: .4em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.profile-card__promise i {
+  display: block;
+  width: 100%;
+  height: 1px;
+  flex: 0 0 auto;
+  background: var(--home-hero-rule);
+}
+
+.profile-card__promise span:nth-of-type(2) { color: var(--portal-gold); }
+.profile-card__promise span:last-child { margin-right: -.4em; }
+
+.profile-card__role {
+  margin: clamp(13px, 1.8vh, 20px) 0 0;
+  color: var(--white);
+  font-size: clamp(14px, 1.45vw, 21px);
+  font-weight: 500;
+  letter-spacing: .035em;
+}
+
+.profile-card__workspace {
+  margin: 4px 0 0;
+  color: var(--home-caption);
+  font-size: clamp(12px, 1.05vw, 16px);
+  letter-spacing: .08em;
+  text-transform: lowercase;
+}
+
+@media (max-width: 720px) {
+  .profile-card { width: 72%; padding-inline: 14px; }
+  .profile-card__promise { letter-spacing: .18em; }
+}

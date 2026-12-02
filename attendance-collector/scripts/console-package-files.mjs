@@ -1,0 +1,6 @@
+export const consolePackageFiles = [
+  'src/employee-store.mjs','src/office-store.mjs','src/console-update-host.mjs','src/console-patch.mjs','src/patch-format.mjs','scripts/read-console-envelope.ps1','scripts/console-limited-receiver.ps1',
+  ...['console-worker.mjs','attendance-archive.mjs','iapf-archive-reader.mjs','console-drain.mjs','console-secrets.mjs','console-control.mjs','console-events.mjs','console-monitors.mjs','restart-password.mjs','queue.mjs','network-queue.mjs','runner.mjs','network-runner.mjs','central.mjs','machine-central.mjs','machine-provision.mjs','receiver-refresh.mjs','server-collection.mjs','lan-management.mjs','synology-reader.mjs','target.mjs','dev-gateway-client.mjs','office-lan.mjs','office-internet.mjs','internet-route-table.py','network-hpe.mjs','network-native.mjs','network-vendor.mjs','scanner.mjs'].map(file => 'src/' + file),
+  ...['configure-server-readers.mjs','protect-secret.ps1','validate-console-profile.mjs','console-startup.ps1','console-view.ps1','console-monitor-view.ps1','console-patch-windows.ps1'].map(file => 'scripts/' + file),
+  'Start Data Service.ps1','Start Data Service.cmd','Install Console.ps1','Install Console.cmd','runtime.lock.json','README-console.txt','package.json'
+]

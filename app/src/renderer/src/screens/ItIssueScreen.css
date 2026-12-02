@@ -1,0 +1,44 @@
+.it-issues { display:grid;gap:14px;color:var(--white); }
+.it-issues button { display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:34px;padding:7px 12px;border:1px solid var(--portal-edge);border-radius:8px;background:var(--portal-inset);color:var(--white);font:inherit;font-size:12px;cursor:pointer; }
+.it-issues button:hover:not(:disabled) { border-color:var(--portal-cyan); }
+.it-issues button:disabled { opacity:.55;cursor:default; }
+.it-issues button:focus-visible,.it-issues input:focus-visible,.it-issues select:focus-visible,.it-issues textarea:focus-visible { outline:2px solid var(--portal-cyan);outline-offset:3px; }
+.it-issues .it-issues__primary { background:var(--primary); }
+.it-issues label { display:grid;gap:6px;min-width:0;color:var(--text-muted);font-size:12px; }
+.it-issues input,.it-issues select,.it-issues textarea { width:100%;min-width:0;padding:9px 11px;border:1px solid var(--portal-edge);border-radius:7px;background:var(--portal-inset);color:var(--white);font:inherit;font-size:13px; }
+.it-issues textarea { resize:vertical;min-height:95px;line-height:1.5; }
+.it-issues__toolbar { display:flex;gap:10px;align-items:end;flex-wrap:wrap; }
+.it-issues__toolbar>label:first-child { flex:1;min-width:220px; }
+.it-issues__scope,.it-issues small { color:var(--text-muted);font-size:11px;line-height:1.5; }
+.it-issues__scope { margin:0; }
+.it-issues__error { margin:0;color:var(--danger-600);font-size:13px; }
+.it-issues__message { margin:0;color:var(--ok-600);font-size:13px; }
+.it-issues__layout { display:grid;grid-template-columns:minmax(280px,.75fr) minmax(0,1.25fr);gap:16px;align-items:start; }
+.it-issues__list { display:grid;gap:9px;min-width:0; }
+.it-issues__panel { min-width:0;padding:20px;border:1px solid var(--portal-edge);border-radius:12px;background:var(--portal-surface); }
+.it-issues__panel>header { display:flex;align-items:start;justify-content:space-between;gap:15px; }
+.it-issues h2 { margin:3px 0 10px;font-size:19px;line-height:1.4;overflow-wrap:anywhere; }
+.it-issues h3 { margin:18px 0 10px;font-size:14px; }
+.it-issues__new,.it-issues__manage { display:grid;grid-template-columns:1fr 1fr;gap:13px; }
+.it-issues__wide,.it-issues__manage>h3 { grid-column:1/-1; }
+.it-issues footer { display:flex;justify-content:space-between;align-items:center;gap:12px; }
+.it-issues .it-issues__row { display:grid;gap:7px;text-align:left;justify-content:stretch;padding:13px;overflow-wrap:anywhere; }
+.it-issues__row>span { display:flex;justify-content:space-between;align-items:center;gap:10px; }
+.it-issues__row>strong { font-size:14px;line-height:1.4; }
+.it-issues__row.is-selected { border-color:var(--portal-cyan);box-shadow:inset 0 0 18px color-mix(in srgb,var(--portal-cyan) 8%,transparent); }
+.it-issues__status { display:inline-flex;align-items:center;white-space:nowrap;padding:3px 7px;border-radius:12px;background:var(--portal-inset);color:var(--portal-cyan);font-size:10px; }
+.it-issues__status--resolved,.it-issues__status--closed { color:var(--ok-600); }
+.it-issues__status--in_progress { color:var(--warn-600); }
+.it-issues .it-issues__urgent { color:var(--danger-600);font-weight:600; }
+.it-issues__body { white-space:pre-wrap;overflow-wrap:anywhere;font-size:13px;line-height:1.6;user-select:text; }
+.it-issues__manage { padding:14px;margin-top:18px;background:var(--portal-inset);border:1px solid var(--portal-edge);border-radius:9px; }
+.it-issues__manage>h3 { margin:0; }
+.it-issues__history { display:grid;gap:10px;list-style:none;padding:0;margin:14px 0 20px; }
+.it-issues__history>li { border-left:2px solid var(--portal-edge);padding:4px 0 5px 12px; }
+.it-issues__history header { display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;font-size:12px; }
+.it-issues__history p { margin:5px 0; }
+.it-issues__comment { display:grid;gap:10px;border-top:1px solid var(--portal-edge);padding-top:15px; }
+.it-issues__empty { color:var(--text-muted);font-size:13px;padding:24px 8px;text-align:center; }
+.it-issues__pages { padding:5px 0; }
+@media(max-width:950px) { .it-issues__layout { grid-template-columns:1fr; }.it-issues__list { max-height:440px;overflow:auto; } }
+@media(max-width:600px) { .it-issues__new,.it-issues__manage { grid-template-columns:1fr; }.it-issues__panel { padding:14px; }.it-issues footer { flex-wrap:wrap; } }

@@ -1,0 +1,13 @@
+[Unit]
+Description=One authenticated local office VPN request
+
+[Service]
+Type=exec
+ExecStart=/usr/bin/python3 /usr/local/libexec/tcf-office-vpn-control.py
+StandardInput=socket
+StandardOutput=socket
+StandardError=journal
+User=root
+NoNewPrivileges=yes
+TimeoutStartSec=30
+RuntimeMaxSec=30

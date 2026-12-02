@@ -1,0 +1,258 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Sans+Thai:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+  <style>
+    * { box-sizing: border-box; }
+    body { margin: 0; background: #FFFFFF; }
+    a { color: #1F4A76; text-decoration: none; }
+    a:hover { color: #0E2A47; }
+    .m { font-family: 'IBM Plex Mono', monospace; }
+    .cap { font-family: 'IBM Plex Mono', monospace; font-size: 10.5px; font-weight: 500; letter-spacing: 0.13em; text-transform: uppercase; color: #8A6D12; }
+    .sub { font-family: 'IBM Plex Mono', monospace; font-size: 9.5px; letter-spacing: 0.08em; color: #8FA1B6; }
+    .sw { display: flex; flex-direction: column; gap: 6px; }
+    .chip { height: 54px; border-radius: 5px; border: 1px solid rgba(23,34,47,.09); }
+    .bdg { display: inline-flex; align-items: center; gap: 5px; height: 22px; padding: 0 9px; border-radius: 3px; font-family: 'IBM Plex Mono', monospace; font-size: 10.5px; font-weight: 500; letter-spacing: 0.04em; white-space: nowrap; }
+    h2 { margin: 0; font-size: 17px; font-weight: 600; letter-spacing: -0.011em; }
+    .sec { display: flex; flex-direction: column; gap: 15px; }
+    .rule { height: 1px; background: #E4E9F0; }
+  </style>
+</helmet>
+
+<div style="width: 1280px; min-height: 1500px; padding: 38px 44px 52px; font-family: 'IBM Plex Sans', 'IBM Plex Sans Thai', 'Segoe UI', Tahoma, sans-serif; color: #17222F; background: #FFFFFF; display: flex; flex-direction: column; gap: 34px;">
+
+  <!-- header -->
+  <div style="display: flex; align-items: flex-end; justify-content: space-between; gap: 32px; padding-bottom: 22px; border-bottom: 2px solid #0E2A47;">
+    <div style="display: flex; flex-direction: column; gap: 6px;">
+      <span class="cap">Attendance Mail Sender · Phase 2</span>
+      <h1 style="margin: 0; font-size: 28px; font-weight: 600; letter-spacing: -0.016em;">Design system</h1>
+      <p style="margin: 0; font-size: 13.5px; color: #5C6B80; max-width: 66ch; line-height: 1.6;">Dark navy carries the chrome, gold marks what is active or irreversible, and every status is stated in words and an icon as well as colour.</p>
+    </div>
+    <div style="display: flex; gap: 26px; padding-bottom: 3px;">
+      <div style="display: flex; flex-direction: column; gap: 2px;"><span class="sub">Window</span><span class="m" style="font-size: 12.5px;">1280 × 800</span></div>
+      <div style="display: flex; flex-direction: column; gap: 2px;"><span class="sub">Sidebar</span><span class="m" style="font-size: 12.5px;">240 px</span></div>
+      <div style="display: flex; flex-direction: column; gap: 2px;"><span class="sub">Header</span><span class="m" style="font-size: 12.5px;">56 px</span></div>
+      <div style="display: flex; flex-direction: column; gap: 2px;"><span class="sub">Gutter</span><span class="m" style="font-size: 12.5px;">24 px</span></div>
+    </div>
+  </div>
+
+  <!-- ============== COLOR ============== -->
+  <div class="sec">
+    <h2>Colour</h2>
+
+    <div style="display: flex; flex-direction: column; gap: 7px;">
+      <span class="sub" style="color: #667287;">NAVY · chrome, primary actions, the app's voice</span>
+      <div style="display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 10px;">
+        <div class="sw"><div class="chip" style="background: #0A1F35;"></div><span class="m" style="font-size: 10.5px;">#0A1F35</span><span class="sub">sidebar</span></div>
+        <div class="sw"><div class="chip" style="background: #0E2A47;"></div><span class="m" style="font-size: 10.5px;">#0E2A47</span><span class="sub">primary · brand</span></div>
+        <div class="sw"><div class="chip" style="background: #16375A;"></div><span class="m" style="font-size: 10.5px;">#16375A</span><span class="sub">hover</span></div>
+        <div class="sw"><div class="chip" style="background: #1F4A76;"></div><span class="m" style="font-size: 10.5px;">#1F4A76</span><span class="sub">link</span></div>
+        <div class="sw"><div class="chip" style="background: #2A4361;"></div><span class="m" style="font-size: 10.5px;">#2A4361</span><span class="sub">on-navy border</span></div>
+        <div class="sw"><div class="chip" style="background: #9FB4C9;"></div><span class="m" style="font-size: 10.5px;">#9FB4C9</span><span class="sub">on-navy muted</span></div>
+      </div>
+    </div>
+
+    <div style="display: flex; flex-direction: column; gap: 7px;">
+      <span class="sub" style="color: #667287;">GOLD · the active step, and the one action that cannot be undone</span>
+      <div style="display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 10px;">
+        <div class="sw"><div class="chip" style="background: #C8A02C;"></div><span class="m" style="font-size: 10.5px;">#C8A02C</span><span class="sub">accent</span></div>
+        <div class="sw"><div class="chip" style="background: #DDB84A;"></div><span class="m" style="font-size: 10.5px;">#DDB84A</span><span class="sub">accent hover</span></div>
+        <div class="sw"><div class="chip" style="background: #8A6D12;"></div><span class="m" style="font-size: 10.5px;">#8A6D12</span><span class="sub">gold text on white</span></div>
+        <div class="sw"><div class="chip" style="background: #F6EBCB;"></div><span class="m" style="font-size: 10.5px;">#F6EBCB</span><span class="sub">accent wash</span></div>
+        <div class="sw" style="grid-column: span 2;"><div class="chip" style="background: #FFFFFF; border: 1px dashed #C8A02C; display: flex; align-items: center; padding: 0 12px;"><span style="font-size: 11.5px; color: #8A6D12;">Gold is never a status colour — only chrome and emphasis.</span></div></div>
+      </div>
+    </div>
+
+    <div style="display: flex; flex-direction: column; gap: 7px;">
+      <span class="sub" style="color: #667287;">NEUTRALS · navy-biased, never a flat grey</span>
+      <div style="display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 10px;">
+        <div class="sw"><div class="chip" style="background: #FFFFFF;"></div><span class="m" style="font-size: 10.5px;">#FFFFFF</span><span class="sub">card</span></div>
+        <div class="sw"><div class="chip" style="background: #F4F6F9;"></div><span class="m" style="font-size: 10.5px;">#F4F6F9</span><span class="sub">canvas</span></div>
+        <div class="sw"><div class="chip" style="background: #DDE3EC;"></div><span class="m" style="font-size: 10.5px;">#DDE3EC</span><span class="sub">border</span></div>
+        <div class="sw"><div class="chip" style="background: #C4CDDA;"></div><span class="m" style="font-size: 10.5px;">#C4CDDA</span><span class="sub">border strong</span></div>
+        <div class="sw"><div class="chip" style="background: #667287;"></div><span class="m" style="font-size: 10.5px;">#667287</span><span class="sub">muted text</span></div>
+        <div class="sw"><div class="chip" style="background: #17222F;"></div><span class="m" style="font-size: 10.5px;">#17222F</span><span class="sub">text</span></div>
+      </div>
+    </div>
+
+    <div style="display: flex; flex-direction: column; gap: 7px;">
+      <span class="sub" style="color: #667287;">STATUS · always paired with an icon and a word</span>
+      <div style="display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 10px;">
+        <div class="sw"><div class="chip" style="background: #1C6446;"></div><span class="m" style="font-size: 10.5px;">#1C6446</span><span class="sub">ready · sent</span></div>
+        <div class="sw"><div class="chip" style="background: #E3F0E9;"></div><span class="m" style="font-size: 10.5px;">#E3F0E9</span><span class="sub">wash</span></div>
+        <div class="sw"><div class="chip" style="background: #9A5B18;"></div><span class="m" style="font-size: 10.5px;">#9A5B18</span><span class="sub">needs attention</span></div>
+        <div class="sw"><div class="chip" style="background: #F8EDE0;"></div><span class="m" style="font-size: 10.5px;">#F8EDE0</span><span class="sub">wash</span></div>
+        <div class="sw"><div class="chip" style="background: #A72219;"></div><span class="m" style="font-size: 10.5px;">#A72219</span><span class="sub">failed</span></div>
+        <div class="sw"><div class="chip" style="background: #FBE9E6;"></div><span class="m" style="font-size: 10.5px;">#FBE9E6</span><span class="sub">wash</span></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="rule"></div>
+
+  <!-- ============== TYPE ============== -->
+  <div class="sec">
+    <h2>Typeface and scale</h2>
+    <p style="margin: 0; font-size: 13px; color: #5C6B80; max-width: 78ch; line-height: 1.6;">IBM Plex Sans Thai is not a style preference — the subject line, the message body, and employee nicknames are Thai, and the family carries Latin and Thai at matching weights. IBM Plex Mono is reserved for anything the machine produced: IDs, filenames, paths, timestamps, and every counted number.</p>
+
+    <div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px;">
+      <div style="border: 1px solid #E4E9F0; border-radius: 6px; padding: 16px 18px; display: flex; flex-direction: column; gap: 8px;">
+        <span class="sub">UI · IBM Plex Sans</span>
+        <span style="font-size: 27px; font-weight: 600; letter-spacing: -0.015em;">Sending completed</span>
+        <span class="m" style="font-size: 10.5px; color: #667287;">400 · 500 · 600</span>
+      </div>
+      <div style="border: 1px solid #E4E9F0; border-radius: 6px; padding: 16px 18px; display: flex; flex-direction: column; gap: 8px;">
+        <span class="sub">THAI · IBM Plex Sans Thai</span>
+        <span style="font-family: 'IBM Plex Sans Thai', sans-serif; font-size: 21px; font-weight: 500; line-height: 1.45;">กรกฎาคม 2569</span>
+        <span class="m" style="font-size: 10.5px; color: #667287;">400 · 500 · 600</span>
+      </div>
+      <div style="border: 1px solid #E4E9F0; border-radius: 6px; padding: 16px 18px; display: flex; flex-direction: column; gap: 8px;">
+        <span class="sub">DATA · IBM Plex Mono</span>
+        <span class="m" style="font-size: 21px; font-weight: 500; font-variant-numeric: tabular-nums;">5002 · 61/64</span>
+        <span class="m" style="font-size: 10.5px; color: #667287;">400 · 500 · tabular</span>
+      </div>
+    </div>
+
+    <div style="display: grid; grid-template-columns: 148px 1fr; gap: 0 22px; align-items: baseline; border-top: 1px solid #E4E9F0; padding-top: 15px;">
+      <span class="m" style="font-size: 10.5px; color: #8FA1B6; padding: 7px 0;">30 / 500 / mono</span><span class="m" style="font-size: 30px; font-weight: 500; padding: 7px 0; border-bottom: 1px solid #F2F5F9;">70</span>
+      <span class="m" style="font-size: 10.5px; color: #8FA1B6; padding: 7px 0;">21 / 600 / −0.012em</span><span style="font-size: 21px; font-weight: 600; letter-spacing: -0.012em; padding: 7px 0; border-bottom: 1px solid #F2F5F9;">Review before sending</span>
+      <span class="m" style="font-size: 10.5px; color: #8FA1B6; padding: 7px 0;">15 / 600</span><span style="font-size: 15px; font-weight: 600; padding: 7px 0; border-bottom: 1px solid #F2F5F9;">Screen title</span>
+      <span class="m" style="font-size: 10.5px; color: #8FA1B6; padding: 7px 0;">13.5 / 400</span><span style="font-size: 13.5px; padding: 7px 0; border-bottom: 1px solid #F2F5F9;">Body — the default for everything a person reads</span>
+      <span class="m" style="font-size: 10.5px; color: #8FA1B6; padding: 7px 0;">12.5 / 400</span><span style="font-size: 12.5px; padding: 7px 0; border-bottom: 1px solid #F2F5F9;">Table cell and control label</span>
+      <span class="m" style="font-size: 10.5px; color: #8FA1B6; padding: 7px 0;">11.5 / 400</span><span style="font-size: 11.5px; color: #667287; padding: 7px 0; border-bottom: 1px solid #F2F5F9;">Hint and secondary meta</span>
+      <span class="m" style="font-size: 10.5px; color: #8FA1B6; padding: 7px 0;">10 / 500 / 0.11em</span><span class="m" style="font-size: 10px; font-weight: 500; letter-spacing: 0.11em; text-transform: uppercase; color: #667287; padding: 7px 0;">Field label</span>
+    </div>
+  </div>
+
+  <div class="rule"></div>
+
+  <!-- ============== STATUS ============== -->
+  <div class="sec">
+    <h2>Status vocabulary</h2>
+    <p style="margin: 0; font-size: 13px; color: #5C6B80; max-width: 78ch; line-height: 1.6;">Seven states, each with its own icon so that colour is never the only signal. The sentence beside the badge is what the operator actually reads — the enum name never reaches the screen.</p>
+
+    <div style="display: grid; grid-template-columns: 150px 200px 1fr; gap: 0 20px; align-items: center;">
+
+      <span class="sub" style="padding-bottom: 9px; border-bottom: 1px solid #DDE3EC;">BADGE</span>
+      <span class="sub" style="padding-bottom: 9px; border-bottom: 1px solid #DDE3EC;">INTERNAL NAME</span>
+      <span class="sub" style="padding-bottom: 9px; border-bottom: 1px solid #DDE3EC;">WHAT THE OPERATOR SEES</span>
+
+      <div style="padding: 11px 0; border-bottom: 1px solid #F2F5F9;"><span class="bdg" style="background: #E3F0E9; color: #1C6446;"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>READY</span></div>
+      <span class="m" style="font-size: 11px; color: #667287; padding: 11px 0; border-bottom: 1px solid #F2F5F9;">READY</span>
+      <span style="font-size: 12.5px; padding: 11px 0; border-bottom: 1px solid #F2F5F9;">Matched and verified. The only state that can be sent.</span>
+
+      <div style="padding: 11px 0; border-bottom: 1px solid #F2F5F9;"><span class="bdg" style="background: #F8EDE0; color: #9A5B18;"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="9" y1="15" x2="15" y2="15"></line></svg>MISSING PDF</span></div>
+      <span class="m" style="font-size: 11px; color: #667287; padding: 11px 0; border-bottom: 1px solid #F2F5F9;">MISSING_PDF</span>
+      <span style="font-size: 12.5px; padding: 11px 0; border-bottom: 1px solid #F2F5F9;">No attendance PDF was found for employee ID 5004.</span>
+
+      <div style="padding: 11px 0; border-bottom: 1px solid #F2F5F9;"><span class="bdg" style="background: #F8EDE0; color: #9A5B18;"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>DUPLICATE</span></div>
+      <span class="m" style="font-size: 11px; color: #667287; padding: 11px 0; border-bottom: 1px solid #F2F5F9;">DUPLICATE_PDF</span>
+      <span style="font-size: 12.5px; padding: 11px 0; border-bottom: 1px solid #F2F5F9;">Two PDFs were found for 5011. Remove one and scan again.</span>
+
+      <div style="padding: 11px 0; border-bottom: 1px solid #F2F5F9;"><span class="bdg" style="background: #F8EDE0; color: #9A5B18;"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path><circle cx="8.5" cy="7" r="4"></circle><line x1="18" y1="8" x2="23" y2="13"></line><line x1="23" y1="8" x2="18" y2="13"></line></svg>NAME</span></div>
+      <span class="m" style="font-size: 11px; color: #667287; padding: 11px 0; border-bottom: 1px solid #F2F5F9;">NAME_MISMATCH</span>
+      <span style="font-size: 12.5px; padding: 11px 0; border-bottom: 1px solid #F2F5F9;">The PDF is named Thongdi; the list says Thongdee.</span>
+
+      <div style="padding: 11px 0; border-bottom: 1px solid #F2F5F9;"><span class="bdg" style="background: #F8EDE0; color: #9A5B18;"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"></path><line x1="12" y1="9" x2="12" y2="13"></line><line x1="12" y1="17" x2="12.01" y2="17"></line></svg>FILE NAME</span></div>
+      <span class="m" style="font-size: 11px; color: #667287; padding: 11px 0; border-bottom: 1px solid #F2F5F9;">INVALID_PDF_FILENAME</span>
+      <span style="font-size: 12.5px; padding: 11px 0; border-bottom: 1px solid #F2F5F9;">A file for 5019 exists but its name does not follow the required format.</span>
+
+      <div style="padding: 11px 0; border-bottom: 1px solid #F2F5F9;"><span class="bdg" style="background: #EBF0F7; color: #1F4A76;"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2"></rect><path d="M7 11V7a5 5 0 0 1 10 0v4"></path></svg>SENT</span></div>
+      <span class="m" style="font-size: 11px; color: #667287; padding: 11px 0; border-bottom: 1px solid #F2F5F9;">SENT</span>
+      <span style="font-size: 12.5px; padding: 11px 0; border-bottom: 1px solid #F2F5F9;">Sent at 14:33:30 — cannot be sent again this session. The action is disabled, not hidden.</span>
+
+      <div style="padding: 11px 0;"><span class="bdg" style="background: #FBE9E6; color: #A72219;"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><line x1="15" y1="9" x2="9" y2="15"></line><line x1="9" y1="9" x2="15" y2="15"></line></svg>FAILED</span></div>
+      <span class="m" style="font-size: 11px; color: #667287; padding: 11px 0;">FAILED</span>
+      <span style="font-size: 12.5px; padding: 11px 0;">The reason in plain words, plus a Send button for that one person.</span>
+
+    </div>
+  </div>
+
+  <div class="rule"></div>
+
+  <!-- ============== CONTROLS ============== -->
+  <div class="sec">
+    <h2>Controls</h2>
+
+    <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 26px;">
+
+      <div style="display: flex; flex-direction: column; gap: 13px;">
+        <span class="sub" style="color: #667287;">BUTTONS · 34 px tall, 4 px radius</span>
+        <div style="display: flex; flex-wrap: wrap; gap: 10px; align-items: center;">
+          <button style="height: 34px; padding: 0 16px; border-radius: 4px; background: #0E2A47; color: #FFFFFF; border: none; font-family: inherit; font-size: 12.5px; font-weight: 500;">Primary</button>
+          <button style="display: flex; align-items: center; gap: 8px; height: 34px; padding: 0 18px; border-radius: 4px; background: #C8A02C; color: #12212F; border: none; font-family: inherit; font-size: 12.5px; font-weight: 600;">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><line x1="22" y1="2" x2="11" y2="13"></line><polygon points="22 2 15 22 11 13 2 9 22 2"></polygon></svg>
+            Irreversible
+          </button>
+          <button style="height: 34px; padding: 0 16px; border-radius: 4px; background: #FFFFFF; color: #17222F; border: 1px solid #C4CDDA; font-family: inherit; font-size: 12.5px; font-weight: 500;">Secondary</button>
+          <button style="height: 34px; padding: 0 16px; border-radius: 4px; background: #FFFFFF; color: #A72219; border: 1px solid #E3B7B1; font-family: inherit; font-size: 12.5px; font-weight: 500;">Destructive</button>
+          <button disabled style="height: 34px; padding: 0 16px; border-radius: 4px; background: #F4F6F9; color: #A9B4C2; border: 1px solid #DDE3EC; font-family: inherit; font-size: 12.5px; font-weight: 500;">Disabled</button>
+          <span style="height: 34px; padding: 0 16px; border-radius: 4px; background: #FFFFFF; color: #17222F; border: 1px solid #C4CDDA; font-family: inherit; font-size: 12.5px; font-weight: 500; display: flex; align-items: center; outline: 2px solid #C8A02C; outline-offset: 2px;">Focus ring</span>
+        </div>
+        <span style="font-size: 12px; color: #667287; line-height: 1.6;">Gold is used for exactly one button in the whole application: the one that puts email on the wire. Everywhere else the primary action is navy.</span>
+      </div>
+
+      <div style="display: flex; flex-direction: column; gap: 13px;">
+        <span class="sub" style="color: #667287;">FIELDS · 34 px tall, 1 px #C4CDDA</span>
+        <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 11px;">
+          <div style="height: 34px; border: 1px solid #C4CDDA; border-radius: 4px; background: #FFFFFF; display: flex; align-items: center; padding: 0 11px; font-size: 12.5px;">Text input</div>
+          <div style="height: 34px; border: 1px solid #0E2A47; border-radius: 4px; background: #FFFFFF; display: flex; align-items: center; padding: 0 11px; font-size: 12.5px; outline: 2px solid #C8A02C; outline-offset: 1px;">Focused</div>
+          <div style="height: 34px; border: 1px solid #C4CDDA; border-radius: 4px; background: #FFFFFF; display: flex; align-items: center; justify-content: space-between; padding: 0 11px; font-size: 12.5px;">Select<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#667287" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg></div>
+          <div style="height: 34px; border: 1px solid #EFC7C1; border-radius: 4px; background: #FEF7F6; display: flex; align-items: center; padding: 0 11px; font-size: 12.5px; color: #A72219;">Invalid value</div>
+        </div>
+        <div style="display: flex; align-items: center; gap: 18px; padding-top: 2px;">
+          <span style="display: inline-flex; align-items: center; gap: 8px; font-size: 12.5px;"><span style="width: 15px; height: 15px; border-radius: 50%; border: 5px solid #0E2A47; background: #FFFFFF;"></span>Selected</span>
+          <span style="display: inline-flex; align-items: center; gap: 8px; font-size: 12.5px; color: #3B475B;"><span style="width: 15px; height: 15px; border-radius: 50%; border: 1px solid #C4CDDA; background: #FFFFFF;"></span>Not selected</span>
+          <span style="display: inline-flex; align-items: center; gap: 8px; font-size: 12.5px; color: #A9B4C2;"><span style="width: 15px; height: 15px; border-radius: 50%; border: 1px solid #E4E9F0; background: #F4F6F9;"></span>Unavailable</span>
+        </div>
+      </div>
+    </div>
+
+    <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 26px; padding-top: 6px;">
+
+      <div style="display: flex; flex-direction: column; gap: 13px;">
+        <span class="sub" style="color: #667287;">TABLE · 10 px header, 12.5 px cell, 1 px hairlines</span>
+        <div style="border: 1px solid #DDE3EC; border-radius: 6px; overflow: hidden;">
+          <div style="display: flex; padding: 11px 14px 8px; border-bottom: 1px solid #DDE3EC;">
+            <span class="m" style="flex: 1; font-size: 10px; font-weight: 500; letter-spacing: 0.11em; text-transform: uppercase; color: #667287;">Employee</span>
+            <span class="m" style="width: 96px; font-size: 10px; font-weight: 500; letter-spacing: 0.11em; text-transform: uppercase; color: #667287;">Status</span>
+          </div>
+          <div style="display: flex; align-items: center; padding: 10px 14px; border-bottom: 1px solid #EDF1F6;">
+            <div style="flex: 1;"><div style="font-size: 12.5px; font-weight: 500;">Surasak Nakngam</div><div class="m" style="font-size: 11px; color: #667287;">5002</div></div>
+            <span style="width: 96px;"><span class="bdg" style="background: #E3F0E9; color: #1C6446;"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>READY</span></span>
+          </div>
+          <div style="display: flex; align-items: center; padding: 10px 14px; background: #FDF8F2;">
+            <div style="flex: 1;"><div style="font-size: 12.5px; font-weight: 500;">Somsak Jaidee</div><div class="m" style="font-size: 11px; color: #667287;">5004</div></div>
+            <span style="width: 96px;"><span class="bdg" style="background: #F8EDE0; color: #9A5B18;"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="9" y1="15" x2="15" y2="15"></line></svg>MISSING</span></span>
+          </div>
+        </div>
+        <span style="font-size: 12px; color: #667287; line-height: 1.6;">A row that needs attention carries a faint warm tint as well as its badge, so a problem is visible before the eye reaches the status column.</span>
+      </div>
+
+      <div style="display: flex; flex-direction: column; gap: 13px;">
+        <span class="sub" style="color: #667287;">MEASUREMENTS</span>
+        <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 9px 22px;">
+          <div style="display: flex; justify-content: space-between; font-size: 12.5px; padding: 6px 0; border-bottom: 1px solid #F2F5F9;"><span style="color: #667287;">Spacing steps</span><span class="m" style="font-size: 11.5px;">4 8 12 16 20 24</span></div>
+          <div style="display: flex; justify-content: space-between; font-size: 12.5px; padding: 6px 0; border-bottom: 1px solid #F2F5F9;"><span style="color: #667287;">Card radius</span><span class="m" style="font-size: 11.5px;">6 px</span></div>
+          <div style="display: flex; justify-content: space-between; font-size: 12.5px; padding: 6px 0; border-bottom: 1px solid #F2F5F9;"><span style="color: #667287;">Control radius</span><span class="m" style="font-size: 11.5px;">4 px</span></div>
+          <div style="display: flex; justify-content: space-between; font-size: 12.5px; padding: 6px 0; border-bottom: 1px solid #F2F5F9;"><span style="color: #667287;">Badge radius</span><span class="m" style="font-size: 11.5px;">3 px</span></div>
+          <div style="display: flex; justify-content: space-between; font-size: 12.5px; padding: 6px 0; border-bottom: 1px solid #F2F5F9;"><span style="color: #667287;">Icon grid</span><span class="m" style="font-size: 11.5px;">12 / 14 / 16 / 20</span></div>
+          <div style="display: flex; justify-content: space-between; font-size: 12.5px; padding: 6px 0; border-bottom: 1px solid #F2F5F9;"><span style="color: #667287;">Icon stroke</span><span class="m" style="font-size: 11.5px;">1.8 – 2.0</span></div>
+          <div style="display: flex; justify-content: space-between; font-size: 12.5px; padding: 6px 0; border-bottom: 1px solid #F2F5F9;"><span style="color: #667287;">Shadow</span><span class="m" style="font-size: 11.5px;">dialogs only</span></div>
+          <div style="display: flex; justify-content: space-between; font-size: 12.5px; padding: 6px 0; border-bottom: 1px solid #F2F5F9;"><span style="color: #667287;">Animation</span><span class="m" style="font-size: 11.5px;">progress only</span></div>
+        </div>
+        <span style="font-size: 12px; color: #667287; line-height: 1.6;">No gradients anywhere. The only moving things in the application are the progress bar and the spinner during a scan.</span>
+      </div>
+    </div>
+  </div>
+
+</div>
+</x-dc>
+</body>
+</html>

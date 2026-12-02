@@ -1,0 +1,161 @@
+@import './tokens.css';
+
+/*
+ * The typefaces themselves are imported from `theme/fonts.ts`, which pulls the
+ * bundled IBM Plex subsets. The stacks in tokens.css fall back to Segoe UI and
+ * Tahoma, both of which ship with Windows and both of which render Thai.
+ */
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+}
+
+body {
+  margin: 0;
+  background: var(--canvas);
+  color: var(--text);
+  font-family: var(--font-ui);
+  font-size: var(--text-body);
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  /* A desktop application is not a web page: no rubber-banding, no text
+     selection on chrome, no drag-and-drop of the UI itself. */
+  overflow: hidden;
+  user-select: none;
+  cursor: default;
+}
+
+/* Anything the operator may legitimately want to copy opts back in. */
+.selectable {
+  user-select: text;
+  cursor: text;
+}
+
+button {
+  font-family: inherit;
+  cursor: pointer;
+}
+
+button:disabled {
+  cursor: not-allowed;
+}
+
+:focus-visible {
+  outline: 2px solid var(--gold-500);
+  outline-offset: 2px;
+  border-radius: var(--radius-control);
+}
+
+::-webkit-scrollbar {
+  width: 11px;
+  height: 11px;
+}
+
+/*
+ * The inset is transparent rather than the canvas colour: these scroll inside
+ * cards as often as on the page, and a canvas-coloured gap drew a dark outline
+ * around the thumb everywhere it was not actually on the canvas.
+ */
+::-webkit-scrollbar-thumb {
+  background: var(--border);
+  border-radius: 6px;
+  border: 3px solid transparent;
+  background-clip: content-box;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--border-strong);
+  background-clip: content-box;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+/* --- shared type helpers ------------------------------------------------ */
+
+.mono {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+.thai {
+  font-family: var(--font-thai);
+}
+
+.label {
+  font-family: var(--font-mono);
+  font-size: var(--text-label);
+  font-weight: 500;
+  letter-spacing: 0.11em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+
+.hint {
+  font-size: var(--text-hint);
+  color: var(--text-muted);
+  line-height: 1.5;
+}
+
+.truncate {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/*
+ * A button that behaves like a link. Lives here rather than in one screen's
+ * stylesheet because three screens use it and only one was defining it.
+ *
+ * Hover goes lighter. It went to `--navy-800` on the light theme, which was
+ * the right direction then and is the wrong one now.
+ */
+.linkish {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  background: none;
+  border: none;
+  padding: 0;
+  font-family: inherit;
+  font-size: var(--text-hint);
+  font-weight: 500;
+  color: var(--link);
+}
+
+.linkish:hover {
+  color: var(--white);
+  text-decoration: underline;
+}
+
+.linkish--muted {
+  color: var(--text-muted);
+  font-weight: 400;
+}
+
+.network-alarm {
+  border-color: var(--network-alarm) !important;
+  animation: network-alarm-pulse 1.5s ease-in-out infinite !important;
+}
+.network-program-warning { display: inline-flex; align-items: center; margin-top: 3px; color: var(--network-alarm); font-size: 10px; font-weight: 700; line-height: 1.3; }
+@keyframes network-alarm-pulse {
+  0%, 100% { box-shadow: inset 0 0 5px color-mix(in srgb, var(--network-alarm) 55%, transparent), 0 0 7px color-mix(in srgb, var(--network-alarm) 65%, transparent); }
+  50% { box-shadow: inset 0 0 14px color-mix(in srgb, var(--network-alarm) 80%, transparent), 0 0 23px var(--network-alarm), 0 0 0 1px var(--network-alarm); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .network-alarm { animation: none !important; box-shadow: 0 0 0 1px var(--network-alarm); }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

@@ -1,0 +1,46 @@
+{
+  "name": "tcf-asset-api",
+  "version": "0.2.48",
+  "description": "TCF ASSET โ€” department inventory API behind TCF Connect.",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=24"
+  },
+  "scripts": {
+    "postinstall": "node scripts/patch-zkteco.cjs",
+    "db:init": "node scripts/local-db.ts init",
+    "db:start": "node scripts/local-db.ts start",
+    "db:stop": "node scripts/local-db.ts stop",
+    "db:status": "node scripts/local-db.ts status",
+    "db:reset": "node scripts/local-db.ts reset",
+    "start": "node --env-file-if-exists=.env.local src/main.ts",
+    "dev": "node --watch --env-file-if-exists=.env.local src/main.ts",
+    "db:migrate": "node --env-file-if-exists=.env.local src/db/migrate.ts",
+    "db:dictionary": "node --env-file-if-exists=.env.local scripts/db-dictionary.ts",
+    "workspace:import-local": "node --env-file-if-exists=.env.local scripts/import-desktop-directory.ts",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "@graphland/zkteco": "^0.1.0",
+    "exceljs": "^4.4.0",
+    "express": "^5.2.1",
+    "multer": "^2.4.0",
+    "nodemailer": "^10.0.13",
+    "pg": "^8.23.0",
+    "zod": "^4.6.5"
+  },
+  "devDependencies": {
+    "@types/express": "^5.0.6",
+    "@types/multer": "^2.3.0",
+    "@types/node": "^24.13.6",
+    "@types/nodemailer": "^7.0.12",
+    "@types/pg": "^8.23.1",
+    "ajv": "^8.20.0",
+    "ajv-formats": "^3.0.1",
+    "typescript": "~5.9.3",
+    "vitest": "^3.2.7",
+    "yaml": "^2.9.1"
+  }
+}

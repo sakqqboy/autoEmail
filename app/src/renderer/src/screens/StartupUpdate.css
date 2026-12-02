@@ -1,0 +1,5 @@
+.startup-update h1 { font-size: 1.7rem; margin: var(--space-4) 0; }
+.startup-update p { line-height: 1.6; }
+.startup-update progress { width: 100%; accent-color: var(--gold-400); margin-top: var(--space-4); }
+.startup-update__hint { color: var(--text-muted); font-size: .85rem; margin-top: var(--space-5); }
+.startup-update__close { width: 100%; margin-top: var(--space-3); padding: var(--space-3); border: 1px solid var(--border); border-radius: var(--space-2); color: var(--text); background: var(--surface); cursor: pointer; }

@@ -1,0 +1,7 @@
+.service-notifications { display: grid; gap: 10px; }
+.service-notifications:empty { display: none; }
+.service-notifications__item span { display: grid; gap: 7px; min-width: 0; overflow-wrap: anywhere; }
+.service-notifications__item small { color: #b7cee4; line-height: 1.6; }
+.service-notifications__item i { width: 8px; height: 8px; border-radius: 50%; background: #f4c36e; flex-shrink: 0; }
+.service-notifications__item.is-read { opacity: .7; }
+.home-notification-list { display: grid; gap: 10px; max-height: 65vh; overflow-y: auto; }

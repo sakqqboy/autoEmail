@@ -1,0 +1,90 @@
+{
+  "checkedAt": "2026-11-30",
+  "imageCount": 10,
+  "setA": 5,
+  "setB": 5,
+  "allGalleryImagesExist": true,
+  "images": [
+    {
+      "id": "A1",
+      "file": "set-a-original/A1-Navy-Atelier.png",
+      "width": 1586,
+      "height": 992,
+      "bytes": 1558161,
+      "sha256": "e2c52cdf9174639f37becdbc755558392ff39d2420aaa73fb04f821eb40a1cda"
+    },
+    {
+      "id": "A2",
+      "file": "set-a-original/A2-Executive-Rail.png",
+      "width": 1585,
+      "height": 992,
+      "bytes": 1673944,
+      "sha256": "f695df3c83f2dfd325910d6d8131c33794b12c6bc498f01bc9dba3ebcd90d57f"
+    },
+    {
+      "id": "A3",
+      "file": "set-a-original/A3-Focus-Desk.png",
+      "width": 1585,
+      "height": 992,
+      "bytes": 1426835,
+      "sha256": "aaada8d75460c5e7b17a51d85587638f5613c8ac6132ab68312bcf6a69a001be"
+    },
+    {
+      "id": "A4",
+      "file": "set-a-original/A4-Department-Gallery.png",
+      "width": 1586,
+      "height": 992,
+      "bytes": 1666147,
+      "sha256": "9692ce7501f507c893f53bbe2567b404393917a00747471787350d59621ebde5"
+    },
+    {
+      "id": "A5",
+      "file": "set-a-original/A5-Daily-Planner.png",
+      "width": 1586,
+      "height": 992,
+      "bytes": 1564394,
+      "sha256": "9893ce0cfbbe771159a2407ed371f5944b5f2c342de6f431eab7825e090631ba"
+    },
+    {
+      "id": "B1",
+      "file": "set-b-recommended/B1-Ivory-and-Ink.png",
+      "width": 1586,
+      "height": 992,
+      "bytes": 1323469,
+      "sha256": "c4d9cc69884a62158856632a4b33a362b7a8571be4397fab48d6921673c5ae76"
+    },
+    {
+      "id": "B2",
+      "file": "set-b-recommended/B2-Sage-and-Sand.png",
+      "width": 1586,
+      "height": 992,
+      "bytes": 1310826,
+      "sha256": "46dfd2f4070b646b76351c18b35e3aacf84d24f7fc9af920fa394b8bfccb6cbd"
+    },
+    {
+      "id": "B3",
+      "file": "set-b-recommended/B3-Graphite-and-Champagne.png",
+      "width": 1586,
+      "height": 992,
+      "bytes": 1454201,
+      "sha256": "976ef6588f13e2864576d70d7a698c0be5880c2a0c6e5cae5981bd5a94a06c89"
+    },
+    {
+      "id": "B4",
+      "file": "set-b-recommended/B4-Pearl-and-Sapphire.png",
+      "width": 1586,
+      "height": 992,
+      "bytes": 1544479,
+      "sha256": "ca6cd104bbae5e3336e2488399b53d25273adaaa8a1691cd5ef6dc755f28db7b"
+    },
+    {
+      "id": "B5",
+      "file": "set-b-recommended/B5-Stone-and-Plum.png",
+      "width": 1586,
+      "height": 992,
+      "bytes": 1355618,
+      "sha256": "b881a9f30c6ab02e291edc8929d74080baf864419503718d3c2716cfeffd5fd6"
+    }
+  ],
+  "review": "All final images visually reviewed from imagegen output. A3 recolored to original navy; A2 PC Setup subtitle corrected. AI concept images contain illustrative data. No application source changes or deployment."
+}

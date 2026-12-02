@@ -1,0 +1,2 @@
+.sound-reminder { position: fixed; z-index: 100; right: 20px; bottom: 20px; display: flex; align-items: center; gap: 16px; max-width: min(380px, calc(100vw - 40px)); padding: 15px 17px; border: 1px solid #b89745; border-radius: 10px; background: #09243a; color: #fff; box-shadow: 0 12px 35px #0008; font-size: 14px; }
+.sound-reminder button { display: grid; place-items: center; border: 0; background: transparent; color: #fff; cursor: pointer; }

@@ -1,0 +1,5 @@
+.interface-scan { position: fixed; inset: 0; z-index: 90; pointer-events: none; opacity: 0; transform-origin: center; background: linear-gradient(90deg, transparent 49.8%, #7adcff33 50%, transparent 50.2%); border-top: 1px solid #75d8ff; box-shadow: inset 0 12px 35px #13aaff16; }
+@keyframes portal-arrive { from { opacity: .25; filter: blur(3px); translate: 0 7px; } to { opacity: 1; filter: blur(0); translate: 0 0; } }
+.daily, .home-main, .page__inner, .shell__main { animation: portal-arrive 340ms cubic-bezier(.22,1,.36,1); }
+.home-dialog[open] { animation: portal-arrive 200ms ease-out; }
+@media (prefers-reduced-motion: reduce) { .daily, .home-main, .page__inner, .shell__main, .home-dialog[open] { animation: none; } }

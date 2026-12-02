@@ -1,0 +1,314 @@
+.rv {
+  flex: 1 1 0;
+  min-height: 0;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 448px;
+  gap: var(--space-4);
+}
+
+.rv__left,
+.rv__right {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  min-height: 0;
+}
+
+/* --- stats ---------------------------------------------------------------- */
+
+.rv__stats {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--space-3);
+  flex: 0 0 auto;
+}
+
+.rv__stat {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-card);
+  padding: 13px 15px;
+}
+
+.rv__stat-value {
+  font-size: 24px;
+  font-weight: 500;
+  line-height: 1.2;
+  color: var(--text);
+}
+
+.rv__stat--accent {
+  border-color: var(--gold-500);
+  box-shadow: inset 3px 0 0 var(--gold-500);
+}
+.rv__stat--accent .label {
+  color: var(--gold-700);
+}
+.rv__stat--warn .rv__stat-value {
+  color: var(--warn-600);
+}
+.rv__stat--muted .rv__stat-value {
+  color: var(--text-secondary);
+}
+
+/* --- cards ---------------------------------------------------------------- */
+
+.rv__card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-card);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  flex: 1 1 0;
+  min-height: 0;
+}
+
+.rv__card-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  padding: 12px 16px;
+  border-bottom: 1px solid var(--hairline);
+  flex: 0 0 auto;
+}
+
+.rv__card-title {
+  font-size: 13px;
+  font-weight: 600;
+}
+
+/* --- recipient list ------------------------------------------------------- */
+
+.rv__list {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+}
+
+.rv__row {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  padding: 8px 16px;
+  border-bottom: 1px solid var(--canvas);
+}
+
+.rv__row:hover {
+  background: var(--surface-2);
+}
+
+.rv__row-n {
+  width: 26px;
+  text-align: right;
+  font-size: 11px;
+  color: var(--text-faint);
+  flex: 0 0 26px;
+}
+
+.rv__row-name {
+  width: 168px;
+  flex: 0 0 168px;
+  font-size: var(--text-cell);
+  font-weight: 500;
+  color: var(--text);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.rv__row-id {
+  width: 62px;
+  flex: 0 0 62px;
+  font-size: var(--text-hint);
+  color: var(--text-muted);
+}
+
+.rv__row-mail {
+  flex: 1;
+  min-width: 0;
+  font-size: var(--text-hint);
+  color: var(--text-secondary);
+}
+
+.rv__row-pdf {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  flex: 0 1 170px;
+  min-width: 90px;
+  font-size: var(--text-hint);
+  color: var(--ok-600);
+}
+
+.rv__row-pdf > span { min-width: 0; }
+
+.rv__none {
+  padding: 24px 16px;
+  text-align: center;
+  color: var(--text-muted);
+  font-size: var(--text-cell);
+}
+
+/* --- sender picker -------------------------------------------------------- */
+
+.rv__sender {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  height: 28px;
+  padding: 0 10px;
+  border-radius: 3px;
+  background: var(--canvas);
+  border: 1px solid var(--border);
+  color: var(--text-secondary);
+}
+
+.rv__sender-label {
+  font-size: 12px;
+}
+
+.rv__sender-select {
+  border: none;
+  background: transparent;
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--text);
+  cursor: pointer;
+  max-width: 210px;
+}
+
+.rv__sender-select:focus-visible {
+  outline: 2px solid var(--gold-500);
+  outline-offset: 2px;
+}
+
+/* --- message preview ------------------------------------------------------ */
+
+.rv__preview-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--space-3);
+  flex: 0 0 auto;
+}
+
+.rv__preview--loading {
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-3);
+  color: var(--text-muted);
+}
+
+.rv__headers {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  padding: 12px 14px;
+  border-bottom: 1px solid var(--hairline);
+  background: var(--surface-2);
+  flex: 0 0 auto;
+}
+
+.rv__header-line {
+  display: flex;
+  gap: 10px;
+  align-items: baseline;
+}
+
+.rv__header-key {
+  width: 52px;
+  flex: 0 0 52px;
+}
+
+.rv__header-val {
+  font-size: var(--text-cell);
+  color: var(--text);
+  min-width: 0;
+}
+
+.rv__header-sub {
+  font-size: var(--text-hint);
+  color: var(--text-muted);
+}
+
+.rv__header-subject {
+  font-size: 13.5px;
+  font-weight: 500;
+  color: var(--text);
+  line-height: 1.5;
+}
+
+/* The email is 640px wide plus padding; the panel is not. Scale to fit. */
+.rv__frame-wrap {
+  --email-width: 668px;
+  --scale: 0.667;
+  flex: 1;
+  min-height: 0;
+  position: relative;
+  overflow-y: auto;
+  overflow-x: hidden;
+  background: var(--preview-backdrop);
+}
+
+.rv__frame {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: var(--email-width);
+  /* Tall enough for the whole signature; the wrapper scrolls if it is not. */
+  height: 1180px;
+  border: none;
+  background: var(--preview-backdrop);
+  transform: scale(var(--scale));
+  transform-origin: 0 0;
+}
+
+/* --- send bar ------------------------------------------------------------- */
+
+.rv__bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-5);
+  background: var(--portal-action);
+  border: 1px solid var(--portal-edge);
+  border-radius: var(--radius-card);
+  box-shadow: var(--portal-action-shadow);
+  padding: 14px 20px;
+  flex: 0 0 auto;
+}
+
+.rv__bar-warn {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  color: var(--gold-500);
+}
+
+.rv__bar-title {
+  font-size: 13.5px;
+  font-weight: 600;
+  color: var(--white);
+}
+
+.rv__bar-body {
+  font-size: 12px;
+  color: var(--navy-200);
+}
+
+.rv__bar-actions {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  flex: 0 0 auto;
+}
+
+.rv__preview-warn {
+  color: var(--warn-600);
+}

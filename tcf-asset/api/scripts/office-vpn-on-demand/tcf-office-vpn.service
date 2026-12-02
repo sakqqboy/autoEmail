@@ -1,0 +1,20 @@
+[Unit]
+Description=TCF office VPN started only by an explicit user operation
+After=network-online.target strongswan-starter.service xl2tpd.service tcf-connect-api.service
+Requires=strongswan-starter.service xl2tpd.service
+BindsTo=tcf-connect-api.service
+PartOf=tcf-connect-api.service
+StartLimitIntervalSec=60
+StartLimitBurst=2
+
+[Service]
+Type=oneshot
+RemainAfterExit=yes
+ExecStart=/usr/local/sbin/tcf-office-vpn
+ExecStopPost=/usr/local/sbin/tcf-office-vpn-stop
+Restart=no
+TimeoutStartSec=18
+TimeoutStopSec=12
+UMask=0077
+
+# Deliberately no [Install] section: this unit must never start on boot.

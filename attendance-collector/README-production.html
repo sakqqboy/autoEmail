@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="th"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>TCF Connect Data Service · Production</title>
+<style>body{max-width:900px;margin:40px auto;padding:0 24px;font:17px/1.7 'Segoe UI',sans-serif;color:#203247}h1,h2{color:#123b67}code{background:#eef3f8;padding:3px 6px;overflow-wrap:anywhere}</style>
+<h1>TCF Connect Data Service · Production</h1>
+<p>โปรแกรมบนเครื่องออฟฟิศ 192.168.1.20 รวบรวมข้อมูลอุปกรณ์และเวลาเข้าออก แล้วส่งไปยัง Production VPS แห่งเดียวที่ <code>https://kpconnext.com/api/v1</code></p>
+<p>TCF Connect Production และ Dev ที่เลือก <b>Production · Read only</b> อ่านข้อมูลเครือข่ายชุดเดียวกันจาก VPS เครื่องผู้ใช้ไม่ต้องเปิด Data Service หรือเชื่อมต่ออุปกรณ์สำนักงานโดยตรง</p>
+<h2>ก่อนเริ่มใช้งานจริง</h2>
+<p>ติดตั้งบนเครื่อง 192.168.1.20 แล้วลงชื่อเข้าใช้ด้วยบัญชี IT ที่มี Full access ของ Network Monitor ตรวจหน้า Overview ให้แสดง <b>PRODUCTION API</b> กับ URL ข้างต้น จากนั้นเข้า Connections &amp; settings กด <b>Remember this office LAN</b> แล้วกด <b>Start collection</b></p>
+<p>งาน Network Monitor และ Attendance ตรวจสิทธิ์แยกกัน บัญชี IT ปัจจุบันเก็บข้อมูลเครือข่ายได้ ส่วน Attendance จะพักและรักษาคิวเดิมไว้หากไม่มีสิทธิ์ โปรแกรมนี้ไม่เพิ่มสิทธิ์ให้บัญชีหรือแผนก หากต้องการข้อมูล HPE ให้ลงชื่อเข้าใช้ HPE ใน Data Service ด้วยบัญชีที่ได้รับอนุญาต</p>
+<p>ชุด Production นี้ใช้ LAN สำนักงานที่ผู้ใช้บันทึกไว้เท่านั้น และไม่เปิดหรือเชื่อม VPN</p>
+<p>ใช้เครือข่ายออฟฟิศและบัญชีที่ได้รับอนุญาตตามขั้นตอนเดิม การดูข้อมูลจากเครื่องผู้ใช้ไม่ต้องมี DEV Gateway หรือฐานข้อมูล Dev</p>
+<h2>คิวเดิมและข้อมูลที่ยังไม่ส่ง</h2>
+<p>คิว Production อยู่ใน Windows profile <code>%APPDATA%\TCF Attendance Collector</code> คิว DEV อยู่ใน profile เดิมของ DEV แยกกัน โปรแกรมไม่ย้ายคิว ไม่คัดลอกบัญชี และไม่ส่งซ้ำไปสองปลายทาง</p>
+<p>หากมีข้อมูล DEV ที่ยังไม่ได้รับ ACK ให้คง profile และคิวนั้นไว้จนกว่า IT จะตรวจและจัดการกับปลายทางเดิม ห้ามลบหรือเปลี่ยนปลายทางของคิวเพื่อบังคับส่งข้อมูลเก่าเข้า Production</p>
+<h2>สถานะและการตรวจผล</h2>
+<p>ตรวจเวลาวัดข้อมูล เวลาอัปโหลด และจำนวนรอส่งใน Overview ข้อมูลจะออกจากคิวหลัง API ยืนยันเท่านั้น หาก Data Service หยุดหรือเครือข่ายขัดข้อง viewer จะแสดงข้อมูลค้างหรือยังไม่มีข้อมูลตามเวลาวัดจริง</p>
+<p>Refresh บน Data Service เก็บและส่งข้อมูลใหม่ ส่วน Refresh ใน Network Monitor แบบ Production read only อ่านข้อมูลที่บันทึกไว้แล้วเท่านั้น</p>
+</html>

@@ -1,0 +1,180 @@
+/*
+ * <Department> Announcement.
+ *
+ * On the shell's navy field, inside `PageFrame` — not inside a tool — so every
+ * colour here comes from the portal half of `tokens.css` rather than the
+ * surfaces a tool wears.
+ */
+
+.ann-compose {
+  /* The column is the page's, shared with every other screen; the words inside
+     it are narrowed to something readable — see `--read-width` in tokens.css. */
+  max-width: var(--read-width);
+  margin-top: 20px;
+  padding: 18px;
+  border: 1px solid var(--portal-inner-edge);
+  border-radius: 14px;
+  background: var(--portal-panel);
+  box-shadow: var(--portal-card-glow);
+}
+
+.ann-compose__heading {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0 0 14px;
+  color: var(--white);
+  font-size: 15px;
+  font-weight: 600;
+}
+
+.ann-field { display: block; margin-bottom: 13px; }
+.ann-field > span {
+  display: block;
+  margin-bottom: 5px;
+  color: var(--text-secondary);
+  font-size: var(--text-hint);
+  font-weight: 600;
+  letter-spacing: .04em;
+  text-transform: uppercase;
+}
+
+.ann-field input,
+.ann-field textarea {
+  width: 100%;
+  padding: 9px 11px;
+  border: 1px solid var(--portal-edge);
+  border-radius: 9px;
+  background: var(--portal-inset);
+  color: var(--white);
+  font: inherit;
+  font-size: var(--text-body);
+  resize: vertical;
+}
+
+.ann-field input:focus-visible,
+.ann-field textarea:focus-visible { border-color: var(--portal-card-edge-lit); }
+.ann-window { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+.ann-window input { color-scheme: dark; }
+
+.ann-audience { margin: 0 0 15px; padding: 0; border: 0; }
+.ann-audience > legend {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 0;
+  margin-bottom: 7px;
+  color: var(--text-secondary);
+  font-size: var(--text-hint);
+  font-weight: 600;
+  letter-spacing: .04em;
+  text-transform: uppercase;
+}
+
+.ann-audience__row { display: flex; flex-wrap: wrap; gap: 7px; }
+.ann-audience > .ann-chip { margin-bottom: 9px; }
+
+/*
+ * The department chips. The checkbox is still there and still what the label
+ * drives — it is only taken out of the layout, so the chip keeps the keyboard
+ * and screen-reader behaviour a checkbox already has.
+ */
+.ann-chip {
+  display: inline-flex;
+  align-items: center;
+  min-height: 30px;
+  padding: 5px 12px;
+  border: 1px solid var(--portal-edge);
+  border-radius: 999px;
+  background: var(--portal-action);
+  color: var(--text-secondary);
+  font-size: var(--text-cell);
+  font-weight: 600;
+  cursor: pointer;
+  transition: border-color .16s ease, color .16s ease, background .16s ease;
+}
+
+.ann-chip input { position: absolute; width: 1px; height: 1px; opacity: 0; pointer-events: none; }
+.ann-chip:hover { border-color: var(--portal-inner-edge-lit); color: var(--white); }
+.ann-chip:has(input:focus-visible) { outline: 2px solid var(--gold-500); outline-offset: 2px; }
+
+.ann-chip.is-on {
+  border-color: var(--portal-gold-edge);
+  background: var(--portal-action-hover);
+  color: var(--portal-gold);
+}
+
+.ann-audience__warn { margin: 7px 0 0; color: var(--portal-champagne); font-size: var(--text-hint); }
+
+/* Why there is no compose box. */
+.ann-why {
+  max-width: var(--read-width);
+  display: flex;
+  align-items: flex-start;
+  gap: 9px;
+  margin-top: 20px;
+  padding: 13px 15px;
+  border: 1px solid var(--portal-edge);
+  border-radius: 12px;
+  background: var(--portal-inset);
+  color: var(--text-secondary);
+  font-size: var(--text-body);
+  line-height: 1.55;
+}
+.ann-why svg { flex: 0 0 auto; margin-top: 2px; color: var(--portal-gold); }
+.ann-why strong { color: var(--white); font-weight: 600; }
+
+.ann-list { display: flex; flex-direction: column; gap: 10px; max-width: var(--read-width); margin-top: 22px; }
+
+.ann-empty {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0;
+  padding: 18px 0;
+  color: var(--text-muted);
+  font-size: var(--text-body);
+}
+
+.ann-spin { animation: ann-spin 1s linear infinite; }
+@keyframes ann-spin { to { transform: rotate(360deg); } }
+
+.ann-card {
+  padding: 15px 17px;
+  border: 1px solid var(--portal-edge);
+  border-radius: 13px;
+  background: var(--portal-card);
+  box-shadow: var(--portal-card-glow);
+}
+
+.ann-card__head { display: flex; align-items: baseline; justify-content: space-between; gap: 14px; }
+.ann-card__head h3 { margin: 0; color: var(--white); font-size: 15px; font-weight: 600; }
+.ann-card__when { flex: 0 0 auto; color: var(--text-faint); font-size: 11.5px; }
+
+.ann-card__body {
+  margin: 9px 0 12px;
+  color: var(--text);
+  font-size: var(--text-body);
+  line-height: 1.6;
+  white-space: pre-wrap; /* an announcement is typed with its own line breaks */
+}
+
+.ann-card__foot {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 8px;
+  padding-top: 10px;
+  border-top: 1px solid var(--portal-edge);
+  color: var(--text-muted);
+  font-size: var(--text-hint);
+}
+
+.ann-card__to { display: inline-flex; align-items: center; gap: 6px; color: var(--portal-gold); }
+.ann-card__schedule { margin: 10px 0 0; color: var(--text-muted); font-size: var(--text-hint); }
+@media (max-width: 600px) { .ann-window { grid-template-columns: 1fr; } }
+
+@media (prefers-reduced-motion: reduce) {
+  .ann-spin { animation: none; }
+}

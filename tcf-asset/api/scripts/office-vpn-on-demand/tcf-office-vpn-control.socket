@@ -1,0 +1,14 @@
+[Unit]
+Description=Local request socket for explicit office VPN operations
+
+[Socket]
+ListenStream=/run/tcf-office-vpn-control.sock
+SocketUser=root
+SocketGroup=tcf-connect
+SocketMode=0660
+Accept=yes
+MaxConnections=4
+RemoveOnStop=yes
+
+[Install]
+WantedBy=sockets.target

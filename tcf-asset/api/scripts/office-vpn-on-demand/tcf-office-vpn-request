@@ -1,0 +1,19 @@
+#!/bin/bash
+# Root-owned fixed command. No caller-controlled hosts, accounts, paths or options.
+set -euo pipefail
+umask 077
+[ "$#" = 1 ] || exit 64
+case "$1" in ensure|disconnect) ;; *) exit 64 ;; esac
+exec 8>/run/lock/tcf-office-vpn-request.lock
+flock -w 2 8 || exit 75
+if [ "$1" = disconnect ]; then
+  systemctl stop tcf-office-vpn.service
+  exit 0
+fi
+if systemctl is-active --quiet tcf-office-vpn.service &&
+   ip -4 route get 192.168.1.163 2>/dev/null | grep -q 'dev tcfvpn0' &&
+   ipsec status tcf-office 2>/dev/null | grep -q 'INSTALLED, TRANSPORT'; then
+  exit 0
+fi
+# restart below is a single user-requested attempt, never a timer/retry policy.
+systemctl restart tcf-office-vpn.service

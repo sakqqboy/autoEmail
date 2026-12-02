@@ -1,0 +1,30 @@
+.daily-leave-dialog { width: min(720px, calc(100% - 32px)); max-height: 85vh; padding: 24px; }
+.daily-leave-dialog__eyebrow { display: block; margin-bottom: 5px; color: var(--portal-cyan); font-size: 11px; font-weight: 600; letter-spacing: .1em; text-transform: uppercase; }
+.daily-leave-dialog__toolbar { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin: 18px 0; color: var(--text-secondary); font-size: 13px; }
+.daily-leave-dialog__toolbar > span, .daily-leave-dialog__toolbar button { display: inline-flex; align-items: center; gap: 8px; }
+.daily-leave-dialog__toolbar button { padding: 7px 11px; border: 1px solid var(--portal-edge); border-radius: 8px; background: var(--raised); color: var(--white); cursor: pointer; }
+.daily-leave-dialog__toolbar button:disabled { opacity: .6; cursor: wait; }
+.daily-leave-dialog__state { padding: 24px 12px; text-align: center; }
+.daily-leave-section { --leave-accent: var(--profile-online); margin-top: 16px; border: 1px solid var(--portal-edge); border-top: 3px solid var(--leave-accent); border-radius: 12px; overflow: hidden; }
+.daily-leave-section.is-pending { --leave-accent: var(--workforce-all-edge-lit); }
+.daily-leave-section h3 { display: flex; align-items: center; gap: 9px; margin: 0; padding: 14px 16px; background: color-mix(in srgb, var(--leave-accent) 10%, transparent); color: var(--leave-accent); font-size: 15px; }
+.daily-leave-section h3 > span { display: grid; place-items: center; min-width: 27px; height: 25px; margin-left: auto; padding: 0 6px; border-radius: 7px; background: color-mix(in srgb, var(--leave-accent) 15%, transparent); font-size: 13px; }
+.daily-leave-section ul { list-style: none; margin: 0; padding: 0; }
+.daily-leave-section li { padding: 16px; border-top: 1px solid var(--portal-edge); }
+.daily-leave-person { display: flex; align-items: center; gap: 11px; }
+.daily-leave-person__photo { display: grid; place-items: center; flex: 0 0 40px; height: 40px; border-radius: 50%; overflow: hidden; background: var(--raised); color: var(--leave-accent); font-size: 18px; }
+.daily-leave-person > div { flex: 1; min-width: 0; }
+.daily-leave-person strong { display: block; color: var(--white); font-size: 14px; overflow-wrap: anywhere; }
+.daily-leave-person small { display: block; margin-top: 4px; color: var(--text-muted); font-size: 12px; }
+.daily-leave-person__days { flex-shrink: 0; padding: 5px 9px; border-radius: 7px; background: var(--raised); color: var(--leave-accent); font-size: 12px; font-weight: 600; }
+.daily-leave-section dl { display: flex; flex-wrap: wrap; gap: 12px 30px; margin: 14px 0 0 51px; font-size: 12px; }
+.daily-leave-section dt { margin-bottom: 3px; color: var(--text-muted); font-size: 11px; }
+.daily-leave-section dd { margin: 0; color: var(--white); overflow-wrap: anywhere; }
+.daily-leave-section__empty { margin: 0; padding: 20px 16px; font-size: 13px; }
+.daily-leave-dialog .daily-leave-dialog__note { margin: 14px 0 0; color: var(--text-muted); font-size: 11px; line-height: 1.6; }
+.daily-leave-dialog .daily-leave-dialog__note + .daily-leave-dialog__note { margin-top: 4px; }
+@media (max-width: 560px) {
+  .daily-leave-dialog { padding: 18px; }
+  .daily-leave-section dl { margin-left: 0; }
+  .daily-leave-person { flex-wrap: wrap; }
+}

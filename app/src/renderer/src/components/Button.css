@@ -1,0 +1,168 @@
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+  height: var(--control-h);
+  padding: 0 16px;
+  border-radius: var(--radius-control);
+  border: 1px solid transparent;
+  font-size: var(--text-cell);
+  font-weight: 500;
+  white-space: nowrap;
+  transition: background-color 0.12s ease, border-color 0.12s ease, color 0.12s ease;
+}
+
+.btn--sm {
+  height: var(--control-h-sm);
+  padding: 0 13px;
+}
+
+.btn__icon {
+  display: flex;
+  align-items: center;
+  flex: 0 0 auto;
+}
+
+/* --- primary: the portal's action ---------------------------------------- */
+
+/*
+ * The same fill the department cards' buttons wear, with a blue edge rather
+ * than the portal's champagne one: champagne is a step away from gold, and in
+ * this tool gold means the one irreversible action (`.btn--gold`, Send). A
+ * blue-edged action keeps that distinction while the button still belongs to
+ * the same program as the screens around it.
+ */
+.btn--primary {
+  background: var(--portal-action);
+  border-color: var(--portal-blue-edge);
+  box-shadow: var(--portal-action-shadow);
+  color: var(--white);
+}
+.btn--primary:hover:not(:disabled) {
+  background: var(--portal-action-hover);
+  border-color: var(--portal-card-edge);
+}
+
+/* --- gold: the irreversible actions only -------------------------------- */
+
+.btn--gold {
+  background: var(--gold-500);
+  color: var(--navy-900);
+  font-weight: 600;
+  padding: 0 18px;
+}
+.btn--gold:hover:not(:disabled) {
+  background: var(--gold-400);
+}
+
+/* --- secondary ---------------------------------------------------------- */
+
+.btn--secondary {
+  background: var(--raised);
+  color: var(--text);
+  border-color: var(--border-strong);
+}
+.btn--secondary:hover:not(:disabled) {
+  background: var(--raised-hover);
+  border-color: var(--text-faint);
+}
+
+/* --- danger ------------------------------------------------------------- */
+
+.btn--danger {
+  background: var(--raised);
+  color: var(--danger-600);
+  border-color: var(--danger-300);
+}
+.btn--danger:hover:not(:disabled) {
+  background: var(--danger-100);
+}
+
+/* --- on the navy action bar --------------------------------------------- */
+
+.btn--on-navy {
+  background: transparent;
+  color: var(--white);
+  border-color: var(--navy-500);
+}
+.btn--on-navy:hover:not(:disabled) {
+  background: var(--raised-hover);
+}
+
+/* --- disabled: same shape, clearly inert -------------------------------- */
+
+.btn:disabled {
+  background: var(--canvas);
+  color: var(--text-disabled);
+  border-color: var(--border);
+}
+
+/* A restrained “next action” pulse: only the border/halo changes, so the
+   control never moves and the layout remains still. */
+.btn--next-action:not(:disabled) {
+  position: relative;
+  overflow: visible;
+  animation: next-action-border 1.3s ease-in-out infinite;
+}
+
+.btn--next-action:not(:disabled)::before {
+  content: attr(data-attention-label);
+  position: absolute;
+  z-index: 8;
+  right: 0;
+  bottom: calc(100% + 24px);
+  width: max-content;
+  max-width: 260px;
+  padding: 5px 9px;
+  border: 1px solid color-mix(in srgb, var(--portal-cyan) 62%, transparent);
+  border-radius: 999px;
+  background: var(--portal-panel);
+  color: var(--white);
+  box-shadow: 0 6px 18px rgb(0 0 0 / 28%);
+  font-size: 10px;
+  font-weight: 650;
+  line-height: 1.25;
+  pointer-events: none;
+  white-space: normal;
+}
+
+.btn--next-action:not(:disabled)::after {
+  content: '↓';
+  position: absolute;
+  z-index: 9;
+  right: 16px;
+  bottom: calc(100% + 2px);
+  color: var(--portal-cyan);
+  font-size: 20px;
+  font-weight: 800;
+  line-height: 1;
+  text-shadow: 0 0 8px color-mix(in srgb, var(--portal-cyan) 75%, transparent);
+  pointer-events: none;
+  animation: next-action-arrow 650ms ease-in-out infinite alternate;
+}
+
+@keyframes next-action-arrow {
+  from { transform: translateY(-4px); }
+  to { transform: translateY(2px); }
+}
+
+@keyframes next-action-border {
+  0%, 100% {
+    border-color: color-mix(in srgb, var(--portal-cyan) 48%, var(--portal-blue-edge));
+    box-shadow: 0 0 0 0 color-mix(in srgb, var(--portal-cyan) 0%, transparent), var(--portal-action-shadow);
+  }
+  50% {
+    border-color: color-mix(in srgb, var(--portal-cyan) 88%, white);
+    box-shadow: 0 0 0 4px color-mix(in srgb, var(--portal-cyan) 12%, transparent), 0 0 14px color-mix(in srgb, var(--portal-cyan) 48%, transparent);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .btn--next-action:not(:disabled) {
+    animation: none;
+    border-color: var(--portal-cyan);
+    box-shadow: 0 0 0 2px color-mix(in srgb, var(--portal-cyan) 16%, transparent);
+  }
+  .btn--next-action:not(:disabled)::after { animation: none; transform: none; }
+}

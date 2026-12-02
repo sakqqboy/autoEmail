@@ -1,0 +1,11 @@
+Current source: user-provided image "ChatGPT Image Oct 4, 2026, 09_20_18 PM.png".
+Copied to build/login-photo-sharp-source.png and src/renderer/src/assets/login-photo-sharp.png on 2026-10-04.
+The following prompt documents the previous image and is retained for history.
+
+Tool: built-in image_gen.imagegen (edit)
+Input: build/login-photo-source.png
+Output: build/login-photo-sharp-source.png
+Actual output dimensions: 1672 x 941 (the requested 3840 x 2160 was not returned).
+
+Final prompt:
+Use case: identity-preserve. Asset type: production desktop app lobby photograph background with zoom-in camera animation. Input image is the EDIT TARGET. Enhance this EXACT image to high resolution 3840x2160 landscape, same full framing and geometry. Sharpen and restore clean smooth precise edges, especially the existing blue and gold TCF infinity logo, letters Connect and the wall tagline. Preserve logo design, letterforms, lighting, colors, positioning, furniture, wall texture, camera viewpoint and all scene layout exactly. No redesign, no added text, no invented objects, no crop or reframing. Required existing wall text verbatim: 'Connect' and 'Connect your work. Empower your team.' Keep TCF emblem readable and all letters intact. Restore natural fine detail and crisp neon outlines without jaggies, excessive halos, painterly surfaces, oversharpened grain, or soft blur. Image should remain photographically realistic and match the reference pixel geometry as closely as possible, simply substantially sharper at larger display scale.

@@ -1,0 +1,147 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Sans+Thai:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+  <style>
+    * { box-sizing: border-box; }
+    body { margin: 0; background: #F4F6F9; }
+    a { color: #1F4A76; text-decoration: none; }
+    a:hover { color: #0E2A47; }
+  </style>
+</helmet>
+
+<div style="display: flex; width: 1280px; height: 800px; overflow: hidden; font-family: 'IBM Plex Sans', 'IBM Plex Sans Thai', 'Segoe UI', Tahoma, sans-serif; font-size: 13.5px; color: #17222F; background: #F4F6F9;">
+
+  <!-- ============================= SIDEBAR ============================= -->
+  <aside style="width: 240px; flex: 0 0 240px; background: #0A1F35; display: flex; flex-direction: column;">
+
+    <div style="padding: 22px 20px 20px; border-bottom: 1px solid #16314C; display: flex; align-items: center; gap: 11px;">
+      <div style="width: 34px; height: 34px; flex: 0 0 34px; border-radius: 5px; background: #C8A02C; color: #0A1F35; display: flex; align-items: center; justify-content: center;">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"></rect><path d="m2 7 10 6 10-6"></path></svg>
+      </div>
+      <div style="display: flex; flex-direction: column; gap: 1px;">
+        <div style="font-size: 13.5px; font-weight: 600; color: #FFFFFF; letter-spacing: -0.005em;">Attendance Mail Sender</div>
+        <div style="font-size: 10.5px; color: #7C93AC; font-family: 'IBM Plex Mono', monospace; letter-spacing: 0.06em;">TCF · HR</div>
+      </div>
+    </div>
+
+    <div style="padding: 20px 20px 10px; font-family: 'IBM Plex Mono', monospace; font-size: 10px; font-weight: 500; letter-spacing: 0.14em; text-transform: uppercase; color: #5E7997;">Workflow</div>
+
+    <nav style="display: flex; flex-direction: column; padding-bottom: 12px;">
+      <div style="display: flex; gap: 11px; align-items: center; padding: 8px 20px 8px 17px; border-left: 3px solid #C8A02C; background: #0E2A47;">
+        <div style="width: 21px; height: 21px; flex: 0 0 21px; border-radius: 50%; background: #C8A02C; color: #0A1F35; display: flex; align-items: center; justify-content: center; font-family: 'IBM Plex Mono', monospace; font-size: 11px; font-weight: 500;">1</div>
+        <div style="font-size: 12.5px; color: #FFFFFF; font-weight: 500;">Select Employee List</div>
+      </div>
+      <div style="display: flex; gap: 11px; align-items: center; padding: 8px 20px 8px 17px; border-left: 3px solid transparent;">
+        <div style="width: 21px; height: 21px; flex: 0 0 21px; border-radius: 50%; border: 1px solid #2A4361; color: #64798F; display: flex; align-items: center; justify-content: center; font-family: 'IBM Plex Mono', monospace; font-size: 11px;">2</div>
+        <div style="font-size: 12.5px; color: #64798F;">Select PDF Folder</div>
+      </div>
+      <div style="display: flex; gap: 11px; align-items: center; padding: 8px 20px 8px 17px; border-left: 3px solid transparent;">
+        <div style="width: 21px; height: 21px; flex: 0 0 21px; border-radius: 50%; border: 1px solid #2A4361; color: #64798F; display: flex; align-items: center; justify-content: center; font-family: 'IBM Plex Mono', monospace; font-size: 11px;">3</div>
+        <div style="font-size: 12.5px; color: #64798F;">Validate &amp; Match</div>
+      </div>
+      <div style="display: flex; gap: 11px; align-items: center; padding: 8px 20px 8px 17px; border-left: 3px solid transparent;">
+        <div style="width: 21px; height: 21px; flex: 0 0 21px; border-radius: 50%; border: 1px solid #2A4361; color: #64798F; display: flex; align-items: center; justify-content: center; font-family: 'IBM Plex Mono', monospace; font-size: 11px;">4</div>
+        <div style="font-size: 12.5px; color: #64798F;">Review</div>
+      </div>
+      <div style="display: flex; gap: 11px; align-items: center; padding: 8px 20px 8px 17px; border-left: 3px solid transparent;">
+        <div style="width: 21px; height: 21px; flex: 0 0 21px; border-radius: 50%; border: 1px solid #2A4361; color: #64798F; display: flex; align-items: center; justify-content: center; font-family: 'IBM Plex Mono', monospace; font-size: 11px;">5</div>
+        <div style="font-size: 12.5px; color: #64798F;">Send</div>
+      </div>
+      <div style="display: flex; gap: 11px; align-items: center; padding: 8px 20px 8px 17px; border-left: 3px solid transparent;">
+        <div style="width: 21px; height: 21px; flex: 0 0 21px; border-radius: 50%; border: 1px solid #2A4361; color: #64798F; display: flex; align-items: center; justify-content: center; font-family: 'IBM Plex Mono', monospace; font-size: 11px;">6</div>
+        <div style="font-size: 12.5px; color: #64798F;">Review Results</div>
+      </div>
+      <div style="display: flex; gap: 11px; align-items: center; padding: 8px 20px 8px 17px; border-left: 3px solid transparent;">
+        <div style="width: 21px; height: 21px; flex: 0 0 21px; border-radius: 50%; border: 1px solid #2A4361; color: #64798F; display: flex; align-items: center; justify-content: center; font-family: 'IBM Plex Mono', monospace; font-size: 11px;">7</div>
+        <div style="font-size: 12.5px; color: #64798F;">Save Report</div>
+      </div>
+    </nav>
+
+    <div style="flex: 1;"></div>
+
+    <div style="padding: 14px 20px 18px; border-top: 1px solid #16314C; display: flex; flex-direction: column; gap: 12px;">
+      <div style="display: flex; align-items: center; gap: 9px; color: #9FB4C9;">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"></circle><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"></path></svg>
+        <span style="font-size: 12.5px;">Settings</span>
+      </div>
+      <div style="display: flex; align-items: center; gap: 7px; font-size: 10.5px; color: #5E7997; font-family: 'IBM Plex Mono', monospace;">
+        <span style="width: 6px; height: 6px; border-radius: 50%; background: #3E9A6E;"></span>
+        <span>Mail server connected</span>
+      </div>
+    </div>
+  </aside>
+
+  <!-- ============================= MAIN ============================= -->
+  <div style="flex: 1; display: flex; flex-direction: column; min-width: 0;">
+
+    <header style="height: 56px; flex: 0 0 56px; background: #FFFFFF; border-bottom: 1px solid #DDE3EC; display: flex; align-items: center; justify-content: space-between; padding: 0 24px;">
+      <div style="display: flex; align-items: baseline; gap: 12px;">
+        <span style="font-size: 15px; font-weight: 600; letter-spacing: -0.005em;">Dashboard</span>
+        <span style="font-size: 12px; color: #667287;">Employee Reports Distribution</span>
+      </div>
+      <div style="display: flex; align-items: center; gap: 7px; height: 28px; padding: 0 11px; border-radius: 3px; background: #F4F6F9; border: 1px solid #DDE3EC; color: #3B475B;">
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><path d="M23 21v-2a4 4 0 0 0-3-3.87"></path></svg>
+        <span style="font-size: 12px;">Sending as</span>
+        <span style="font-size: 12px; font-weight: 500; color: #17222F;">Lalmisa P.</span>
+      </div>
+    </header>
+
+    <main style="flex: 1; display: flex; align-items: center; justify-content: center; padding: 24px; min-height: 0;">
+
+      <div style="width: 620px; display: flex; flex-direction: column; align-items: center; gap: 26px; text-align: center;">
+
+        <div style="width: 64px; height: 64px; border-radius: 8px; background: #FFFFFF; border: 1px solid #DDE3EC; display: flex; align-items: center; justify-content: center; color: #8FA1B6;">
+          <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"></rect><path d="m2 7 10 6 10-6"></path></svg>
+        </div>
+
+        <div style="display: flex; flex-direction: column; gap: 9px;">
+          <h1 style="margin: 0; font-size: 21px; font-weight: 600; letter-spacing: -0.012em; color: #17222F;">Send attendance reports to your employees</h1>
+          <p style="margin: 0; font-size: 13.5px; line-height: 1.6; color: #667287; max-width: 52ch;">Start by choosing the employee list and the folder holding this period's attendance PDFs. Nothing is sent until you have reviewed every match.</p>
+        </div>
+
+        <div style="display: flex; align-items: center; gap: 12px;">
+          <button style="display: flex; align-items: center; gap: 9px; height: 38px; padding: 0 18px; border-radius: 4px; background: #0E2A47; color: #FFFFFF; border: none; font-family: inherit; font-size: 13.5px; font-weight: 500;">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline></svg>
+            Select Employee List
+          </button>
+          <button style="display: flex; align-items: center; gap: 9px; height: 38px; padding: 0 18px; border-radius: 4px; background: #FFFFFF; color: #8FA1B6; border: 1px solid #DDE3EC; font-family: inherit; font-size: 13.5px; font-weight: 500;">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"></path></svg>
+            Select PDF Folder
+          </button>
+          <button style="display: flex; align-items: center; gap: 9px; height: 38px; padding: 0 18px; border-radius: 4px; background: #FFFFFF; color: #8FA1B6; border: 1px solid #DDE3EC; font-family: inherit; font-size: 13.5px; font-weight: 500;">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="23 4 23 10 17 10"></polyline><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"></path></svg>
+            Validate &amp; Match
+          </button>
+        </div>
+
+        <div style="width: 100%; height: 1px; background: #DDE3EC;"></div>
+
+        <div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; width: 100%; text-align: left;">
+          <div style="display: flex; flex-direction: column; gap: 4px;">
+            <span style="font-family: 'IBM Plex Mono', monospace; font-size: 10px; font-weight: 500; letter-spacing: 0.11em; text-transform: uppercase; color: #8A6D12;">Accepts</span>
+            <span style="font-size: 12.5px; color: #3B475B; line-height: 1.5;">Excel <span style="font-family: 'IBM Plex Mono', monospace;">.xlsx</span> or <span style="font-family: 'IBM Plex Mono', monospace;">.csv</span> with Employee ID, Email, First Name, Last Name</span>
+          </div>
+          <div style="display: flex; flex-direction: column; gap: 4px;">
+            <span style="font-family: 'IBM Plex Mono', monospace; font-size: 10px; font-weight: 500; letter-spacing: 0.11em; text-transform: uppercase; color: #8A6D12;">PDF names</span>
+            <span style="font-size: 12.5px; color: #3B475B; line-height: 1.5; font-family: 'IBM Plex Mono', monospace; word-break: break-all;">5002_Surasak_Nakngam_Ton_2026-07-21-2026-08-20.pdf</span>
+          </div>
+          <div style="display: flex; flex-direction: column; gap: 4px;">
+            <span style="font-family: 'IBM Plex Mono', monospace; font-size: 10px; font-weight: 500; letter-spacing: 0.11em; text-transform: uppercase; color: #8A6D12;">Your files</span>
+            <span style="font-size: 12.5px; color: #3B475B; line-height: 1.5;">are only read. Nothing is renamed, moved, or deleted.</span>
+          </div>
+        </div>
+
+      </div>
+    </main>
+  </div>
+</div>
+</x-dc>
+</body>
+</html>

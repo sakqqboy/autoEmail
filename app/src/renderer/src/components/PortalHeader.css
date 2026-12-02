@@ -1,0 +1,62 @@
+.portal-page {
+  display: flex;
+  height: 100%;
+  min-height: 0;
+  flex-direction: column;
+}
+
+.portal-page__content {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+}
+
+.portal-page__content > * { height: 100%; }
+
+.portal-header {
+  position: relative;
+  z-index: 10;
+  flex: 0 0 70px;
+  overflow: visible;
+  border-bottom: 0;
+  background: color-mix(in srgb, var(--portal-inset) 42%, transparent);
+  backdrop-filter: blur(8px);
+}
+
+.portal-header .home-profile,
+.portal-header .home-profile__menu { z-index: 102; }
+.portal-header .home-profile__menu button { color: var(--white); }
+.portal-header .home-profile__menu .home-profile__name { display: block; width: fit-content; max-width: 100%; padding: 0; border: 0; background: transparent; color: var(--white); font-size: 15px; font-weight: 700; }
+.portal-header .home-profile__menu .home-profile__name:hover { background: transparent; color: var(--portal-cyan); text-decoration: underline; }
+
+.portal-header__inner {
+  width: var(--page-width);
+  height: 70px;
+  margin-left: var(--page-gutter); margin-right: 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+}
+
+.portal-header__brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--white);
+  font-size: 22px;
+  font-weight: 600;
+}
+
+.portal-header__brand b { color: var(--portal-gold); }
+.portal-header__brand img { width: 54px; height: 34px; object-fit: contain; }
+.portal-header__account :is(.home-notifications, .home-avatar) { width: 44px; height: 44px; }
+.portal-header__account .gold-icon { width: 32px; height: 32px; }
+
+@media (max-width: 620px) {
+  .portal-header__brand span { display: none; }
+  .portal-header__account { gap: 6px; }
+}

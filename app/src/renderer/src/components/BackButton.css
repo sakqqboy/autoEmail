@@ -1,0 +1,35 @@
+.plate-back.portal-back-position {
+  position: fixed;
+  z-index: 90;
+  left: var(--portal-back-x);
+  top: var(--portal-back-y);
+  right: auto;
+  bottom: auto;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  min-width: 36px;
+  height: 36px;
+  margin: 0;
+  padding: 0;
+  border: 1px solid color-mix(in srgb, var(--portal-inner-edge) 76%, var(--portal-gold));
+  border-radius: 10px;
+  background: color-mix(in srgb, var(--portal-action) 90%, transparent);
+  box-shadow: inset 0 1px 0 color-mix(in srgb, var(--white) 9%, transparent), 0 3px 10px color-mix(in srgb, var(--portal-inset) 45%, transparent);
+  color: var(--white);
+  cursor: pointer;
+  transform: none;
+  transition: border-color .16s ease, background .16s ease, box-shadow .16s ease;
+}
+.plate-back.portal-back-position:is(:hover, :focus-visible, :active) {
+  transform: none;
+  border-color: var(--portal-inner-edge-lit);
+  background: var(--portal-action-hover);
+  box-shadow: 0 0 7px color-mix(in srgb, var(--portal-cyan) 16%, transparent);
+}
+.plate-back:disabled { opacity: .5; cursor: default; }
+.plate-back__arrow { display: block; flex: 0 0 auto; overflow: visible; fill: none; stroke-width: 2.2; }
+.plate-back__stem { stroke: var(--plate-arrow); filter: drop-shadow(0 0 2px var(--plate-arrow-glow)); }
+.plate-back__barb { stroke: var(--plate-arrow-accent); filter: drop-shadow(0 0 1.5px var(--plate-arrow-accent-glow)); }
+@media (prefers-reduced-motion: reduce) { .plate-back.portal-back-position { transition: none; } }

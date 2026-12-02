@@ -1,0 +1,10 @@
+.extension-consent__backdrop { position: fixed; inset: 0; z-index: 1000; display: grid; place-items: center; padding: 20px; background: #061426d9; }
+.extension-consent__dialog { box-sizing: border-box; width: min(100%, 490px); padding: 26px; border: 1px solid var(--portal-cyan); border-radius: 16px; background: #102b42; color: var(--white); box-shadow: var(--shadow-dialog); }
+.extension-consent__dialog h2 { margin: 0 0 14px; font-size: 21px; }
+.extension-consent__dialog p { margin: 0 0 13px; line-height: 1.6; }
+.extension-consent__actions { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 10px; margin-top: 22px; }
+.extension-consent__actions button { border: 1px solid var(--portal-edge); border-radius: 9px; padding: 10px 14px; background: var(--raised); color: var(--white); font: inherit; cursor: pointer; }
+.extension-consent__actions .extension-consent__primary { border-color: var(--portal-cyan); font-weight: 600; }
+.extension-consent__actions button:disabled { opacity: .55; cursor: not-allowed; }
+.extension-consent__actions button:focus-visible { outline: 2px solid var(--portal-cyan); outline-offset: 2px; }
+.extension-consent__error { color: #ffb3b8; }

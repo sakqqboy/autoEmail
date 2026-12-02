@@ -1,0 +1,4 @@
+source 256x256
+build/icon.ico  84.9 KB  [16, 24, 32, 48, 64, 128, 256]
+build/icon.png  50.0 KB  256x256
+OK

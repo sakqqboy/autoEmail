@@ -1,0 +1,62 @@
+{
+  "pages": [
+    { "id": "page-1", "name": "Screens" },
+    { "id": "page-2", "name": "System & states" }
+  ],
+  "artboards": [
+    { "file": "Main.dc.html",           "title": "Dashboard — matched",   "page": "page-1", "x": 0,    "y": 0,   "w": 1280, "h": 800 },
+    { "file": "DashboardEmpty.dc.html", "title": "Dashboard — first run", "page": "page-1", "x": 1380, "y": 0,   "w": 1280, "h": 800 },
+    { "file": "Import.dc.html",         "title": "Employee list",         "page": "page-1", "x": 2760, "y": 0,   "w": 1280, "h": 800 },
+    { "file": "Matching.dc.html",       "title": "Matching results",      "page": "page-1", "x": 4140, "y": 0,   "w": 1280, "h": 800 },
+    { "file": "Review.dc.html",         "title": "Review before sending", "page": "page-1", "x": 0,    "y": 940, "w": 1280, "h": 800 },
+    { "file": "Sending.dc.html",        "title": "Sending",               "page": "page-1", "x": 1380, "y": 940, "w": 1280, "h": 800 },
+    { "file": "Complete.dc.html",       "title": "Results & failed",      "page": "page-1", "x": 2760, "y": 940, "w": 1280, "h": 800 },
+    { "file": "Settings.dc.html",       "title": "Settings",              "page": "page-1", "x": 4140, "y": 940, "w": 1280, "h": 800 },
+
+    { "file": "System.dc.html",         "title": "Design system",         "page": "page-2", "x": 0,    "y": 0,   "w": 1280, "h": 1500 },
+    { "file": "States.dc.html",         "title": "Empty · loading · error", "page": "page-2", "x": 1380, "y": 0, "w": 1280, "h": 1180 }
+  ],
+  "annotations": [
+    {
+      "id": "flow-order",
+      "page": "page-1",
+      "x": 0,
+      "y": -150,
+      "w": 620,
+      "text": "Top row = getting the data in.\nBottom row = the run itself.\n\nThe seven-step rail on the left of every screen is the answer to \"which step am I on\" — it is never hidden, and the current step is the only gold one."
+    },
+    {
+      "id": "gold-rule",
+      "page": "page-1",
+      "x": 700,
+      "y": -150,
+      "w": 560,
+      "text": "Gold is spent in one place: the active step, and the single button that actually sends email. Every other primary action is navy. That way the irreversible action never looks like the others."
+    },
+    {
+      "id": "review-gate",
+      "page": "page-1",
+      "x": 0,
+      "y": 1790,
+      "w": 600,
+      "text": "Review is the last screen before anything leaves the machine. It shows the exact subject, the exact message, and the real signature template — rendered, not described — so nothing about the outgoing email is a surprise."
+    },
+    {
+      "id": "no-history",
+      "page": "page-1",
+      "x": 2760,
+      "y": 1790,
+      "w": 620,
+      "text": "There is no database, so the record of who was already sent lives only in this window. Two guards for that: the sidebar warns during a run, and closing with an unsaved run raises the dialog on the states page."
+    },
+    {
+      "id": "sys-note",
+      "page": "page-2",
+      "x": 0,
+      "y": -150,
+      "w": 620,
+      "text": "IBM Plex Sans Thai is a requirement, not a preference — the subject line, the message body and the nicknames are Thai. Plex Mono is reserved for machine-produced text: IDs, filenames, paths, timestamps, counts."
+    }
+  ],
+  "launch": { "view": "canvas", "page": "page-1" }
+}

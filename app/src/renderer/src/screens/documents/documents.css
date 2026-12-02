@@ -1,0 +1,732 @@
+/*
+ * Document Mail Sender's screens.
+ *
+ * Reuses whatever the attendance tool already had a class for — `.sources`,
+ * `.source`, `.intro`, `.rv__*`, `.sd__*`, `.rs__*`, `.fg__*` — and adds only
+ * what this tool has that the other does not: the confidence marks on the
+ * matching table, the one sentence the operator types, and the accepted /
+ * refused file-name examples.
+ *
+ * Those shared classes are defined in the attendance screens' stylesheets and
+ * every one of them is loaded into the same bundle, so they are available
+ * here. That is a real dependency and worth saying out loud: renaming a class
+ * over there breaks a screen over here, and the compiler will not say so.
+ */
+
+.doc-source-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 9px; }
+
+.doc-directory {
+  overflow: hidden;
+  border: 1px solid var(--portal-edge);
+  border-radius: var(--radius-card);
+  background: var(--portal-inset);
+  box-shadow: var(--portal-card-glow);
+}
+.doc-directory__toolbar { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 10px 13px; border-bottom: 1px solid var(--portal-edge); color: var(--text-secondary); font-size: var(--text-cell); }
+.doc-directory__toolbar strong { color: var(--portal-cyan); }
+.doc-directory__toolbar > div { display: flex; gap: 7px; }
+.doc-directory__toolbar button { padding: 5px 9px; border: 1px solid var(--portal-edge); border-radius: 7px; background: var(--portal-action); color: var(--text); font-size: var(--text-hint); }
+.doc-directory__toolbar button:disabled { opacity: .42; }
+.doc-directory__scroll { max-height: 270px; overflow: auto; }
+.doc-directory table { width: 100%; border-collapse: collapse; }
+.doc-directory th { position: sticky; top: 0; z-index: 1; padding: 8px 10px; border-bottom: 1px solid var(--portal-edge); background: var(--portal-panel); color: var(--text-muted); font-size: var(--text-label); text-align: left; text-transform: uppercase; }
+.doc-directory td { padding: 8px 10px; border-bottom: 1px solid var(--hairline); color: var(--text-secondary); font-size: var(--text-cell); }
+.doc-directory td strong, .doc-directory td small { display: block; }
+.doc-directory td strong { color: var(--white); }
+.doc-directory td small { margin-top: 2px; color: var(--text-faint); }
+.doc-directory tr.is-unselected { opacity: .48; }
+
+/* --- matching ------------------------------------------------------------ */
+
+.dm__stats {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: var(--space-3);
+}
+
+.dm__filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  height: var(--control-h-sm);
+  padding: 0 13px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-control);
+  background: var(--raised);
+  color: var(--text-secondary);
+  font-size: var(--text-cell);
+}
+
+.chip:hover:not(:disabled) {
+  border-color: var(--border-strong);
+  color: var(--text);
+}
+
+.chip--on {
+  border-color: var(--gold-500);
+  background: rgba(200, 160, 44, 0.12);
+  color: var(--white);
+  font-weight: 500;
+}
+
+.chip:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+/* A run resting on one name only. Legitimate, and worth a second look. */
+.dm__weak {
+  display: flex;
+  align-items: flex-start;
+  gap: 9px;
+  margin: 0;
+  padding: 10px 14px;
+  border: 1px solid var(--warn-100);
+  border-radius: var(--radius-card);
+  background: var(--warn-tint);
+  font-size: var(--text-cell);
+  line-height: 1.6;
+  color: var(--warn-text);
+}
+
+.dm__weak svg {
+  flex: 0 0 auto;
+  margin-top: 3px;
+  color: var(--warn-600);
+}
+
+.dm__table-wrap {
+  border: 1px solid var(--border);
+  border-radius: var(--radius-card);
+  background: var(--surface);
+  overflow: auto;
+  max-height: 46vh;
+}
+
+.dm__table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.dm__table th {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  padding: 9px 14px;
+  text-align: left;
+  font-family: var(--font-mono);
+  font-size: var(--text-label);
+  font-weight: 500;
+  letter-spacing: 0.11em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  background: var(--surface-2);
+  border-bottom: 1px solid var(--hairline);
+}
+
+.dm__table td {
+  padding: 10px 14px;
+  font-size: var(--text-cell);
+  color: var(--text-secondary);
+  border-bottom: 1px solid var(--hairline);
+  vertical-align: top;
+  max-width: 340px;
+}
+
+.dm__table tbody tr:last-child td {
+  border-bottom: none;
+}
+
+.dm__name {
+  display: block;
+  font-weight: 600;
+  color: var(--text);
+}
+
+.dm__id {
+  display: block;
+  margin-top: 2px;
+  font-size: var(--text-hint);
+  color: var(--text-faint);
+}
+
+.dm__none {
+  font-style: italic;
+  color: var(--text-faint);
+}
+
+.dm__reason {
+  color: var(--text-muted);
+  line-height: 1.55;
+}
+
+/* How much evidence the match rested on. See core/documents/match.ts. */
+.dm__conf {
+  display: inline-block;
+  margin-left: 8px;
+  padding: 1px 7px;
+  border-radius: 999px;
+  font-family: var(--font-mono);
+  font-size: var(--text-label);
+  letter-spacing: 0.04em;
+  vertical-align: 1px;
+}
+
+.dm__conf--full {
+  background: var(--ok-100);
+  color: var(--ok-600);
+}
+
+.dm__conf--id {
+  background: var(--info-100);
+  color: var(--info-600);
+}
+
+.dm__conf--partial {
+  background: var(--warn-100);
+  color: var(--warn-600);
+}
+
+.dm__leftover {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-3);
+  padding: 14px 16px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-card);
+  background: var(--surface);
+}
+
+.dm__leftover svg {
+  flex: 0 0 auto;
+  margin-top: 2px;
+  color: var(--info-600);
+}
+
+.dm__leftover-title {
+  margin: 0;
+  font-size: var(--text-cell);
+  font-weight: 600;
+  color: var(--text);
+}
+
+.dm__leftover-names {
+  margin: 6px 0 0;
+  font-size: var(--text-hint);
+  line-height: 1.6;
+  color: var(--text-muted);
+  word-break: break-all;
+}
+
+.dm__leftover-path {
+  margin: 5px 0 0;
+  font-size: var(--text-hint);
+  color: var(--text-faint);
+}
+
+/* --- the message ---------------------------------------------------------- */
+
+.dr__grid {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 4fr);
+  gap: var(--space-4);
+  flex: 1;
+  min-height: 0;
+}
+
+.dr__left {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  min-height: 0;
+}
+
+.dr__compose {
+  padding: 15px 16px 16px;
+}
+
+.dr__label {
+  display: block;
+  margin-bottom: 9px;
+}
+
+.dr__label--second {
+  margin-top: 14px;
+}
+
+/*
+ * The whole line is the operator's.
+ *
+ * This field used to show a fixed `ฝ่าย HR ขอนำส่ง` inside its left edge, with
+ * the operator typing only the tail. The department asked for that opening to
+ * go: the sentence is theirs to write, and any wording they choose — including
+ * that one — is now typed in full.
+ */
+.dr__field {
+  display: flex;
+  align-items: stretch;
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-control);
+  background: var(--surface-2);
+  overflow: hidden;
+}
+
+.dr__field:focus-within {
+  border-color: var(--gold-500);
+}
+
+.dr__input {
+  flex: 1;
+  min-width: 0;
+  height: var(--control-h);
+  padding: 0 11px;
+  border: none;
+  background: transparent;
+  color: var(--text);
+  font-family: var(--font-thai);
+  font-size: var(--text-body);
+}
+
+/* The message is a real body, so it gets real room and real line breaks. */
+.dr__input--area {
+  height: auto;
+  padding: 9px 11px;
+  line-height: 1.65;
+  resize: vertical;
+  min-height: 96px;
+}
+
+.dr__input:focus {
+  outline: none;
+}
+
+.dr__input::placeholder {
+  color: var(--text-disabled);
+}
+
+.dr__hint {
+  margin: 9px 0 0;
+}
+
+.dr__problem {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin: 9px 0 0;
+  font-size: var(--text-hint);
+  color: var(--warn-600);
+}
+
+.dr__stats {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.dr__list {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  flex: 1;
+}
+
+.dr__list-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--space-3);
+  padding: 12px 16px;
+  border-bottom: 1px solid var(--hairline);
+  flex: 0 0 auto;
+}
+
+.dr__list-title {
+  font-size: var(--text-title);
+  font-weight: 600;
+  color: var(--text);
+}
+
+.dr__list-body {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+}
+
+.dr__row {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  padding: 8px 16px;
+  border-bottom: 1px solid var(--hairline);
+}
+
+.dr__row:last-child {
+  border-bottom: none;
+}
+
+.dr__row-n {
+  width: 26px;
+  flex: 0 0 26px;
+  text-align: right;
+  font-size: 11px;
+  color: var(--text-faint);
+}
+
+.dr__row-name {
+  width: 160px;
+  flex: 0 0 160px;
+  font-size: var(--text-cell);
+  font-weight: 500;
+  color: var(--text);
+}
+
+.dr__row-email {
+  flex: 1;
+  min-width: 0;
+  font-size: var(--text-cell);
+  color: var(--text-muted);
+}
+
+.dr__row-file {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  width: 190px;
+  flex: 0 0 190px;
+  font-size: var(--text-hint);
+  color: var(--text-faint);
+}
+
+/* --- the preview ---------------------------------------------------------- */
+
+.dr__preview {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+}
+
+.dr__preview-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--space-3);
+  padding: 12px 16px;
+  flex: 0 0 auto;
+}
+
+.dr__preview-empty {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  padding: 30px;
+  text-align: center;
+  font-size: var(--text-cell);
+  color: var(--text-muted);
+}
+
+/* --- sending -------------------------------------------------------------- */
+
+.sd__now {
+  display: flex;
+  align-items: center;
+  gap: var(--space-4);
+  padding: 17px 18px;
+}
+
+.sd__now-mark {
+  width: 42px;
+  height: 42px;
+  flex: 0 0 42px;
+  border-radius: 6px;
+  background: var(--gold-500);
+  color: var(--navy-900);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.sd__now-text {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+  flex: 1;
+}
+
+.sd__now-label {
+  color: var(--gold-700);
+}
+
+.sd__name {
+  font-size: var(--text-display);
+  font-weight: 600;
+  color: var(--text);
+  letter-spacing: -0.01em;
+}
+
+.sd__now-detail,
+.sd__now-file {
+  font-size: var(--text-cell);
+  color: var(--text-muted);
+}
+
+.sd__now-file {
+  color: var(--text-faint);
+}
+
+.sd__count-block {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  flex: 0 0 auto;
+}
+
+.sd__count {
+  font-size: 30px;
+  font-weight: 500;
+  color: var(--text);
+  line-height: 1.1;
+}
+
+.sd__count-of {
+  color: var(--text-faint);
+}
+
+.sd__log {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-height: 0;
+}
+
+.sd__log-body {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+}
+
+.sd__line {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  padding: 8px 16px;
+  border-bottom: 1px solid var(--hairline);
+}
+
+.sd__line-at {
+  width: 74px;
+  flex: 0 0 74px;
+  font-size: var(--text-hint);
+  color: var(--text-faint);
+}
+
+.sd__line-name {
+  width: 170px;
+  flex: 0 0 170px;
+  font-size: var(--text-cell);
+  color: var(--text);
+}
+
+.sd__line-email {
+  flex: 1;
+  min-width: 0;
+  font-size: var(--text-cell);
+  color: var(--text-muted);
+}
+
+.sd__line-outcome {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  flex: 0 0 auto;
+  font-size: var(--text-cell);
+}
+
+.sd__line-outcome--ok {
+  color: var(--ok-600);
+}
+
+.sd__line-outcome--bad {
+  color: var(--danger-600);
+}
+
+.sd__log-note {
+  flex: 0 0 auto;
+  padding: 12px 16px;
+  border-top: 1px solid var(--hairline);
+  margin: 0;
+}
+
+/* --- results -------------------------------------------------------------- */
+
+.rs__summary {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-4);
+  padding: 18px;
+}
+
+.rs__mark {
+  width: 44px;
+  height: 44px;
+  flex: 0 0 44px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.rs__mark--ok {
+  background: var(--ok-100);
+  color: var(--ok-600);
+}
+
+.rs__mark--warn {
+  background: var(--danger-100);
+  color: var(--danger-600);
+}
+
+.rs__title {
+  margin: 0;
+  font-size: var(--text-display);
+  font-weight: 600;
+  color: var(--text);
+  letter-spacing: -0.012em;
+}
+
+.rs__body {
+  margin: 6px 0 0;
+  font-size: var(--text-body);
+  color: var(--text-muted);
+}
+
+.rs__what {
+  margin: 9px 0 0;
+  padding: 6px 11px;
+  display: inline-block;
+  border-radius: var(--radius-badge);
+  background: var(--surface-2);
+  font-size: var(--text-cell);
+  color: var(--text-secondary);
+}
+
+.rs__none {
+  margin: 0;
+  padding: 22px 16px;
+  text-align: center;
+  font-size: var(--text-cell);
+  color: var(--text-muted);
+}
+
+.rs__failed {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  padding: 10px 16px;
+  border-bottom: 1px solid var(--hairline);
+}
+
+.rs__why {
+  flex: 1;
+  min-width: 0;
+  font-size: var(--text-hint);
+  color: var(--danger-600);
+  line-height: 1.5;
+}
+
+.rs__save {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  flex: 0 0 auto;
+}
+
+/*
+ * The warning above the send button.
+ *
+ * `.rv__bar-text` is the attendance screen's, and its markup puts the icon and
+ * the words in one row; this one stacks two lines beside the icon, so it needs
+ * the alignment saying explicitly rather than inheriting a row's.
+ */
+.rv__bar-text {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-3);
+  line-height: 1.55;
+}
+
+.rv__bar-text svg {
+  flex: 0 0 auto;
+  margin-top: 2px;
+}
+
+/* --- the file-name guide -------------------------------------------------- */
+
+.dg__examples {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.dg__examples--refused {
+  margin-top: 9px;
+}
+
+.dg__example {
+  display: flex;
+  align-items: baseline;
+  gap: 9px;
+  min-width: 0;
+}
+
+.dg__example::before {
+  flex: 0 0 auto;
+  font-family: var(--font-mono);
+  font-size: 11px;
+}
+
+.dg__example--ok::before {
+  content: '✓';
+  color: var(--ok-600);
+}
+
+.dg__example--no::before {
+  content: '✕';
+  color: var(--danger-600);
+}
+
+.dg__example-name {
+  flex: 0 0 auto;
+  max-width: 55%;
+  font-size: 11px;
+  color: var(--text-secondary);
+}
+
+.dg__example--no .dg__example-name {
+  color: var(--text-faint);
+  text-decoration: line-through;
+  text-decoration-color: var(--danger-300);
+}
+
+.dg__example-why {
+  font-size: var(--text-hint);
+  color: var(--text-muted);
+  min-width: 0;
+}
+
+/* --- a narrow window ------------------------------------------------------ */
+
+@media (max-width: 1240px) {
+  .dr__grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

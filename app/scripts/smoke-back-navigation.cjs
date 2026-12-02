@@ -1,0 +1,52 @@
+const {app,BrowserWindow}=require('electron')
+const {join,resolve}=require('node:path')
+const {mkdtempSync,mkdirSync,writeFileSync}=require('node:fs')
+const {tmpdir}=require('node:os')
+const assert=require('node:assert/strict')
+process.env.SMOKE_VIEWER='it';process.env.SMOKE_APP_GROUPS='1';process.env.SMOKE_IT_ASSETS='1'
+app.setPath('userData',mkdtempSync(join(tmpdir(),'tcf-back-navigation-')))
+app.disableHardwareAcceleration()
+app.commandLine.appendSwitch('force-prefers-reduced-motion')
+app.whenReady().then(async()=>{
+ const win=new BrowserWindow({width:1280,height:1000,show:false,webPreferences:{offscreen:true,preload:join(__dirname,'smoke-ui-preload.cjs'),sandbox:true,contextIsolation:true,backgroundThrottling:false}})
+ const run=s=>win.webContents.executeJavaScript(s),pause=ms=>new Promise(r=>setTimeout(r,ms))
+ const wait=async s=>{for(let i=0;i<120;i++){if(await run(s))return;await pause(100)}throw Error('Timeout '+s)}
+ const output=resolve(__dirname,'../../output/layout-calendar-0.6.71');mkdirSync(output,{recursive:true})
+ const checks=[],anchors=new Map()
+ async function check(name,backSelector,iconSelector,columnSelector,offset=0){
+  await pause(600)
+  const result=await run(`(()=>{const rect=s=>{const r=document.querySelector(s).getBoundingClientRect();return {x:r.x,y:r.y,w:r.width,h:r.height,right:r.right}};return {back:rect(${JSON.stringify(backSelector)}),icon:rect(${JSON.stringify(iconSelector)}),column:rect(${JSON.stringify(columnSelector)}),text:[...document.querySelectorAll('.plate-back')].map(e=>e.textContent.trim())}})()`)
+  assert.ok(result.text.every(t=>t===''),JSON.stringify(result))
+  assert.ok(result.back.x>=0&&result.back.right<=result.icon.x,`${name}: ${JSON.stringify(result)}`)
+  const viewport=await run('innerWidth');if(anchors.has(viewport))assert.deepEqual(result.back,anchors.get(viewport),name+' fixed Back rectangle');else anchors.set(viewport,result.back)
+  assert.ok(Math.abs(result.icon.x-result.column.x-offset)<2,`${name}: ${JSON.stringify(result)}`)
+  checks.push({name,...result})
+  writeFileSync(join(output,`back-${name}.png`),(await win.webContents.capturePage()).toPNG())
+ }
+ async function open(category,id){
+  await wait("!!document.querySelector('.it-category-entrance--"+category+"')")
+  await run(`document.querySelector('.it-category-entrance--${category}').click()`)
+  await wait(`!!document.querySelector('.program-card--${id}')`)
+  await run(`document.querySelector('.program-card--${id}').click()`)
+ }
+ try{
+  await win.loadFile(join(process.env.PC_SETUP_BUNDLE||resolve(__dirname,'../out'),'renderer/index.html'))
+  await wait("!!document.querySelector('.daily-department__open')")
+  await run("[...document.querySelectorAll('.daily-department__open')].find(e=>e.textContent.includes('Systems, accounts and support')).click()")
+  await wait("!!document.querySelector('.department-page')")
+  await check('department','.page__back','.page__badge','.page__inner')
+  await open('people','employee-directory');await wait("!!document.querySelector('.directory-title-artwork')")
+  await check('directory','.directory-back','.directory-title-artwork','.directory-head__inner')
+  await run("document.querySelector('.directory-back').click()")
+  await open('email','document-mail-sender');await wait("!!document.querySelector('.brand__artwork')")
+  await check('mail-workflow','.leave','.brand__artwork','.shell__inner',19)
+  await run("document.querySelector('.leave').click()")
+  await open('support','pc-setup');await wait("!!document.querySelector('.pc-setup')")
+  await check('pc-1280','.page__back','.page__badge','.page__inner')
+  win.setSize(800,1000)
+  await check('pc-800','.page__back','.page__badge','.page__inner')
+  writeFileSync(join(output,'back-navigation.json'),JSON.stringify(checks,null,2))
+  console.log('PASS: department, directory, mail workflow and PC Setup at 1280/800px; arrow-only navigation, identical viewport Back coordinates and shared Home column.')
+  app.exit(0)
+ }catch(err){console.error(err);app.exit(1)}
+})

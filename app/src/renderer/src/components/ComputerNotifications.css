@@ -1,0 +1,22 @@
+.computer-notifications { position: fixed; bottom: 22px; right: 22px; z-index: 76; display: grid; gap: 10px; width: min(380px, calc(100vw - 44px)); pointer-events: none; }
+.computer-notification { position: relative; display: flex; border: 1px solid #6593b9; border-left: 4px solid #e4bf72; border-radius: 13px; background: #152d46; box-shadow: 0 10px 36px #0008; pointer-events: auto; }
+.computer-notification button { font: inherit; border: 0; background: transparent; color: #edf5ff; cursor: pointer; }
+.computer-notification__open { display: flex; gap: 13px; align-items: flex-start; text-align: left; padding: 18px 35px 18px 16px; width: 100%; }
+.computer-notification__open > svg { flex-shrink: 0; color: #a5d4fd; margin-top: 6px; }
+.computer-notification__open > span { display: grid; gap: 4px; min-width: 0; overflow-wrap: anywhere; }
+.computer-notification small { color: #e4bf72; font-size: 10px; letter-spacing: .1em; }
+.computer-notification strong { font-size: 14px; }
+.computer-notification__open span span { font-size: 12px; color: #b7cee4; }
+.computer-notification em { margin-top: 5px; color: #a5d4fd; font-size: 11px; font-style: normal; }
+.computer-notification__close { position: absolute; right: 6px; top: 7px; padding: 6px; }
+.computer-notification button:focus-visible { outline: 2px solid #addcff; outline-offset: -3px; border-radius: 8px; }
+.computer-pickup-dialog { width: min(640px, calc(100vw - 48px)); max-height: calc(100vh - 64px); padding: 0; border: 1px solid #8167ad; border-radius: 16px; background: #14283f; color: #edf5ff; }
+.computer-pickup-dialog::backdrop { background: #001020bb; backdrop-filter: blur(5px); }
+.computer-pickup-dialog header { display: flex; align-items: center; justify-content: space-between; padding: 22px; border-bottom: 1px solid #405371; }
+.computer-pickup-dialog h2 { margin: 5px 0 0; font-size: 21px; }
+.computer-pickup-dialog small { color: #cebcf2; }
+.computer-pickup-dialog button { border: 1px solid #647b98; border-radius: 8px; background: transparent; color: inherit; padding: 8px; cursor: pointer; }
+.computer-pickup-dialog__list { display: grid; gap: 12px; padding: 22px; max-height: 55vh; overflow-y: auto; }
+.computer-pickup-dialog article { border: 1px solid #405371; border-radius: 12px; padding: 17px; overflow-wrap: anywhere; }
+.computer-pickup-dialog p { line-height: 1.65; font-size: 14px; }
+.computer-pickup-dialog footer { padding: 0 22px 22px; color: #b7cee4; font-size: 12px; }

@@ -1,0 +1,81 @@
+// Isolated installed-renderer workflow: classify, assign, discover and revoke without business writes.
+const {app,BrowserWindow}=require('electron')
+const {join,resolve}=require('node:path')
+const {mkdtempSync,mkdirSync,writeFileSync}=require('node:fs')
+const {tmpdir}=require('node:os')
+const assert=require('node:assert/strict')
+process.env.SMOKE_VIEWER='it';process.env.SMOKE_APP_GROUPS='1'
+const root=resolve(__dirname,'..'),output=resolve(root,'../output/app-control-0.6.56')
+const bundle=process.env.IT_CATEGORY_BUNDLE||join(root,'out')
+app.setPath('userData',mkdtempSync(join(tmpdir(),'tcf-program-groups-')))
+app.commandLine.appendSwitch('force-prefers-reduced-motion')
+app.whenReady().then(async()=>{
+ const win=new BrowserWindow({width:1440,height:1100,useContentSize:true,show:false,webPreferences:{preload:join(__dirname,'smoke-ui-preload.cjs'),contextIsolation:true,sandbox:true,backgroundThrottling:false}})
+ const run=source=>win.webContents.executeJavaScript(source)
+ const pause=()=>new Promise(r=>setTimeout(r,150))
+ const wait=async expression=>{for(let i=0;i<100;i++){if(await run(expression))return;await pause()}throw Error('Timed out: '+expression)}
+ const shot=async name=>{win.webContents.invalidate();await new Promise(r=>setTimeout(r,900));writeFileSync(join(output,name),(await win.webContents.capturePage()).toPNG())}
+ const change=async(selector,value)=>{await run(`(()=>{const el=document.querySelector(${JSON.stringify(selector)});Object.getOwnPropertyDescriptor(el.tagName==='SELECT'?HTMLSelectElement.prototype:HTMLInputElement.prototype,'value').set.call(el,${JSON.stringify(value)});el.dispatchEvent(new Event(el.tagName==='SELECT'?'change':'input',{bubbles:true}))})()`);await pause()}
+ const click=async selector=>{await run(`document.querySelector(${JSON.stringify(selector)}).click()`);await pause()}
+ const openControl=async()=>{await click('.it-category-entrance--access');await wait("!!document.querySelector('.program-card--app-control')");await click('.program-card--app-control');await wait("document.querySelectorAll('.app-control__row').length===24")}
+ try{
+  mkdirSync(output,{recursive:true})
+  await win.loadFile(join(bundle,'renderer/index.html'))
+  await wait("!!document.querySelector('.daily-departments')")
+  await run("[...document.querySelectorAll('.daily-department__open')].find(e=>e.textContent.includes('Systems, accounts and support')).click()")
+  await wait("!!document.querySelector('.it-category-entrance--access')")
+  await openControl()
+  assert.equal(await run("document.querySelectorAll('.app-control__tabs button').length"),2)
+  assert.ok(await run("!!document.querySelector('[data-program=\"new-employee-email\"]')"))
+  await wait("[...document.querySelectorAll('.app-control img')].every(e=>e.complete&&e.naturalWidth>0)")
+  await shot('program-groups.png')
+  await change('[aria-label="Search all programs"]','Email for New Employee')
+  assert.equal(await run("document.querySelectorAll('.app-control__row').length"),1)
+  await click('[aria-label="Edit Email for New Employee group"]')
+  await change('[aria-label="Program group"]','public')
+  await run("document.querySelector('.app-control__editor').scrollIntoView({block:'center'})")
+  await shot('classify-email.png')
+  await click('.app-control__editor .is-primary')
+  await wait("!document.querySelector('.app-control__editor')")
+  await click('.app-control__tabs button:nth-child(2)')
+  await change('[aria-label="Search all programs"]','Email for New Employee')
+  const assign='[aria-label="Assign Email for New Employee to it"]'
+  assert.equal(await run(`document.querySelector('${assign}').checked`),false)
+  await click(assign)
+  await wait(`document.querySelector('${assign}').checked&&!document.querySelector('${assign}').disabled`)
+  await run("document.querySelector('.app-control__assignment').scrollIntoView({block:'center'})")
+  await shot('assign-public.png')
+  await change('[aria-label="Email for New Employee access for it"]','view')
+  await wait("document.querySelector('[aria-label=\"Email for New Employee access for it\"]').value==='view'&&!document.querySelector('[aria-label=\"Email for New Employee access for it\"]').disabled")
+  await click('.page__back')
+  await wait("!!document.querySelector('.it-category-entrance--email')")
+  await click('.it-category-entrance--email')
+  await wait("!!document.querySelector('.program-card--new-employee-email')")
+  await shot('assigned-on-it-page.png')
+  await click('.program-card--new-employee-email')
+  await wait("!!document.querySelector('.program-access-notice')")
+  assert.ok(await run("document.querySelector('.program-access-notice').textContent.includes('View only')"))
+  await click('.page__back')
+  await wait("!!document.querySelector('.it-category-entrance--access')")
+  await openControl()
+  await click('.app-control__tabs button:nth-child(2)')
+  await change('[aria-label="Search all programs"]','Email for New Employee')
+  await click(assign)
+  await wait(`!document.querySelector('${assign}').checked&&!document.querySelector('${assign}').disabled`)
+  await click('.page__back')
+  await wait("!!document.querySelector('.it-category-entrance--email')")
+  await click('.it-category-entrance--email')
+  assert.equal(await run("document.querySelectorAll('.program-card--new-employee-email').length"),0)
+  await openControl()
+  const layouts=[]
+  for(const width of [1280,900,600]){
+   win.setContentSize(width,1100);await pause()
+   const layout=await run("({width:innerWidth,overflow:[...document.querySelectorAll('.app-control__row,.app-control__tabs,.app-control__search-row')].some(e=>{const r=e.getBoundingClientRect();return r.left<0||r.right>innerWidth})})")
+   assert.equal(layout.overflow,false,JSON.stringify(layout));layouts.push(layout)
+   await shot('width-'+width+'.png')
+  }
+  writeFileSync(join(output,'ui-verification.json'),JSON.stringify({bundle,layouts,checks:['all 24 catalogue programs visible','new employee email searchable and editable','classify public','explicit IT assignment','read-only selection','assigned program appears on receiving IT page','program opens with read-only banner','revoke hides entrance','two pages and responsive layout'],passed:true},null,2))
+  console.log('PASS: App control groups, assignment, discovery and revocation; '+output);app.exit(0)
+ }catch(error){console.error(error);await shot('failure.png');app.exit(1)}
+})
+

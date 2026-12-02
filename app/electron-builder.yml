@@ -1,0 +1,47 @@
+appId: com.tokyoconsultingfirm.tcfconnect
+productName: TCF Connect
+copyright: Tokyo Consulting Firm (Thailand) Co., Ltd.
+
+directories:
+  output: release
+  buildResources: build
+
+files:
+  - out/main/**/*
+  - out/preload/**/*
+  - out/renderer/**/*
+  - package.json
+
+extraResources:
+  - from: scripts/pc-setup
+    to: pc-setup
+  - from: scripts/install-office-vpn.ps1
+    to: install-office-vpn.ps1
+  - from: scripts/watch-office-vpn.ps1
+    to: watch-office-vpn.ps1
+  - from: scripts/office-vpn-network.ps1
+    to: office-vpn-network.ps1
+  - from: scripts/office-vpn-auth.cs
+    to: office-vpn-auth.cs
+  - from: scripts/connect-office-vpn.ps1
+    to: connect-office-vpn.ps1
+  - from: scripts/office-vpn-native.cs
+    to: office-vpn-native.cs
+  - from: scripts/install-update.ps1
+    to: install-update.ps1
+  - from: templates
+    to: templates
+  # The window and taskbar icon. The distributable ships the stock
+  # electron.exe, whose own icon is Electron's, so the app sets this at
+  # runtime rather than inheriting it from the executable.
+  - from: build/icon.ico
+    to: icon.ico
+
+win:
+  icon: build/icon.ico
+  # Only the unpacked folder is produced; scripts/make-installer.cjs turns it
+  # into the distributable. No NSIS setup .exe, because the install needs no
+  # elevation only for missing VPN machine settings.
+  target:
+    - target: dir
+      arch: [x64]

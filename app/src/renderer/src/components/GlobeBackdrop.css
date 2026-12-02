@@ -1,0 +1,40 @@
+.globe-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  overflow: hidden;
+  pointer-events: none;
+  user-select: none;
+  background: var(--portal-backdrop);
+}
+
+/*
+ * The artwork, full-bleed.
+ *
+ * `cover`, not `100% 100%`: the picture is 16:9 and the window is whatever the
+ * operator drags it to, and stretching it bends the globe on the right into an
+ * egg. Cover crops instead, and this is artwork that can lose an edge without
+ * anyone being able to say what was on it — light, a particle web, and a globe
+ * that is already half out of frame.
+ *
+ * No `filter` and no dimming layer. The picture was made to be looked at, and
+ * everything the shell puts on top of it carries its own fill.
+ */
+.globe-backdrop__field {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+}
+
+/*
+ * The department artwork that used to sit on the right of a department heading
+ * was removed at the customer's request, and its rules went with it — including
+ * the `mix-blend-mode: screen` that dropped the IT video's black ground. If the
+ * picture is ever wanted back, the reasoning behind both is in this file's
+ * history; the arithmetic that lined its underside up with the heading badge
+ * (30px page pad + 30px back button + 26px head gap + 128px badge = 214px) is
+ * the part worth recovering rather than re-deriving.
+ */

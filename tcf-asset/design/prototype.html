@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>TCF Asset (prototype)</title>
+
+  <!-- TCF Connect's own fonts, exactly the subsets theme/fonts.ts bundles. -->
+  <link rel="stylesheet" href="../../app/node_modules/@fontsource/ibm-plex-sans/latin-400.css">
+  <link rel="stylesheet" href="../../app/node_modules/@fontsource/ibm-plex-sans/latin-500.css">
+  <link rel="stylesheet" href="../../app/node_modules/@fontsource/ibm-plex-sans/latin-600.css">
+  <link rel="stylesheet" href="../../app/node_modules/@fontsource/ibm-plex-sans-thai/thai-400.css">
+  <link rel="stylesheet" href="../../app/node_modules/@fontsource/ibm-plex-sans-thai/thai-500.css">
+  <link rel="stylesheet" href="../../app/node_modules/@fontsource/ibm-plex-sans-thai/thai-600.css">
+  <link rel="stylesheet" href="../../app/node_modules/@fontsource/ibm-plex-mono/latin-400.css">
+  <link rel="stylesheet" href="../../app/node_modules/@fontsource/ibm-plex-mono/latin-500.css">
+
+  <!-- TCF Connect's own styles, read in place: tokens, and the HOME screen. -->
+  <link rel="stylesheet" href="../../app/src/renderer/src/theme/global.css">
+  <link rel="stylesheet" href="../../app/src/renderer/src/components/primitives.css">
+  <link rel="stylesheet" href="../../app/src/renderer/src/components/GlobeBackdrop.css">
+  <link rel="stylesheet" href="../../app/src/renderer/src/components/ProfileCard.css">
+  <link rel="stylesheet" href="../../app/src/renderer/src/screens/HomeScreen.css">
+  <link rel="stylesheet" href="../../app/src/renderer/src/screens/DailyHome.css">
+  <link rel="stylesheet" href="../../app/src/renderer/src/components/PageFrame.css">
+  <link rel="stylesheet" href="../../app/src/renderer/src/screens/DepartmentScreen.css">
+
+  <!-- Only what HOME does not have. -->
+  <link rel="stylesheet" href="prototype.css">
+</head>
+<!-- home--home: the quieter edges HOME uses (see tokens.css). -->
+<body class="home--home">
+  <div class="globe-backdrop" aria-hidden="true">
+    <img class="globe-backdrop__field" src="../../app/src/renderer/src/assets/portal/background-v3.webp" alt="" draggable="false">
+  </div>
+  <div id="app"></div>
+  <script src="icons.js"></script>
+  <script src="data.js"></script>
+  <script src="asset-art.js"></script>
+  <script src="prototype.js"></script>
+</body>
+</html>

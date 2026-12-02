@@ -1,0 +1,17 @@
+{
+  "name": "tcf-connect-data-service",
+  "productName": "TCF Connect Data Service",
+  "version": "1.8.30",
+  "private": true,
+  "type": "module",
+  "description": "Office network and attendance data service for TCF Connect",
+  "main": "src/console-worker.mjs",
+  "scripts": {
+    "test": "node --test --test-concurrency=1 test/*.test.mjs",
+    "package": "node scripts/package-console.mjs",
+    "package:dev": "node scripts/package-console.mjs --dev",
+    "package:legacy": "node scripts/package.mjs",
+    "package:patch": "node scripts/make-dev-patch.mjs",
+    "package:console-patch": "node scripts/make-console-patch.mjs"
+  }
+}

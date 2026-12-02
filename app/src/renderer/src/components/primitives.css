@@ -1,0 +1,232 @@
+/* --- card --------------------------------------------------------------- */
+
+.card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-card);
+}
+
+/* --- stat card ---------------------------------------------------------- */
+
+.stat {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-card);
+  padding: 16px 17px;
+}
+
+.stat__label {
+  letter-spacing: 0.11em;
+}
+
+.stat__row {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.stat__value {
+  font-size: 30px;
+  font-weight: 500;
+  line-height: 1.1;
+  color: var(--text);
+}
+
+.stat__icon {
+  display: flex;
+  align-items: center;
+}
+
+.stat--accent {
+  border-color: var(--gold-500);
+  box-shadow: inset 3px 0 0 var(--gold-500);
+}
+.stat--accent .stat__label {
+  color: var(--gold-700);
+}
+
+.stat--ok {
+  box-shadow: inset 3px 0 0 var(--ok-600);
+}
+.stat--ok .stat__label,
+.stat--ok .stat__value {
+  color: var(--ok-600);
+}
+
+.stat--warn .stat__value {
+  color: var(--warn-600);
+}
+
+.stat--danger {
+  box-shadow: inset 3px 0 0 var(--danger-600);
+}
+.stat--danger .stat__label,
+.stat--danger .stat__value {
+  color: var(--danger-600);
+}
+
+/* --- status badge ------------------------------------------------------- */
+
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  height: 21px;
+  padding: 0 8px;
+  border-radius: var(--radius-badge);
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  white-space: nowrap;
+}
+
+.badge--ok {
+  background: var(--ok-100);
+  color: var(--ok-600);
+}
+.badge--warn {
+  background: var(--warn-100);
+  color: var(--warn-600);
+}
+.badge--danger {
+  background: var(--danger-100);
+  color: var(--danger-600);
+}
+.badge--info {
+  background: var(--info-100);
+  color: var(--info-600);
+}
+
+/* --- progress ----------------------------------------------------------- */
+
+.progress {
+  height: 7px;
+  border-radius: 4px;
+  overflow: hidden;
+  display: flex;
+}
+
+/*
+ * A track has to be darker than what fills it. On the light theme the fill was
+ * the darker of the pair; inverting the palette without inverting these left
+ * the navy bar reading backwards - the filled part looked like the empty one.
+ */
+.progress--gold {
+  background: var(--surface-2);
+}
+.progress--gold .progress__fill {
+  background: var(--gold-500);
+}
+
+.progress--navy {
+  background: var(--surface-2);
+}
+.progress--navy .progress__fill {
+  background: var(--info-600);
+}
+
+.progress__fill {
+  transition: width 0.25s ease;
+}
+
+/* --- error banner ------------------------------------------------------- */
+
+.banner {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-3);
+  background: var(--danger-100);
+  border: 1px solid var(--danger-200);
+  border-radius: var(--radius-card);
+  padding: 14px 16px;
+}
+
+.banner__icon {
+  color: var(--danger-600);
+  flex: 0 0 auto;
+  margin-top: 1px;
+}
+
+.banner__body {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  flex: 1;
+  min-width: 0;
+}
+
+.banner__title {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--danger-text);
+}
+
+.banner__details summary {
+  font-size: var(--text-hint);
+  color: var(--danger-text);
+  cursor: pointer;
+  list-style: none;
+}
+.banner__details summary::-webkit-details-marker {
+  display: none;
+}
+.banner__details summary::before {
+  content: '▸ ';
+}
+.banner__details[open] summary::before {
+  content: '▾ ';
+}
+
+.banner__details code {
+  display: block;
+  margin-top: 6px;
+  font-size: 11px;
+  line-height: 1.6;
+  color: var(--danger-text);
+  word-break: break-word;
+}
+
+.banner__dismiss {
+  flex: 0 0 auto;
+  background: none;
+  border: none;
+  color: var(--danger-text);
+  font-size: var(--text-hint);
+  font-weight: 500;
+  padding: 2px 4px;
+}
+
+/* --- not yet built ------------------------------------------------------ */
+
+.notyet {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  flex: 1;
+  padding: 40px;
+}
+
+.notyet__phase {
+  color: var(--gold-700);
+}
+
+.notyet__title {
+  margin: 0;
+  font-size: var(--text-display);
+  font-weight: 600;
+  letter-spacing: -0.012em;
+}
+
+.notyet__body {
+  margin: 0;
+  max-width: 52ch;
+  color: var(--text-muted);
+  line-height: 1.65;
+}

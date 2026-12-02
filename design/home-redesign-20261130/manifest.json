@@ -1,0 +1,155 @@
+{
+  "date": "2026-11-30",
+  "images": [
+    {
+      "id": "A1",
+      "name": "Navy Atelier",
+      "group": "A",
+      "file": "set-a-original/A1-Navy-Atelier.png",
+      "description": "น้ำเงิน–ทอง จัดทางลัด แผนก และข้อมูลวันนี้อย่างสมดุล เหมาะกับการรักษาเอกลักษณ์เดิม",
+      "palette": [
+        "#031326",
+        "#0B2036",
+        "#E9CA8B",
+        "#A8DBF8"
+      ],
+      "source": "C:\\Users\\sakna\\.codex\\generated_images\\01a22abc-22a8-7cb2-975b-87e202c23e35\\exec-7ea9f169-ce2a-4939-8cb3-64b078c3063f.png"
+    },
+    {
+      "id": "A2",
+      "name": "Executive Rail",
+      "group": "A",
+      "file": "set-a-original/A2-Executive-Rail.png",
+      "description": "เมนูซ้ายคงที่และตารางโปรแกรม เหมาะกับคนที่สลับหลายเครื่องมือระหว่างวัน",
+      "palette": [
+        "#031326",
+        "#0B2036",
+        "#E9CA8B",
+        "#F5F8FF"
+      ],
+      "source": "C:\\Users\\sakna\\.codex\\generated_images\\01a22abc-22a8-7cb2-975b-87e202c23e35\\exec-8a3a616f-38c5-46ce-943b-36c38cff1bc8.png"
+    },
+    {
+      "id": "A3",
+      "name": "Focus Desk",
+      "group": "A",
+      "file": "set-a-original/A3-Focus-Desk.png",
+      "description": "ช่องค้นหาเป็นจุดเริ่มต้น ลดขั้นตอนเข้าโปรแกรม เหมาะกับคนที่รู้ว่าต้องการทำอะไร",
+      "palette": [
+        "#031326",
+        "#0B2036",
+        "#E9CA8B",
+        "#F5F8FF"
+      ],
+      "source": "C:\\Users\\sakna\\.codex\\generated_images\\01a22abc-22a8-7cb2-975b-87e202c23e35\\exec-d5e99a90-bd68-4cb9-be67-2539cad63d99.png"
+    },
+    {
+      "id": "A4",
+      "name": "Department Gallery",
+      "group": "A",
+      "file": "set-a-original/A4-Department-Gallery.png",
+      "description": "ให้ 6 แผนกเป็นจุดเด่น เหมาะกับผู้ใช้ที่คุ้นกับการเข้าโปรแกรมผ่านแผนก",
+      "palette": [
+        "#031326",
+        "#0B2036",
+        "#E9CA8B",
+        "#F5F8FF"
+      ],
+      "source": "C:\\Users\\sakna\\.codex\\generated_images\\01a22abc-22a8-7cb2-975b-87e202c23e35\\exec-f2a38e32-28c9-45c3-ad76-596e227c409b.png"
+    },
+    {
+      "id": "A5",
+      "name": "Daily Planner",
+      "group": "A",
+      "file": "set-a-original/A5-Daily-Planner.png",
+      "description": "งานวันนี้และปฏิทินเด่นที่สุด เหมาะกับผู้ใช้ที่จัดลำดับงานเป็นหลัก",
+      "palette": [
+        "#031326",
+        "#0B2036",
+        "#E9CA8B",
+        "#F5F8FF"
+      ],
+      "source": "C:\\Users\\sakna\\.codex\\generated_images\\01a22abc-22a8-7cb2-975b-87e202c23e35\\exec-4f03bc1e-5830-425d-8ab4-090e1a7fb62b.png"
+    },
+    {
+      "id": "B1",
+      "name": "Ivory & Ink",
+      "group": "B",
+      "file": "set-b-recommended/B1-Ivory-and-Ink.png",
+      "description": "งาช้าง–เขียวเข้ม เรียบหรู อบอุ่นและอ่านง่าย เป็นแนวทางแนะนำหลัก",
+      "palette": [
+        "#F7F5F0",
+        "#172B32",
+        "#235B59",
+        "#D6C8B0"
+      ],
+      "source": "C:\\Users\\sakna\\.codex\\generated_images\\01a22abc-22a8-7cb2-975b-87e202c23e35\\exec-9c0a414e-1ee5-4ee2-9f47-91d624511766.png"
+    },
+    {
+      "id": "B2",
+      "name": "Sage & Sand",
+      "group": "B",
+      "file": "set-b-recommended/B2-Sage-and-Sand.png",
+      "description": "Sage–Sand โทนเขียวหม่นกับทราย ให้ความสงบและเป็นมิตร",
+      "palette": [
+        "#F8F7F2",
+        "#E7EDE4",
+        "#4E6250",
+        "#D6C6AA"
+      ],
+      "source": "C:\\Users\\sakna\\.codex\\generated_images\\01a22abc-22a8-7cb2-975b-87e202c23e35\\exec-7ae4dea1-2a02-4ac3-a497-c65db3de8946.png"
+    },
+    {
+      "id": "B3",
+      "name": "Graphite & Champagne",
+      "group": "B",
+      "file": "set-b-recommended/B3-Graphite-and-Champagne.png",
+      "description": "Graphite–Champagne โทนเข้มเรียบหรู ใช้ตัวอักษรและเส้นแบ่งแทนกรอบจำนวนมาก",
+      "palette": [
+        "#191C1F",
+        "#24282C",
+        "#F2EEE7",
+        "#BCA780"
+      ],
+      "source": "C:\\Users\\sakna\\.codex\\generated_images\\01a22abc-22a8-7cb2-975b-87e202c23e35\\exec-857b60f1-0faf-41e3-b645-d0925d70213b.png"
+    },
+    {
+      "id": "B4",
+      "name": "Pearl & Sapphire",
+      "group": "B",
+      "file": "set-b-recommended/B4-Pearl-and-Sapphire.png",
+      "description": "Pearl–Sapphire โทนสว่างกับน้ำเงินสุภาพ เหมาะกับการใช้งานประจำวันและยังเชื่อมกับสีแบรนด์",
+      "palette": [
+        "#F4F6FA",
+        "#FFFFFF",
+        "#1C2B43",
+        "#315A92"
+      ],
+      "source": "C:\\Users\\sakna\\.codex\\generated_images\\01a22abc-22a8-7cb2-975b-87e202c23e35\\exec-b2766034-e3a1-4edd-bb8e-8c69d30126e9.png"
+    },
+    {
+      "id": "B5",
+      "name": "Stone & Plum",
+      "group": "B",
+      "file": "set-b-recommended/B5-Stone-and-Plum.png",
+      "description": "Stone–Plum โทนหินอุ่นกับพลัมหม่น มีบุคลิกต่างจากเดิมและเน้นการค้นหา",
+      "palette": [
+        "#F2EFEB",
+        "#FCFAF7",
+        "#3E3343",
+        "#79647D"
+      ],
+      "source": "C:\\Users\\sakna\\.codex\\generated_images\\01a22abc-22a8-7cb2-975b-87e202c23e35\\exec-6a66e524-9b13-4fba-b6d0-f732fcce1e39.png"
+    }
+  ],
+  "editPrompts": [
+    {
+      "id": "A3",
+      "prompt": "Edit this exact TCF Connect A3 Focus Desk UI screenshot. Preserve ALL layout, positions, sizes, exact wording, icon shapes and content. Change ONLY the color styling to ORIGINAL DARK TCF navy-and-gold identity: replace ALL white/ivory page backgrounds with solid midnight navy #031326, replace pale shortcut/search surfaces with deep navy #0B2036, use warm near-white #F5F8FF body text, champagne #E9CA8B main heading and accents, muted powder blue #A8DBF8 secondary text, dark muted blue borders. Keep blue-white-gold dimensional icons and blue/gold infinity brand. Remove the pale diagonal background waves; dark plain restrained navy background throughout. Search input is dark navy with readable pale placeholder. 90% of canvas should be dark navy. Keep footer A3 / FOCUS DESK and DESIGN CONCEPT · SAMPLE DATA. Do not move, add or remove sections; do not change interface labels. Output one complete high-resolution flat desktop screenshot with no external frame."
+    },
+    {
+      "id": "A2",
+      "prompt": "Edit this exact TCF Connect A2 Executive Rail UI screenshot with TWO precise text changes only. In the PC Setup program card, replace subtitle 'Request PC setup' with 'Prepare a workstation'. In the bottom Announcement strip, replace the entire sentence 'Office closed on Friday, 4 December 2026' with 'Company calendar and workspace updates'. Keep every other word, size, color, dark navy/champagne palette, layout, icons, numbers, alignment, footer A2 / EXECUTIVE RAIL and DESIGN CONCEPT · SAMPLE DATA unchanged. Output the same full desktop screenshot, no other redesign."
+    }
+  ]
+}

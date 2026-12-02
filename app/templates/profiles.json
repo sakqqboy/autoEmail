@@ -1,0 +1,36 @@
+{
+  "_comment": "Sender profiles. Each entry pairs a signature XML with the address it sends from — the XML itself carries no email address, only phone numbers. Everyone listed here can do exactly the same things: the application has no roles or permissions, so adding somebody is adding a sender, nothing more. Editing this file is how a sender is added or an address corrected; nothing here is a credential.",
+  "defaultProfileId": "lalmisa",
+  "profiles": [
+    {
+      "id": "lalmisa",
+      "file": "HR-Attendance_Lalmisa.xml",
+      "displayName": "Lalmisa Phacharahemwong",
+      "displayNameThai": "ลัลญ์มิษาง์ พชรเหมวงศ์",
+      "department": "hr",
+      "jobTitle": "",
+      "mobile": "096-729-6402",
+      "email": "plalmisa@tokyoconsultingfirmthailand.com"
+    },
+    {
+      "id": "janissata",
+      "file": "HR-Attendance_Janissata.xml",
+      "displayName": "Janissata Siangpho",
+      "displayNameThai": "จณิสตา เสียงเพราะ",
+      "department": "hr",
+      "jobTitle": "",
+      "mobile": "098-226-7361",
+      "email": "cjanissata@tokyoconsultingfirmthailand.com"
+    },
+    {
+      "id": "surasak",
+      "file": "TCF-IT_Surasak.xml",
+      "displayName": "Surasak Nakngam",
+      "displayNameThai": "สุรศักดิ์ นาคงาม",
+      "department": "it",
+      "jobTitle": "Senior IT",
+      "mobile": "065-536-6262",
+      "email": "ssurasak@tokyoconsultingfirmthailand.com"
+    }
+  ]
+}

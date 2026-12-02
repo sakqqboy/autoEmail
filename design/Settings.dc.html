@@ -1,0 +1,228 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Sans+Thai:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+  <style>
+    * { box-sizing: border-box; }
+    body { margin: 0; background: #F4F6F9; }
+    a { color: #1F4A76; text-decoration: none; }
+    a:hover { color: #0E2A47; }
+    .lbl { font-family: 'IBM Plex Mono', monospace; font-size: 10px; font-weight: 500; letter-spacing: 0.11em; text-transform: uppercase; color: #667287; }
+    .m { font-family: 'IBM Plex Mono', monospace; }
+    .fl { display: flex; flex-direction: column; gap: 5px; }
+    .fld { height: 34px; border: 1px solid #C4CDDA; border-radius: 4px; background: #FFFFFF; display: flex; align-items: center; padding: 0 11px; font-size: 12.5px; color: #17222F; }
+    .hint { font-size: 11.5px; color: #667287; line-height: 1.5; }
+    .sec { background: #FFFFFF; border: 1px solid #DDE3EC; border-radius: 6px; padding: 18px 20px; display: flex; flex-direction: column; gap: 15px; }
+  </style>
+</helmet>
+
+<div style="display: flex; width: 1280px; height: 800px; overflow: hidden; font-family: 'IBM Plex Sans', 'IBM Plex Sans Thai', 'Segoe UI', Tahoma, sans-serif; font-size: 13.5px; color: #17222F; background: #F4F6F9;">
+
+  <!-- ============================= SIDEBAR ============================= -->
+  <aside style="width: 240px; flex: 0 0 240px; background: #0A1F35; display: flex; flex-direction: column;">
+    <div style="padding: 22px 20px 20px; border-bottom: 1px solid #16314C; display: flex; align-items: center; gap: 11px;">
+      <div style="width: 34px; height: 34px; flex: 0 0 34px; border-radius: 5px; background: #C8A02C; color: #0A1F35; display: flex; align-items: center; justify-content: center;">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"></rect><path d="m2 7 10 6 10-6"></path></svg>
+      </div>
+      <div style="display: flex; flex-direction: column; gap: 1px;">
+        <div style="font-size: 13.5px; font-weight: 600; color: #FFFFFF; letter-spacing: -0.005em;">Attendance Mail Sender</div>
+        <div style="font-size: 10.5px; color: #7C93AC; font-family: 'IBM Plex Mono', monospace; letter-spacing: 0.06em;">TCF · HR</div>
+      </div>
+    </div>
+
+    <div style="padding: 20px 20px 10px; font-family: 'IBM Plex Mono', monospace; font-size: 10px; font-weight: 500; letter-spacing: 0.14em; text-transform: uppercase; color: #5E7997;">Workflow</div>
+
+    <nav style="display: flex; flex-direction: column; padding-bottom: 12px; opacity: .55;">
+      <div style="display: flex; gap: 11px; align-items: center; padding: 8px 20px 8px 17px;">
+        <div style="width: 21px; height: 21px; flex: 0 0 21px; border-radius: 50%; border: 1px solid #2A4361; color: #64798F; display: flex; align-items: center; justify-content: center; font-family: 'IBM Plex Mono', monospace; font-size: 11px;">1</div>
+        <div style="font-size: 12.5px; color: #64798F;">Select Employee List</div>
+      </div>
+      <div style="display: flex; gap: 11px; align-items: center; padding: 8px 20px 8px 17px;">
+        <div style="width: 21px; height: 21px; flex: 0 0 21px; border-radius: 50%; border: 1px solid #2A4361; color: #64798F; display: flex; align-items: center; justify-content: center; font-family: 'IBM Plex Mono', monospace; font-size: 11px;">2</div>
+        <div style="font-size: 12.5px; color: #64798F;">Select PDF Folder</div>
+      </div>
+      <div style="display: flex; gap: 11px; align-items: center; padding: 8px 20px 8px 17px;">
+        <div style="width: 21px; height: 21px; flex: 0 0 21px; border-radius: 50%; border: 1px solid #2A4361; color: #64798F; display: flex; align-items: center; justify-content: center; font-family: 'IBM Plex Mono', monospace; font-size: 11px;">3</div>
+        <div style="font-size: 12.5px; color: #64798F;">Validate &amp; Match</div>
+      </div>
+      <div style="display: flex; gap: 11px; align-items: center; padding: 8px 20px 8px 17px;">
+        <div style="width: 21px; height: 21px; flex: 0 0 21px; border-radius: 50%; border: 1px solid #2A4361; color: #64798F; display: flex; align-items: center; justify-content: center; font-family: 'IBM Plex Mono', monospace; font-size: 11px;">4</div>
+        <div style="font-size: 12.5px; color: #64798F;">Review</div>
+      </div>
+      <div style="display: flex; gap: 11px; align-items: center; padding: 8px 20px 8px 17px;">
+        <div style="width: 21px; height: 21px; flex: 0 0 21px; border-radius: 50%; border: 1px solid #2A4361; color: #64798F; display: flex; align-items: center; justify-content: center; font-family: 'IBM Plex Mono', monospace; font-size: 11px;">5</div>
+        <div style="font-size: 12.5px; color: #64798F;">Send</div>
+      </div>
+      <div style="display: flex; gap: 11px; align-items: center; padding: 8px 20px 8px 17px;">
+        <div style="width: 21px; height: 21px; flex: 0 0 21px; border-radius: 50%; border: 1px solid #2A4361; color: #64798F; display: flex; align-items: center; justify-content: center; font-family: 'IBM Plex Mono', monospace; font-size: 11px;">6</div>
+        <div style="font-size: 12.5px; color: #64798F;">Review Results</div>
+      </div>
+      <div style="display: flex; gap: 11px; align-items: center; padding: 8px 20px 8px 17px;">
+        <div style="width: 21px; height: 21px; flex: 0 0 21px; border-radius: 50%; border: 1px solid #2A4361; color: #64798F; display: flex; align-items: center; justify-content: center; font-family: 'IBM Plex Mono', monospace; font-size: 11px;">7</div>
+        <div style="font-size: 12.5px; color: #64798F;">Save Report</div>
+      </div>
+    </nav>
+
+    <div style="flex: 1;"></div>
+
+    <div style="padding: 14px 20px 18px; border-top: 1px solid #16314C; border-left: 3px solid #C8A02C; background: #0E2A47; display: flex; align-items: center; gap: 9px; color: #FFFFFF;">
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#C8A02C" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"></circle><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"></path></svg>
+      <span style="font-size: 12.5px; font-weight: 500;">Settings</span>
+    </div>
+  </aside>
+
+  <!-- ============================= MAIN ============================= -->
+  <div style="flex: 1; display: flex; flex-direction: column; min-width: 0;">
+
+    <header style="height: 56px; flex: 0 0 56px; background: #FFFFFF; border-bottom: 1px solid #DDE3EC; display: flex; align-items: center; justify-content: space-between; padding: 0 24px;">
+      <div style="display: flex; align-items: baseline; gap: 12px;">
+        <span style="font-size: 15px; font-weight: 600; letter-spacing: -0.005em;">Settings</span>
+        <span style="font-size: 12px; color: #667287;">Set once. Kept on this computer only.</span>
+      </div>
+      <div style="display: flex; align-items: center; gap: 9px;">
+        <button style="height: 30px; padding: 0 13px; border-radius: 4px; background: #FFFFFF; color: #17222F; border: 1px solid #C4CDDA; font-family: inherit; font-size: 12.5px; font-weight: 500;">Discard changes</button>
+        <button style="height: 30px; padding: 0 15px; border-radius: 4px; background: #0E2A47; color: #FFFFFF; border: none; font-family: inherit; font-size: 12.5px; font-weight: 500;">Save settings</button>
+      </div>
+    </header>
+
+    <main style="flex: 1; padding: 20px 24px; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 16px; min-height: 0;">
+
+      <!-- ---------- LEFT ---------- -->
+      <div style="display: flex; flex-direction: column; gap: 16px; min-height: 0;">
+
+        <div class="sec">
+          <div style="display: flex; align-items: center; justify-content: space-between;">
+            <span style="font-size: 13.5px; font-weight: 600;">Mail server</span>
+            <span style="display: inline-flex; align-items: center; gap: 6px; font-size: 11.5px; color: #1C6446;">
+              <span style="width: 7px; height: 7px; border-radius: 50%; background: #3E9A6E;"></span>Reachable
+            </span>
+          </div>
+
+          <div style="display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); gap: 12px;">
+            <div class="fl">
+              <span class="lbl">Server address</span>
+              <div class="fld m" style="font-size: 12px;">smtp.tokyoconsultingfirmthailand.com</div>
+            </div>
+            <div class="fl">
+              <span class="lbl">Port</span>
+              <div class="fld m" style="font-size: 12px;">587</div>
+            </div>
+          </div>
+
+          <div class="fl">
+            <span class="lbl">Encryption</span>
+            <div style="display: flex; gap: 8px;">
+              <span style="display: flex; align-items: center; gap: 7px; height: 32px; padding: 0 13px; border-radius: 4px; border: 1px solid #0E2A47; background: #0E2A47; color: #FFFFFF; font-size: 12.5px;">
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>STARTTLS
+              </span>
+              <span style="display: flex; align-items: center; height: 32px; padding: 0 13px; border-radius: 4px; border: 1px solid #DDE3EC; background: #FFFFFF; color: #3B475B; font-size: 12.5px;">SSL / TLS</span>
+              <span style="display: flex; align-items: center; height: 32px; padding: 0 13px; border-radius: 4px; border: 1px solid #DDE3EC; background: #FFFFFF; color: #8FA1B6; font-size: 12.5px;">None</span>
+            </div>
+          </div>
+
+          <div style="display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 12px;">
+            <div class="fl">
+              <span class="lbl">Account</span>
+              <div class="fld m" style="font-size: 11.5px;">plalmisa@tokyoconsulting…</div>
+            </div>
+            <div class="fl">
+              <span class="lbl">Password</span>
+              <div class="fld" style="justify-content: space-between;">
+                <span class="m" style="letter-spacing: 2px; color: #667287;">••••••••••••</span>
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#8FA1B6" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path><circle cx="12" cy="12" r="3"></circle></svg>
+              </div>
+            </div>
+          </div>
+
+          <div style="display: flex; align-items: flex-start; gap: 10px; padding: 11px 13px; background: #F4F6F9; border: 1px solid #E4E9F0; border-radius: 5px;">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#667287" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="flex: 0 0 15px; margin-top: 1px;"><rect x="3" y="11" width="18" height="11" rx="2"></rect><path d="M7 11V7a5 5 0 0 1 10 0v4"></path></svg>
+            <span class="hint">The password is encrypted with your Windows account and stored on this computer. It is never written into the project files and never leaves this machine except to sign in to the mail server.</span>
+          </div>
+
+          <div style="display: flex; align-items: center; justify-content: space-between;">
+            <span class="hint">Last checked 21 Aug 2026, 14:28</span>
+            <button style="display: flex; align-items: center; gap: 7px; height: 32px; padding: 0 14px; border-radius: 4px; background: #FFFFFF; color: #17222F; border: 1px solid #C4CDDA; font-family: inherit; font-size: 12.5px; font-weight: 500;">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.55a11 11 0 0 1 14.08 0"></path><path d="M1.42 9a16 16 0 0 1 21.16 0"></path><path d="M8.53 16.11a6 6 0 0 1 6.95 0"></path><line x1="12" y1="20" x2="12.01" y2="20"></line></svg>
+              Check connection
+            </button>
+          </div>
+        </div>
+
+        <div class="sec" style="flex: 1; min-height: 0;">
+          <span style="font-size: 13.5px; font-weight: 600;">Sending as</span>
+          <div style="display: flex; flex-direction: column; gap: 9px;">
+
+            <div style="display: flex; align-items: center; gap: 12px; padding: 12px 14px; border: 1px solid #0E2A47; border-radius: 5px; background: #F7F9FC;">
+              <span style="width: 16px; height: 16px; flex: 0 0 16px; border-radius: 50%; border: 5px solid #0E2A47; background: #FFFFFF;"></span>
+              <div style="display: flex; flex-direction: column; gap: 2px; flex: 1;">
+                <span style="font-size: 13px; font-weight: 500;">Lalmisa Phacharahemwong</span>
+                <span class="m" style="font-size: 11px; color: #667287;">plalmisa@tokyoconsultingfirmthailand.com</span>
+              </div>
+              <span class="m" style="font-size: 10.5px; color: #8A6D12; background: #F6EBCB; padding: 3px 8px; border-radius: 3px;">HR-Attendance_Lalmisa.xml</span>
+            </div>
+
+            <div style="display: flex; align-items: center; gap: 12px; padding: 12px 14px; border: 1px solid #DDE3EC; border-radius: 5px; background: #FFFFFF;">
+              <span style="width: 16px; height: 16px; flex: 0 0 16px; border-radius: 50%; border: 1px solid #C4CDDA; background: #FFFFFF;"></span>
+              <div style="display: flex; flex-direction: column; gap: 2px; flex: 1;">
+                <span style="font-size: 13px; font-weight: 500;">Janissata Siangpho</span>
+                <span class="m" style="font-size: 11px; color: #667287;">cjanissata@tokyoconsultingfirmthailand.com</span>
+              </div>
+              <span class="m" style="font-size: 10.5px; color: #667287; background: #F4F6F9; padding: 3px 8px; border-radius: 3px;">HR-Attendance_Janissata.xml</span>
+            </div>
+
+          </div>
+          <span class="hint">Each person has their own signature file. Choosing one sets both the sender address and the signature at the bottom of every email.</span>
+        </div>
+      </div>
+
+      <!-- ---------- RIGHT ---------- -->
+      <div style="display: flex; flex-direction: column; gap: 16px; min-height: 0;">
+
+        <div class="sec">
+          <span style="font-size: 13.5px; font-weight: 600;">Subject line</span>
+          <div class="fl">
+            <span class="lbl">Wording</span>
+            <div class="fld" style="font-family: 'IBM Plex Sans Thai', 'IBM Plex Sans', Tahoma, sans-serif; font-size: 13px;">บันทึกเวลาการเข้า - งานประจำเดือน<span style="background: #F6EBCB; color: #8A6D12; border-radius: 2px; padding: 1px 3px; font-family: 'IBM Plex Mono', monospace; font-size: 11px;">{month}</span> <span style="background: #F6EBCB; color: #8A6D12; border-radius: 2px; padding: 1px 3px; font-family: 'IBM Plex Mono', monospace; font-size: 11px;">{yearBE}</span></div>
+          </div>
+          <div style="display: flex; align-items: flex-start; gap: 10px; padding: 11px 13px; background: #F7F9FC; border: 1px solid #E4E9F0; border-radius: 5px;">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#1F4A76" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="flex: 0 0 15px; margin-top: 1px;"><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="16" x2="12" y2="12"></line><line x1="12" y1="8" x2="12.01" y2="8"></line></svg>
+            <div style="display: flex; flex-direction: column; gap: 3px;">
+              <span class="hint" style="color: #3B475B;">The month and Buddhist Era year come from the attendance period in the PDF file name. You never type them.</span>
+              <span style="font-family: 'IBM Plex Sans Thai', 'IBM Plex Sans', Tahoma, sans-serif; font-size: 12.5px; color: #17222F; font-weight: 500;">บันทึกเวลาการเข้า - งานประจำเดือนกรกฎาคม 2569</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="sec" style="flex: 1; min-height: 0;">
+          <div style="display: flex; align-items: center; justify-content: space-between;">
+            <span style="font-size: 13.5px; font-weight: 600;">Message</span>
+            <span class="hint">Same for every recipient</span>
+          </div>
+          <div style="flex: 1; min-height: 0; border: 1px solid #C4CDDA; border-radius: 4px; background: #FFFFFF; padding: 12px 13px; font-family: 'IBM Plex Sans Thai', 'IBM Plex Sans', Tahoma, sans-serif; font-size: 13px; line-height: 1.75; color: #17222F;">เรียน พนักงานทุกท่าน<br><br>ฝ่ายทรัพยากรบุคคลขอส่งบันทึกเวลาการเข้างานประจำเดือนกรกฎาคม 2569 ตามไฟล์แนบ<br><br>หากมีข้อสงสัยกรุณาติดต่อฝ่ายทรัพยากรบุคคล<br><br><span style="color: #A9B4C2;">ขอแสดงความนับถือ</span></div>
+          <span class="hint">This text is placed into the blank message area of the signature template. The header, the attendance summary line, and the signature below it come from the template and are not edited here.</span>
+        </div>
+
+        <div class="sec">
+          <span style="font-size: 13.5px; font-weight: 600;">Sending pace</span>
+          <div style="display: flex; align-items: center; gap: 16px;">
+            <div class="fl" style="width: 130px;">
+              <span class="lbl">Wait between</span>
+              <div class="fld" style="justify-content: space-between;"><span class="m" style="font-size: 12.5px;">1.0</span><span style="font-size: 11.5px; color: #667287;">seconds</span></div>
+            </div>
+            <span class="hint" style="flex: 1;">A short pause keeps the mail server from treating a run of 70 messages as a burst and refusing the rest. Emails are always sent one at a time regardless of this setting.</span>
+          </div>
+        </div>
+
+      </div>
+    </main>
+  </div>
+</div>
+</x-dc>
+</body>
+</html>

@@ -1,0 +1,6 @@
+node_modules/
+# The local development database and the passwords generated for it.
+api/.local/
+api/.env.local
+.env
+*.env

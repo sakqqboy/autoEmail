@@ -1,0 +1,7 @@
+extends:
+  - recommended
+rules:
+  # The if/then clauses in StockDocumentCreate and RoleAssignmentCreate name
+  # properties defined on the parent schema; this rule only looks inside the
+  # clause, so every one of them is a false positive.
+  no-required-schema-properties-undefined: off

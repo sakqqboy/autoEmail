@@ -1,0 +1,599 @@
+/*
+ * Design tokens — the whole palette, in one file.
+ *
+ * Nothing in the application hard-codes a colour, a radius, or a control
+ * height; everything reads from here. Changing the palette is a change to this
+ * file alone.
+ *
+ * ── Why the interface is dark ──────────────────────────────────────────────
+ *
+ * TCF Connect's own screens — the departments, a tool that is not built yet —
+ * are a navy field with gold on the one thing being pointed at. Attendance
+ * Mail Sender was built before that shell existed and was light: white cards
+ * on a pale grey canvas, with the navy confined to the step rail. Opening the
+ * tool therefore looked like leaving the program and arriving in a different
+ * one.
+ *
+ * So the tool was brought onto the shell's ground rather than the shell onto
+ * the tool's. The navy and gold scales below are untouched — they were always
+ * the application's voice — and it is the neutrals that were inverted:
+ * surfaces went from white-on-grey to navy-on-darker-navy, and the text scale
+ * was flipped end for end.
+ *
+ * ── The one thing that did not follow ─────────────────────────────────────
+ *
+ * `--preview-backdrop` stays light. It sits behind the message preview on the
+ * review screen, and that preview's whole job is to show what the recipient
+ * will see. Recolouring it would make the application's own theme part of the
+ * answer to a question about somebody else's mail client. See the note there.
+ */
+
+:root {
+  --network-printer: #49b5ff;
+  --network-scanner: #b78aff;
+  --network-router: #ffda5c;
+  --network-access-point: #31ffd0;
+  --network-server: #36f0ff;
+  --network-other: #b9ff59;
+  --network-switch: #7b9bff;
+  --network-cyan: #35e8ff;
+  --network-violet: #b28aff;
+  --network-online: #39ffb5;
+  --network-offline: #ff5270;
+  --network-text: #f2fcff;
+  --network-muted: #c0ddf4;
+  --network-surface: #0e355d;
+  --network-surface-deep: #0a284a;
+  --network-control: #123e68;
+  --network-edge: #43bfff;
+  --network-action-blue: #166ec5;
+  --network-action-violet: #5c3ccb;
+  --network-toner-c: #26b9df;
+  --network-toner-m: #dc60bf;
+  --network-toner-y: #efce46;
+  --network-toner-k: #526074;
+  --network-alarm: #ff4058;
+  --network-device-edge: #167eae;
+  --network-turquoise-deep: #118980;
+  --network-signal-green: #45ff87;
+  --network-caution: #e3ae19;
+  --network-caution-text: #ffdc69;
+  --network-black: #000000;
+  --network-panel-fill: linear-gradient(to top, var(--network-black) 0%, color-mix(in srgb, var(--network-black) 68%, transparent) 48%, transparent 100%);
+  --network-device-charcoal: #292f35;
+  --network-reachable-blue: #298bd0;
+  --network-photo-background: #e9eff4;
+  --attendance-radius: 17px;
+  --attendance-control-radius: 8px;
+  --attendance-hero-wash: radial-gradient(ellipse at 85% 15%, color-mix(in srgb, var(--portal-cyan) 9%, transparent), transparent 65%), radial-gradient(ellipse at 0% 100%, color-mix(in srgb, var(--portal-gold) 5%, transparent), transparent 60%);
+  --attendance-grid-line: color-mix(in srgb, var(--portal-cyan) 7%, transparent);
+  --attendance-orbit-light: color-mix(in srgb, var(--portal-cyan) 17%, transparent);
+  --attendance-orbit-fill: radial-gradient(circle at 40% 25%, color-mix(in srgb, var(--portal-cyan) 10%, transparent), var(--portal-inset));
+  --attendance-button-glow: inset 0 1px 0 color-mix(in srgb, var(--portal-cyan) 20%, transparent), 0 0 16px color-mix(in srgb, var(--portal-cyan) 10%, transparent);
+  --attendance-bar-fill: linear-gradient(180deg, var(--portal-cyan), var(--primary));
+}
+
+/* Home: the references' polished navy glass, cyan bevels and warm gold. */
+.home--home {
+  --portal-inner-edge: #579dc8;
+  --portal-inner-edge-lit: #a8e6ff;
+  --portal-blue-edge: #69bef2;
+  --portal-card-edge-lit: #a9e4ff;
+  --portal-card: radial-gradient(ellipse at 8% 0%, #2473aa59, transparent 67%), linear-gradient(135deg, #052844e8, #011124f2 60%, #09243de8);
+  --portal-card-glow: inset 0 1px 0 #c1eaff6e, inset 0 0 22px #278bcd26, 0 8px 20px #00000045, 0 0 10px #34a9f21f;
+  --portal-card-glow-lit: inset 0 1px 0 #e8f9ffa6, inset 0 0 24px #359cdb38, 0 0 18px #51bdff40;
+  --portal-neon-edge-a: linear-gradient(145deg, #daf4ff 0%, #559ac3 16%, #2c638d 44%, #8edcff 74%, #e9cc8b 100%);
+  --portal-neon-edge-b: linear-gradient(100deg, #fff1c5 0%, #dca944 15%, #fff5d7 29%, #458eba 47%, #2a628d 70%, #b4eaff 100%);
+  --home-name-gloss: linear-gradient(180deg, #efcf83 0%, #d8ab48 28%, #ad731f 47%, #edc96f 55%, #f2d797 62%, #d0a044 82%, #b07a2a 100%);
+  --home-name-rim: #e2bf75;
+  --home-name-shadow: #000916;
+  --home-control-fill: radial-gradient(circle at 32% 15%, #255d8f, #082641 72%);
+  --profile-card-edge: #426e8d;
+  --profile-card-glow: 0 12px 30px #00000040, inset 0 1px 0 #a5d9ed12;
+  --profile-card-beam: linear-gradient(90deg, transparent, #4d8eb3 24%, #9ccad8 52%, #a58f65 80%, transparent);
+    --my-hub-shadow: inset 0 1px 0 #e3faff2e, 0 0 4px #11dfff24, 0 0 5px #ffc1261f, 0 10px 28px #0000004f;
+    --hub-action-edge: #35e7d5;
+    --hub-action-edge-lit: #a2fff6;
+    --hub-action-glow: #20dfcf66;
+    --workforce-at-edge: #087a47;
+    --workforce-at-edge-lit: #29ed8d;
+    --workforce-all-edge: #ad7716;
+    --workforce-all-edge-lit: #ffd85a;
+    --task-edge-active: #176dff;
+    --task-glow-active: #176dff8c;
+    --task-edge-done: #72f5a2;
+    --task-glow-done: #51eb8b70;
+    --task-edge-late: #ff9f32;
+    --task-glow-late: #ff8a247d;
+    --task-edge-overdue: #ff4058;
+    --task-glow-overdue: #ff294b82;
+  }
+
+/*
+ * A tool wears the portal's surfaces.
+ *
+ * Attendance Mail Sender was given navy cards when the theme was inverted, but
+ * they stayed flat: one mid-navy fill and a plain edge, while every screen
+ * outside the tool had gone to the portal's deep navy with a lit blue edge.
+ * Walking from the HR page into the tool still looked like arriving in another
+ * program — which is the thing the inversion was supposed to end.
+ *
+ * So the surfaces are re-pointed for everything inside `.shell`, the frame a
+ * tool wears, and inside `.directory-page`, the one HR screen that brings its
+ * own frame. Nothing else moves: the text scale, the status colours and the
+ * gold that means "irreversible" are the same values they were, and every
+ * screen picks the new ground up without a rule of its own.
+ *
+ * Solid, not the portal's translucent gradient, for one reason: the tables
+ * have sticky headers, and a translucent header lets the rows scroll through
+ * it. `AppShell.css` adds the portal's glow on top of these.
+ */
+.shell,
+.directory-page {
+  --surface: #06213a; /* a card — the portal card's own navy, made opaque */
+  --surface-2: #04182c; /* recessed inside a card, and every input field */
+  --hairline: #133a5e; /* divider inside a card */
+  --border: var(--portal-edge);
+  --border-strong: var(--portal-inner-edge);
+}
+
+:root {
+  /* Shared edges and card colours used outside Home. */
+  --my-hub-edge: linear-gradient(100deg, #12dfff 0%, #6eeeff 8%, #317fa8 34%, #6f663f 62%, #ffc126 84%, #fff0a4 100%);
+  --home-card-reflection: linear-gradient(115deg, #b8e5ff16, transparent 30%, transparent 75%, #f5d7950b);
+  --home-card-edge-sapphire: #4b89d3;
+  --home-card-edge-gold: #c8a451;
+  --home-card-edge-cyan: #4aa7bb;
+  --home-card-edge-champagne: #bbaa87;
+  --home-card-edge-bronze: #b7824a;
+  --home-icon-glow: #30a5ec33;
+  --home-icon-shadow: #00000080;
+  --home-subtle-gold-glow: #eabf624d;
+  --home-caption: #b8d3ed;
+  --metal-gold-light: #fff0bf;
+  --metal-gold-mid: #edbb45;
+  --metal-gold-deep: #916015;
+  --metal-blue-light: #155b91;
+  --metal-blue-deep: #021126;
+  --metal-control-fill: radial-gradient(ellipse at 35% 12%, #153956, #051529 70%);
+  --metal-control-edge: #9b783b;
+  --metal-control-highlight: #f7dea36b;
+  --metal-control-shadow: #000916b3;
+  /* Daily portal: the department selector's navy, cyan and gold palette. */
+  --portal-surface: #071a30;
+  --portal-edge: #28567d;
+  --portal-cyan: #63c9ff;
+  --portal-gold: #ffdb86;
+  --portal-gold-end: #e5ac4b;
+  --portal-ink: #171307;
+  --portal-champagne: #e6d3a6;
+  --portal-champagne-edge: #8c7950;
+  --portal-panel: linear-gradient(125deg, #062440b8, #001126e8);
+  --portal-action: linear-gradient(125deg, #17354b, #092037 60%, #102d44);
+  --portal-action-hover: linear-gradient(125deg, #204760, #102e48 60%, #183e56);
+  --portal-action-shadow: inset 0 1px 0 #ffe7b42b, inset 0 -1px 0 #0006, 0 3px 14px #0004;
+
+  /*
+   * The department card's own look, named so the workspace screen can wear it
+   * rather than copy it. Both screens are the same shell one level apart, and
+   * the moment these were two sets of literals in two stylesheets they started
+   * to drift.
+   */
+  --portal-card-edge: #30b9ff;
+  --portal-card-edge-lit: #7bddff;
+  --portal-card: linear-gradient(130deg, #042345f7, #020e20fc 48%, #052342f5);
+  --portal-card-glow: inset 0 0 16px #008bff23, 0 0 12px #008bff1f;
+  --portal-card-glow-lit: inset 0 0 22px #008bff2c, 0 0 20px #008bff30;
+  --portal-gold-edge: #e4bf76;
+  --portal-blue-edge: #42b8fa;
+  --portal-neon-gold: #ffb62e;
+  --portal-neon-gold-edge: #d9931f;
+  --portal-inset: #00162b66;
+
+  /*
+   * --- the neon edge, and it belongs to the OUTER boxes only ---
+   *
+   * A gradient rather than a colour, because the ground behind it is one: the
+   * backdrop artwork runs neon blue down its left and gold across its lower
+   * right, and a box with one flat edge colour sitting on that picture reads as
+   * belonging to neither half of it.
+   *
+   * One ramp per edged box, never a shared one. Two boxes wear an edge on the
+   * home screen — the requests panel and the announcements bar — and the same
+   * ramp on both reads as a template rather than as light: the eye finds the
+   * repeat at once. So each walks its box a different way round and carries its
+   * two pale stops — `#b8ecff` and `#ffe7b0`, the points the light appears to
+   * come off — at a different place along the run.
+   *
+   * There were four of these while the two blocks on the left were edged too.
+   * Those lost their edge (a frame round the cards they already hold), and the
+   * ramps went with them rather than being left behind unused.
+   *
+   * Between those points the ramp is deliberately dim. Full neon the whole way
+   * round is a tube light; letting it fall away leaves the glow where the pale
+   * stops are, which is what makes it read as a reflection rather than a trim.
+   *
+   * These are ring fills, not `border-color` values — see `DailyHome.css`, and
+   * note that a box wearing one has no border at all. The blurred copy of the
+   * same ramp is what throws the light out past the edge, so the bleed is
+   * coloured by whichever part of the ramp is bright there, not by one glow
+   * colour for the whole box.
+   */
+  --portal-neon-edge-a: linear-gradient(168deg, #245f8e 0%, #30b9ff 15%, #245f8e 31%, #b8ecff 44%, #245f8e 57%, #8a6a33 74%, #ffe7b0 88%, #e5ac4b 100%);
+  --portal-neon-edge-b: linear-gradient(72deg, #e5ac4b 0%, #8a6a33 11%, #b8ecff 22%, #30b9ff 38%, #245f8e 54%, #ffe7b0 69%, #8a6a33 85%, #245f8e 100%);
+
+  /*
+   * --- and the INNER boxes, which get a colour and no ramp ---
+   *
+   * The cards inside those boxes are small and there are several in a row. A
+   * ramp on each of them would be the template effect again, at three times the
+   * count, and at card size the whole ramp is only 200px long — too short to
+   * read as anything but a smear. One deep neon blue holds them together and
+   * leaves the gradient meaning "this is an outer box".
+   */
+  --portal-inner-edge: #1f7bb8;
+  --portal-inner-edge-lit: #56bdf2;
+
+  /* The home welcome banner: warm metal, with narrow white reflections. */
+  --home-hero-fill: radial-gradient(ellipse at 0% 0%, #1e699934, transparent 47%), linear-gradient(110deg, #071b32a8 0%, #03152c80 48%, #061a3160 100%);
+  --home-hero-edge: linear-gradient(108deg, #fff1c5 0%, #bc8a43 8%, #6d5c45 26%, #ffe5a6 48%, #665b4e 63%, #fff4d4 82%, #c98d3a 100%);
+  --home-hero-glow: 0 0 18px #e0a5444d, 0 12px 30px #00000066, inset 0 1px 0 #fff0bf38;
+  --home-hero-gold-text: linear-gradient(180deg, #fff7d8 0%, #ffe5a0 18%, #eaba58 37%, #9a611b 49%, #fff0bd 55%, #f4c975 73%, #cc8d32 100%);
+  --home-hero-gold-rim: #ffe4a0;
+  --home-hero-gold-shadow: #a86d23b3;
+  --home-hero-rule: linear-gradient(90deg, #ffefc3 0%, #d49c4b 50%, #fff3d3 82%, #9d702f 100%);
+  --home-hero-motto-wash: radial-gradient(ellipse, #041226b3 0%, #04122680 42%, transparent 73%);
+
+  /*
+   * --- the signed-in profile card on the home screen ---
+   *
+   * Taken off the customer's mock-up: a near-black navy card with a thin neon
+   * blue edge, lit hardest along its bottom, a deep blue avatar in a bright blue
+   * ring, and one green — the only green on the home screen, which is what lets
+   * the presence dot read as a status and not as decoration.
+   */
+  --profile-card: linear-gradient(135deg, #0a2242e8 0%, #04132af2 55%, #0a1e3ae8 100%);
+  --profile-card-edge: #2c78bd;
+  --profile-card-glow: 0 18px 40px #00000073, 0 0 24px #1e88ff2b, inset 0 1px 0 #7fc4ff14;
+  --profile-card-beam: linear-gradient(90deg, transparent, #3fa9ff 22%, #8fd6ff 50%, #3fa9ff 78%, transparent);
+  --profile-avatar: radial-gradient(circle at 34% 28%, #3a8df0 0%, #1452b8 48%, #0a2c6e 100%);
+  --profile-avatar-ring: #4fb4ff;
+  --profile-avatar-glow: 0 0 0 3px #06152b, 0 0 0 5px #4fb4ff99, 0 0 22px #2d9bffb3;
+  --profile-online: #34d37b;
+  --profile-online-glow: 0 0 0 3px #06152b, 0 0 10px #34d37bcc;
+  --profile-busy: #ff5d6c;
+  --profile-busy-glow: 0 0 0 3px #06152b, 0 0 10px #ff5d6ccc;
+  --profile-offline: #8d9aa7;
+  --profile-offline-glow: 0 0 0 3px #06152b, 0 0 8px #8d9aa799;
+  --presence-online-glow: 0 0 8px #34d37bcc;
+  --presence-busy-glow: 0 0 8px #ff5d6ccc;
+  --presence-offline-glow: 0 0 7px #8d9aa799;
+  --profile-chip: #0b2748;
+  --profile-chip-edge: #2f8fe0;
+  --profile-chip-text: #86cdff;
+  --profile-divider: #1c3c60;
+  --profile-icon: #7eaedb;
+
+  /* --- navy: chrome, primary actions, the application's voice --- */
+  --navy-900: #0a1f35; /* sidebar, and the ground everything sits on */
+  --navy-800: #0e2a47; /* primary, brand */
+  --navy-700: #16375a; /* hover */
+  --navy-600: #1f4a76;
+  --navy-500: #2a4361; /* border on navy */
+  --navy-200: #9fb4c9; /* muted text on navy */
+  --navy-300: #c3d2e2; /* secondary text on navy */
+  --navy-400: #7c93ac;
+  --navy-450: #64798f; /* disabled text on navy */
+  --navy-550: #5e7997; /* label on navy */
+  --navy-850: #16314c; /* divider on navy */
+
+  /* --- gold: the active step, and the one irreversible action --- */
+  --gold-500: #c8a02c;
+  --gold-400: #ddb84a;
+  --gold-700: #e3c163; /* gold text on a dark surface — light, not dark */
+  --gold-100: #3a2f12; /* wash */
+
+  /*
+   * --- surfaces ---
+   *
+   * Three levels, darkest first: the canvas everything sits on, the cards on
+   * top of it, and an inset used for table headers, input fields and footer
+   * strips. On a light theme the inset was lighter than the card; here it is
+   * darker, because that is which way "recessed" reads on a dark ground.
+   */
+  --white: #ffffff; /* literal white. Text on navy — never a surface. */
+  --canvas: #081b2e; /* the page */
+  --surface: #12304e; /* a card */
+  --surface-2: #0e2745; /* recessed inside a card */
+  --hairline: #16345a; /* divider inside a card */
+  --border: #244a71; /* a card's own edge */
+  --border-strong: #3a628c; /* an edge that has to be seen */
+
+  /*
+   * The backdrop behind the email preview, and the only light value here.
+   * It is not part of the theme: it stands in for the recipient's mail client,
+   * and the message it frames is the real HTML that will be sent.
+   */
+  --preview-backdrop: #eef1f5;
+
+  /* --- text: the light theme's scale, reversed --- */
+  --text: #e9f0f7;
+  --text-secondary: #c8d6e4;
+  --text-muted: #a3b6ca;
+  --text-faint: #8195ab;
+  --text-disabled: #64798f;
+
+  /*
+   * --- status: always paired with an icon and a word ---
+   *
+   * `-600` is the foreground and is now the light end of each hue; `-100` is
+   * the chip behind it and `-tint` the wash behind a whole row. Every pair was
+   * checked against `--surface` rather than assumed: on a dark ground the
+   * light-theme greens and reds fall to about 2:1 and cannot be read.
+   */
+  --ok-600: #63d3a4;
+  /* App control: restrained neon status buttons, requested 9 Oct 2026. */
+  --app-active-neon: #55f5a3;
+  --app-active-glow: rgba(85, 245, 163, 0.24);
+  --app-active-tint: rgba(85, 245, 163, 0.06);
+  --app-inactive-neon: #ff6073;
+  --app-inactive-glow: rgba(255, 96, 115, 0.24);
+  --app-inactive-tint: rgba(255, 96, 115, 0.06);
+  --ok-100: #123f2f;
+  --warn-600: #e8b45f;
+  --warn-100: #43300f;
+  --warn-text: #dcbe8b;
+  --danger-600: #ff9083;
+  --danger-100: #4a201b;
+  --danger-200: #7b3830;
+  --danger-300: #8f453b;
+  --danger-text: #ffb9af;
+  --info-600: #82b4e9;
+  --info-100: #16375a;
+
+  /*
+   * Row washes, and the one place a translucent value beats a solid one.
+   *
+   * On the light theme these were solid near-whites, barely off the page. The
+   * first dark version kept them solid and opaque, and every missing-PDF row
+   * on the matching screen became a brown band heavy enough to read as an
+   * error in its own right. Laid over the surface at this alpha they tint the
+   * row without claiming it - and they land correctly on the card, the
+   * recessed strip and the field alike, which three fixed colours would not.
+   */
+  --ok-tint: rgba(99, 211, 164, 0.06);
+  --warn-tint: rgba(232, 180, 95, 0.07);
+  --danger-tint: rgba(255, 144, 131, 0.07);
+
+  /*
+   * A link, and the quiet buttons that behave like one. The navy that carried
+   * this on white is now barely a shade off the background it sits on.
+   */
+  --link: #86b7ec;
+
+  /*
+   * The primary button.
+   *
+   * On white, `--navy-800` was the darkest thing on the screen and read as the
+   * one to press. On the dark theme it is darker than the card it sits on, so
+   * the first build had every primary action looking switched off next to the
+   * genuinely disabled one beside it. A raised control has to be lighter than
+   * its surface, not darker - the same rule the progress bars needed.
+   *
+   * Gold is still reserved for the irreversible action, so this stays navy and
+   * simply moves up the scale.
+   */
+  --primary: #1f4a76;
+  --primary-hover: #2b5d90;
+  /* A secondary button is barely lifted; its edge does most of the work. */
+  --raised: rgba(255, 255, 255, 0.06);
+  --raised-hover: rgba(255, 255, 255, 0.11);
+
+  /* --- type --- */
+  --font-ui: 'IBM Plex Sans', 'IBM Plex Sans Thai', 'Segoe UI', Tahoma, sans-serif;
+  --font-thai: 'IBM Plex Sans Thai', 'IBM Plex Sans', Tahoma, sans-serif;
+  --font-mono: 'IBM Plex Mono', 'Cascadia Mono', Consolas, monospace;
+
+  --text-display: 21px;
+  --text-title: 15px;
+  --text-body: 13.5px;
+  --text-cell: 12.5px;
+  --text-hint: 11.5px;
+  --text-label: 10px;
+
+  /* --- metrics --- */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+
+  /*
+   * The column every page is laid out in — the one thing that decides the left
+   * and right margin anywhere in the application.
+   *
+   * It is the daily home's measurement, because the customer named the home
+   * screen as the reference on 24 Sep 2026. Before that every surface had its
+   * own: the top bar sat 24px from the window edge, the home's content at 6% of
+   * it, a department page at `--space-6` inside a 1840px box, and the employee
+   * directory at `min(1180px, 100% - 48px)`. On a 1360px window that is four
+   * different left edges on four screens of one program, and walking between
+   * them made the whole thing shift sideways.
+   *
+   * Anything that sets its own width instead of this is re-introducing that.
+   * Constrain prose with `--read-width` inside the column; do not narrow the
+   * column, or the page's left edge stops agreeing with every other page's.
+   */
+  --page-width: min(88vw, 1500px);
+  --page-gutter: calc((100vw - var(--page-width)) / 2);
+  --portal-back-x: max(4px, calc(var(--page-gutter) - 50px));
+  --portal-back-y: 101px;
+
+  /*
+   * A comfortable measure for a page that is mostly words — a planned
+   * program's note, an announcement. It narrows the *content*, never the
+   * column: the heading and the back button stay on the shared left edge.
+   */
+  --read-width: 860px;
+
+  --radius-card: 6px;
+  --radius-control: 4px;
+  --radius-badge: 3px;
+
+  --control-h: 34px;
+  --control-h-sm: 30px;
+
+  --sidebar-w: 240px;
+  --topbar-h: 56px;
+
+  /* Shadows carry no light on a dark ground; these are depth, not glow. */
+  --shadow-dialog: 0 12px 34px rgba(0, 0, 0, 0.5);
+  --shadow-toast: 0 4px 16px rgba(0, 0, 0, 0.4);
+  --modal-backdrop: rgba(0, 0, 0, 0.62);
+
+  /*
+   * The field the shell's screens are painted on. Repeated here rather than in
+   * each screen so the tool's content area can sit on exactly the same ground.
+   */
+  --field:
+    radial-gradient(1100px 520px at 50% -8%, rgba(200, 160, 44, 0.16), transparent 62%),
+    linear-gradient(168deg, var(--navy-900) 0%, #0c2540 55%, var(--navy-900) 100%);
+
+  /* Reference background: quiet navy center with fine blue perimeter circuits. */
+  --portal-backdrop:
+    radial-gradient(ellipse at 74% 15%, rgba(12, 63, 112, .28), transparent 44%),
+    radial-gradient(ellipse at 20% 60%, rgba(5, 36, 67, .24), transparent 60%),
+    linear-gradient(145deg, #00182f, #00162b 60%, #001a32);
+  --portal-circuit-line: rgba(15, 111, 185, .72);
+  --portal-circuit-node: #54aeeb;
+  --portal-circuit-glow: rgba(41, 151, 233, .55);
+  --portal-cosmic-wash: rgba(16, 87, 162, .22);
+  --portal-cosmic-shadow: rgba(0, 0, 0, .66);
+  --portal-cosmic-mask: #000;
+  --portal-cosmic-mask-edge: rgba(0, 0, 0, .92);
+
+  /*
+   * --- a program card, by what it is for (screens/DepartmentScreen.css) ---
+   *
+   * A department page answers two questions at once: what this department
+   * works with, and what it opens to everybody else. They were one card until
+   * the customer asked for them apart, and the only thing telling them apart
+   * was the word INTERNAL or SHARED SERVICE in 7.5px type.
+   *
+   * Blue is the department's own work — the portal's own `--portal-action`, so
+   * an internal card is unchanged and the page still looks like the shell.
+   * Gold is the front door. That is the same gold the rest of the application
+   * spends on the one thing being pointed at, and it is spent here for the
+   * same reason: on a page of eight cards, the two or three anybody outside
+   * the department can use are the ones worth finding.
+   *
+   * The fill stays navy. A gold *fill* was tried first and every service card
+   * came out the colour of a manila envelope against the portal's blue; the
+   * warmth lives in the edge, the icon well and the small type instead, which
+   * is where the palette already keeps it.
+   */
+  --program-service: linear-gradient(125deg, #2a3038, #141a20 60%, #232a32);
+  --program-service-hover: linear-gradient(125deg, #3a4048, #1e252c 60%, #30373f);
+  --program-service-edge: #8c7950;
+  --program-service-edge-lit: #e4bf76;
+  --program-service-glow: inset 0 0 20px rgba(200, 160, 44, .10), 0 0 16px rgba(200, 160, 44, .16);
+  --program-service-well: linear-gradient(150deg, #3a3524, #1c1a12);
+  /* `--profile-avatar-glow` in gold. The icon well keeps that ring on every
+     card, and left blue it was the one bright blue thing on a gold card — it
+     read as the card having been missed rather than as a second family. */
+  --program-service-well-glow: 0 0 0 3px #1a1408, 0 0 0 5px #e4bf7699, 0 0 22px #d9931fb3;
+
+  /*
+   * --- the back button's plate (components/BackButton.css) ---
+   *
+   * The plate itself is a picture, so these are only what the app draws *on*
+   * it: the arrow, and the light it throws. They are sampled from the
+   * customer's own labelled plate rather than mixed from the palette —
+   * `--white` and `--gold-500` are the right colours against `--surface`, and
+   * this control is not sitting on `--surface`, it is sitting on neon.
+   *
+   * There were two more, for a label in the middle of the plate. The button
+   * lost its word on 23 Sep 2026 and they went with it.
+   *
+   * `--plate-arrow-accent` is the warmer, brighter gold of the artwork. Like
+   * the `--signin-*` block below it, it must not escape this one control.
+   */
+  --plate-arrow: #ffffff;
+  --plate-arrow-accent: #ffbe3d;
+  --plate-arrow-glow: rgba(120, 195, 255, .95);
+  --plate-arrow-accent-glow: rgba(255, 170, 40, .9);
+  --plate-glow-hover: rgba(78, 176, 255, .5);
+
+  /*
+   * --- the sign-in screen ---
+   *
+   * The one screen that is not painted on `--field`. It sits on a photograph
+   * of the TCF Connect lobby, and a photograph is a ground the rest of the
+   * palette was never mixed for:
+   *
+   *   - `--gold-500` (#c8a02c) is the gold that reads as "the irreversible
+   *     action" against `--surface`. Against a lit photograph with gold neon
+   *     already in it, the same value reads as dirty brown — it is darker than
+   *     the signage behind it, so the one button on the screen looks like the
+   *     dimmest thing on it. `--signin-gold` is the neon's own gold.
+   *   - `--surface` is a card fill for a flat navy page. Over a photograph a
+   *     solid fill looks pasted on, so the card is translucent and near-black
+   *     and lets the picture through.
+   *
+   * These stay scoped to this screen on purpose. Nothing behind the sign-in
+   * screen sits on a photograph, and letting this brighter gold loose in the
+   * application would break the rule that gold means one thing.
+   */
+  --signin-ink: #07080d; /* text on the gold button — the only dark-on-light pair here */
+  --signin-gold: #fcc218;
+  --signin-gold-hover: #ffd449;
+  --signin-link: #9ccaff;
+
+  /* The card: near-black, translucent, over a blurred crop of the photograph. */
+  --signin-glass: rgba(7, 18, 37, 0.88);
+  --signin-field: rgba(6, 15, 31, 0.78);
+  --signin-field-edge: rgba(154, 190, 235, 0.3);
+  --signin-hairline: rgba(126, 166, 214, 0.13);
+
+  /*
+   * The lit edge. Cyan at the top-left corner running to gold at the
+   * bottom-right — the two colours the lobby's own lighting is made of. The
+   * `-glow` pair are the same hues thrown outward as a shadow, and the `-wash`
+   * pair the same hues pooled faintly inside the card behind each corner.
+   */
+  --signin-neon-blue: #69b8ff;
+  --signin-neon-gold: #f6cf4f;
+  /* Where the two meet along the middle of each edge, and stop glowing. */
+  --signin-neon-mid: rgba(126, 166, 214, 0.22);
+  --signin-glow-blue: rgba(35, 130, 255, 0.2);
+  --signin-glow-gold: rgba(246, 190, 60, 0.16);
+  --signin-wash-blue: rgba(35, 130, 255, 0.12);
+  --signin-wash-gold: rgba(246, 190, 60, 0.08);
+
+  /*
+   * What is laid over the photograph so the card can be read on it. Darkest on
+   * the right, where the card sits; lightest across the middle-left, which is
+   * where the lobby's own TCF Connect sign is and the one part of the picture
+   * worth keeping bright.
+   */
+  --signin-scrim:
+    linear-gradient(90deg, rgba(4, 10, 20, 0.08) 0%, rgba(4, 10, 20, 0.04) 42%, rgba(4, 10, 20, 0.34) 100%),
+    linear-gradient(180deg, rgba(4, 10, 20, 0.08) 0%, transparent 45%, rgba(4, 10, 20, 0.28) 100%);
+}
+
+/* Company calendar metallic edges and restrained glint. */
+:root {
+  --calendar-holiday-edge: #d6b263;
+  --calendar-holiday-inset: #e7bd5a18;
+  --calendar-holiday-glow: #e7bd5a25;
+  --calendar-gold-shadow: #926629;
+  --calendar-gold-light: #e8c775;
+  --calendar-gold-highlight: #fff2bc;
+  --calendar-gold-mid: #bd8935;
+  --calendar-gold-soft: #f4db91;
+  --calendar-gold-dark: #9b6d2c;
+  --calendar-glint: #efcd70;
+  --calendar-legend-glow: #e7bd5a55;
+  --calendar-detail-edge: #d9b665;
+}

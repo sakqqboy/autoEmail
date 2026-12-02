@@ -1,0 +1,349 @@
+/*
+ * TCF ASSET — the pieces the HOME screen does not have.
+ *
+ * The frame, the top bar, the edged panels, the cards, the links, the status
+ * pills and the buttons are not here: prototype.html loads TCF Connect's own
+ * HomeScreen.css, DailyHome.css, ProfileCard.css and primitives.css and uses
+ * their classes as they are. This file adds what an inventory needs and a
+ * portal does not — tables, forms, tabs, a step tracker, states — built from
+ * the same tokens and the same rules:
+ *
+ *  - No colour literal. Every value is a token from tokens.css, or a mix of one.
+ *  - The gradient ring is for outer boxes only, at most two per screen, each on
+ *    its own ramp (`--portal-neon-edge-a` / `-b`). Inner cards get one blue edge.
+ *  - Gold (champagne) is the button that commits something that cannot be
+ *    undone. Opening a form is blue.
+ *  - Status is never colour alone: every chip has an icon and a word.
+ */
+
+/* ── frame ─────────────────────────────────────────────────────────────── */
+
+.ta { height: 100%; }
+.ta-main { position: relative; z-index: 1; width: 88%; max-width: 1500px; margin: 0 auto; padding: 0 0 72px; display: flex; flex-direction: column; gap: 14px; }
+.ta-i { flex-shrink: 0; }
+.ta-crumbs { display: flex; align-items: center; gap: 18px; min-height: 30px; }
+.ta-crumbs .home__eyebrow { margin: 0; font-size: 13px; letter-spacing: .18em; }
+.ta-back { display: inline-flex; align-items: center; gap: 6px; padding: 4px 0; border: 0; background: none; color: var(--text-secondary); font-size: 13px; }
+.ta-back:hover { color: var(--portal-cyan); }
+
+.ta-tabs { display: flex; flex-wrap: wrap; gap: 4px; border-bottom: 1px solid color-mix(in srgb, var(--portal-edge) 70%, transparent); }
+.ta-tab { position: relative; display: inline-flex; align-items: center; gap: 8px; padding: 10px 14px 12px; border: 0; background: none; color: var(--text-secondary); font-size: 14px; white-space: nowrap; }
+.ta-tab:hover { color: var(--text); }
+.ta-tab[aria-current='page'] { color: var(--white); font-weight: 600; }
+/* Spec 12.1: the selected menu is underlined blue to gold. */
+.ta-tab[aria-current='page']::after { content: ''; position: absolute; left: 10px; right: 10px; bottom: -1px; height: 2px; border-radius: 2px; background: linear-gradient(90deg, var(--portal-cyan), var(--portal-gold-end)); box-shadow: 0 0 10px color-mix(in srgb, var(--portal-cyan) 55%, transparent); }
+.ta-tab .ta-i { color: var(--text-muted); }
+.ta-tab[aria-current='page'] .ta-i { color: var(--portal-cyan); }
+
+.ta-head { display: flex; align-items: flex-end; justify-content: space-between; gap: 20px; padding-top: 6px; }
+.ta-head h1 { margin: 0; font-size: clamp(20px, 1.7vw, 27px); font-weight: 600; letter-spacing: -.02em; line-height: 1.25; }
+.ta-head p { margin: 4px 0 0; color: var(--text-muted); font-size: 14px; }
+.ta-actions { display: flex; flex-wrap: wrap; align-items: center; justify-content: flex-end; gap: 10px; }
+
+/* ── buttons ───────────────────────────────────────────────────────────── */
+
+.ta-btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 38px; padding: 0 15px; border: 1px solid var(--portal-inner-edge); border-radius: 9px; background: var(--portal-inset); color: var(--text); font-size: 14px; font-weight: 500; white-space: nowrap; }
+.ta-btn:hover:not(:disabled) { border-color: var(--portal-inner-edge-lit); }
+.ta-btn:disabled { opacity: .4; }
+/* Opens or moves along — the New Request button on HOME. */
+.ta-btn--action { border-color: var(--portal-blue-edge); background: var(--portal-action); box-shadow: var(--portal-action-shadow); color: var(--portal-cyan); }
+.ta-btn--action:hover:not(:disabled) { border-color: var(--portal-card-edge-lit); color: var(--portal-card-edge-lit); background: var(--portal-action-hover); }
+/* Commits something that cannot be undone — the gold of HOME's submit. */
+.ta-btn--commit { border-color: var(--portal-champagne-edge); background: var(--portal-action); box-shadow: var(--portal-action-shadow); color: var(--portal-champagne); }
+.ta-btn--commit:hover:not(:disabled) { border-color: var(--portal-champagne); background: var(--portal-action-hover); }
+.ta-btn--danger { border-color: var(--danger-300); color: var(--danger-text); }
+.ta-btn--danger:hover:not(:disabled) { border-color: var(--danger-600); }
+.ta-btn--small { min-height: 30px; padding: 0 10px; font-size: 13px; border-radius: 7px; }
+.ta-btn.is-busy .ta-i { animation: ta-spin 1s linear infinite; }
+@keyframes ta-spin { to { transform: rotate(360deg); } }
+
+/* ── chips: icon + word, never colour alone ────────────────────────────── */
+
+.ta-chip { display: inline-flex; align-items: center; gap: 5px; padding: 2px 9px 2px 7px; border: 1px solid var(--portal-edge); border-radius: 20px; background: var(--portal-inset); color: var(--text-secondary); font-size: 12px; font-weight: 500; line-height: 1.5; white-space: nowrap; }
+.ta-chip--ok { border-color: color-mix(in srgb, var(--ok-600) 45%, transparent); background: var(--ok-100); color: var(--ok-600); }
+.ta-chip--warn { border-color: color-mix(in srgb, var(--warn-600) 45%, transparent); background: var(--warn-100); color: var(--warn-text); }
+.ta-chip--danger { border-color: var(--danger-200); background: var(--danger-100); color: var(--danger-text); }
+.ta-chip--info { border-color: var(--portal-edge); background: var(--info-100); color: var(--portal-cyan); }
+.ta-chip--gold { border-color: var(--portal-champagne-edge); background: transparent; color: var(--portal-champagne); }
+.ta-chip--mono { font-family: var(--font-mono); font-size: 11.5px; letter-spacing: .02em; }
+
+/* ── cards and panels ──────────────────────────────────────────────────── */
+
+/* Inner box: one deep neon blue, no ramp — HOME's program card. */
+.ta-card { position: relative; border: 1px solid var(--portal-inner-edge); border-radius: 11px; background: var(--portal-card); box-shadow: inset 0 1px 0 var(--raised); }
+.ta-card--pad { padding: 16px 18px; }
+.ta-card.is-link { transition: border-color .18s, box-shadow .18s; cursor: pointer; }
+.ta-card.is-link:hover { border-color: var(--portal-inner-edge-lit); box-shadow: var(--portal-card-glow-lit); }
+/* The second edged box on a screen takes the other ramp. */
+.daily-panel.ta-edge-b { --edge: var(--portal-neon-edge-b); }
+.daily-panel h2 { margin: 0; font-size: clamp(15px, 1.2vw, 19px); font-weight: 600; letter-spacing: -.01em; }
+.ta-panel-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.ta-panel-head > div { display: flex; align-items: center; gap: 10px; }
+.ta-muted { color: var(--text-muted); }
+.ta-small { font-size: 12px; }
+.ta-mono { font-family: var(--font-mono); font-size: .92em; }
+.ta-th { font-family: var(--font-thai); }
+
+/* ── dashboard ─────────────────────────────────────────────────────────── */
+
+.ta-dash-hero { display: grid; grid-template-columns: minmax(0, 1.62fr) minmax(0, 1fr); gap: 14px; align-items: stretch; }
+.ta-dash-hero .profile-card { height: 100%; }
+.ta-storemark { display: grid; place-items: center; width: 100%; height: 100%; color: var(--white); }
+.ta-status-frozen { color: var(--warn-text) !important; }
+.ta-status-frozen i { background: var(--warn-600) !important; box-shadow: 0 0 6px var(--warn-600) !important; }
+.ta-countcard { display: flex; flex-direction: column; gap: 12px; padding: 18px 20px; }
+.ta-countcard h2 { margin: 0; font-size: 17px; font-weight: 600; }
+.ta-row { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.ta-between { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.ta-dash .daily-body { grid-template-columns: minmax(0, 2fr) minmax(0, 1.1fr); }
+.ta-dash .daily-tools { min-height: 190px; }
+.ta-tile-icon { display: grid; place-items: center; width: 74px; aspect-ratio: 1; border: 2px solid var(--profile-avatar-ring); border-radius: 50%; background: var(--profile-avatar); box-shadow: var(--profile-avatar-glow); color: var(--white); }
+.daily-tool small { color: var(--text-muted); font-size: 12px; }
+.ta-lowlist { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; }
+.ta-low { display: grid; gap: 6px; padding: 14px 14px 12px; }
+.ta-low strong { font-size: 14px; font-weight: 500; line-height: 1.3; }
+.ta-low .ta-qtyline { display: flex; align-items: baseline; gap: 6px; font-variant-numeric: tabular-nums; }
+.ta-low .ta-qtyline b { font-size: 22px; font-weight: 600; color: var(--white); }
+.ta-listicon { display: grid; place-items: center; flex: 0 0 36px; width: 36px; height: 36px; border: 1px solid var(--portal-inner-edge); border-radius: 9px; background: var(--portal-card); color: var(--portal-cyan); font-style: normal; }
+.ta-low > .ta-chip { justify-self: start; }
+.ta-dash .daily-panel { min-height: 100%; }
+.ta-countstrip { display: flex; align-items: center; gap: 16px; padding: 14px 18px; }
+.ta-countstrip .daily-announcements__body { flex: 1; }
+
+/* ── tables ────────────────────────────────────────────────────────────── */
+
+.ta-tablepanel { gap: 14px; }
+.ta-toolbar { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+.ta-toolbar .home-search--bar { width: clamp(220px, 26vw, 360px); }
+.ta-toolbar .ta-spacer { flex: 1; }
+.ta-select, .ta-input, .ta-textarea { min-height: 38px; padding: 7px 12px; border: 1px solid var(--portal-edge); border-radius: 8px; background: var(--portal-surface); color: var(--text); font: inherit; font-size: 14px; user-select: text; }
+.ta-select { padding-right: 30px; appearance: none; background-image: linear-gradient(45deg, transparent 50%, var(--text-muted) 50%), linear-gradient(135deg, var(--text-muted) 50%, transparent 50%); background-position: calc(100% - 16px) 16px, calc(100% - 11px) 16px; background-size: 5px 5px; background-repeat: no-repeat; }
+.ta-input:focus, .ta-select:focus, .ta-textarea:focus { outline: 2px solid var(--portal-cyan); outline-offset: 1px; border-color: var(--portal-inner-edge-lit); }
+.ta-input--num { width: 110px; text-align: right; font-variant-numeric: tabular-nums; }
+.ta-textarea { width: 100%; min-height: 76px; resize: vertical; }
+.ta-toggle { display: inline-flex; align-items: center; gap: 8px; color: var(--text-secondary); font-size: 13px; cursor: pointer; }
+.ta-toggle i { position: relative; width: 34px; height: 20px; border: 1px solid var(--portal-edge); border-radius: 12px; background: var(--portal-inset); }
+.ta-toggle i::after { content: ''; position: absolute; top: 2px; left: 2px; width: 14px; height: 14px; border-radius: 50%; background: var(--text-muted); transition: left .15s; }
+.ta-toggle.is-on i { border-color: var(--portal-blue-edge); background: var(--info-100); }
+.ta-toggle.is-on i::after { left: 16px; background: var(--portal-cyan); }
+
+.ta-scroll { overflow: auto; max-height: 62vh; border: 1px solid var(--portal-inner-edge); border-radius: 10px; background: color-mix(in srgb, var(--portal-surface) 55%, transparent); }
+.ta-table { width: 100%; border-collapse: separate; border-spacing: 0; font-size: 14px; }
+/* Spec 12.6: long tables keep their header in view. */
+.ta-table thead th { position: sticky; top: 0; z-index: 1; padding: 10px 14px; background: var(--portal-surface); border-bottom: 1px solid var(--portal-inner-edge); color: var(--text-muted); font-size: 11px; font-weight: 500; letter-spacing: .09em; text-align: left; text-transform: uppercase; white-space: nowrap; }
+.ta-table td { padding: 11px 14px; border-bottom: 1px solid color-mix(in srgb, var(--portal-edge) 45%, transparent); vertical-align: middle; }
+.ta-table tbody tr:last-child td { border-bottom: 0; }
+.ta-table tbody tr.is-link { cursor: pointer; }
+.ta-table tbody tr.is-link:hover td { background: var(--raised); }
+.ta-table tbody tr.is-selected td { background: color-mix(in srgb, var(--info-100) 70%, transparent); }
+/* Spec 12.2: every number column right-aligned, tabular, and in full white. */
+.ta-table .num { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.ta-table td.num { color: var(--white); font-weight: 500; }
+.ta-table th.num { text-align: right; }
+.ta-table .ta-sub { display: block; color: var(--text-muted); font-size: 12.5px; margin-top: 2px; }
+.ta-table .ta-group td { padding: 8px 14px; background: color-mix(in srgb, var(--portal-surface) 85%, transparent); color: var(--portal-cyan); font-size: 12px; letter-spacing: .08em; text-transform: uppercase; }
+.ta-table .ta-group td .ta-i { vertical-align: -3px; margin-right: 6px; }
+.ta-table .ta-code { font-family: var(--font-mono); font-size: 12.5px; color: var(--text-secondary); }
+.ta-tablefoot { display: flex; align-items: center; justify-content: space-between; gap: 12px; color: var(--text-muted); font-size: 12.5px; }
+.ta-tablefoot .daily-pagination { font-size: 12.5px; }
+.ta-plus { color: var(--ok-600) !important; }
+.ta-minus { color: var(--danger-text) !important; }
+
+.ta-filterchips { display: flex; flex-wrap: wrap; gap: 8px; }
+.ta-filterchip { display: inline-flex; align-items: center; gap: 6px; padding: 5px 12px; border: 1px solid var(--portal-inner-edge); border-radius: 20px; background: var(--portal-inset); color: var(--text-secondary); font-size: 13px; }
+.ta-filterchip[aria-pressed='true'] { border-color: var(--portal-blue-edge); background: var(--info-100); color: var(--portal-cyan); }
+.ta-filterchip b { font-weight: 600; font-variant-numeric: tabular-nums; }
+
+/* ── catalogue ─────────────────────────────────────────────────────────── */
+
+.ta-wizard { display: flex; align-items: center; gap: 10px; margin: 0; padding: 0; list-style: none; color: var(--text-muted); font-size: 13px; }
+.ta-wizard li { display: flex; align-items: center; gap: 8px; }
+.ta-wizard li + li::before { content: ''; width: 28px; height: 1px; background: var(--portal-edge); margin-right: 2px; }
+.ta-wizard b { display: grid; place-items: center; width: 22px; height: 22px; border: 1px solid var(--portal-edge); border-radius: 50%; font-size: 11px; font-weight: 600; }
+.ta-wizard .is-done { color: var(--text-secondary); }
+.ta-wizard .is-done b { border-color: var(--portal-blue-edge); background: var(--info-100); color: var(--portal-cyan); }
+.ta-wizard .is-current { color: var(--white); font-weight: 500; }
+.ta-wizard .is-current b { border-color: var(--portal-champagne-edge); color: var(--portal-champagne); box-shadow: 0 0 10px color-mix(in srgb, var(--portal-champagne) 40%, transparent); }
+.ta-stores { min-height: 176px; }
+.ta-stores .daily-department__open { padding: 12px 8px; gap: 6px; }
+.ta-stores .daily-department small { color: var(--text-muted); font-size: 12px; }
+.ta-stores .daily-department.is-selected { border-color: var(--portal-inner-edge-lit); box-shadow: var(--portal-card-glow-lit); }
+.ta-stores .daily-department.is-selected h3 { color: var(--portal-cyan); font-weight: 600; }
+.ta-stores .daily-department.is-disabled { opacity: .5; }
+.ta-split { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 1.1fr); gap: 14px; align-items: start; }
+.ta-itemgrid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+.ta-itemcard { display: grid; gap: 8px; padding: 14px; }
+.ta-itemcard strong { font-size: 14.5px; font-weight: 500; line-height: 1.3; }
+.ta-itemcard .ta-avail { font-variant-numeric: tabular-nums; color: var(--text-secondary); font-size: 13px; }
+.ta-itemcard .ta-avail b { color: var(--white); font-weight: 600; }
+.ta-itemcard .ta-add { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 2px; }
+.ta-qty { display: inline-flex; align-items: center; border: 1px solid var(--portal-edge); border-radius: 8px; background: var(--portal-surface); }
+.ta-qty button { display: grid; place-items: center; width: 30px; height: 32px; border: 0; background: none; color: var(--text-secondary); }
+.ta-qty input { width: 42px; height: 32px; border: 0; background: none; color: var(--white); text-align: center; font: inherit; font-variant-numeric: tabular-nums; }
+.ta-cartline { display: flex; align-items: center; gap: 10px; padding: 10px 12px; border: 1px solid var(--portal-inner-edge); border-radius: 9px; background: var(--portal-inset); }
+.ta-cartline > span { flex: 1; min-width: 0; }
+.ta-cartline strong { display: block; font-size: 14px; font-weight: 500; }
+.ta-cartline small { color: var(--text-muted); font-size: 12px; }
+.ta-cartline b { font-variant-numeric: tabular-nums; }
+.ta-field { display: grid; gap: 6px; color: var(--text-secondary); font-size: 13px; }
+.ta-field .ta-input, .ta-field .ta-select { width: 100%; }
+.ta-hint { display: flex; gap: 8px; margin: 0; color: var(--text-muted); font-size: 12.5px; line-height: 1.5; }
+.ta-hint .ta-i { margin-top: 2px; color: var(--portal-cyan); }
+
+/* ── item detail ───────────────────────────────────────────────────────── */
+
+.ta-subtabs { display: flex; gap: 2px; border-bottom: 1px solid color-mix(in srgb, var(--portal-edge) 60%, transparent); }
+.ta-subtabs .ta-tab { font-size: 13.5px; padding: 8px 12px 10px; }
+
+/* ── documents form ────────────────────────────────────────────────────── */
+
+.ta-seg { display: inline-flex; flex-wrap: wrap; gap: 6px; }
+.ta-seg button { display: inline-flex; align-items: center; gap: 7px; padding: 8px 14px; border: 1px solid var(--portal-inner-edge); border-radius: 9px; background: var(--portal-inset); color: var(--text-secondary); font-size: 13.5px; }
+.ta-seg button[aria-pressed='true'] { border-color: var(--portal-inner-edge-lit); background: var(--info-100); color: var(--white); box-shadow: var(--portal-card-glow-lit); }
+.ta-seg button[aria-pressed='true'] .ta-i { color: var(--portal-cyan); }
+.ta-formgrid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; }
+.ta-formgrid .ta-span2 { grid-column: span 2; }
+.ta-scanrow { display: flex; align-items: center; gap: 10px; padding: 10px 12px; border: 1px dashed var(--portal-blue-edge); border-radius: 10px; background: color-mix(in srgb, var(--info-100) 45%, transparent); }
+.ta-scanrow .ta-input { flex: 1; border-color: var(--portal-inner-edge); }
+.ta-kbd { display: inline-block; min-width: 22px; padding: 1px 6px; border: 1px solid var(--portal-edge); border-bottom-width: 2px; border-radius: 5px; color: var(--text-secondary); font-family: var(--font-mono); font-size: 11px; text-align: center; }
+.ta-formfoot { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding-top: 4px; }
+
+/* ── requisitions ──────────────────────────────────────────────────────── */
+
+.ta-reqlist { display: grid; gap: 12px; }
+.ta-req { display: grid; gap: 14px; padding: 16px 20px; }
+.ta-req h3 { margin: 0; font-size: 16px; font-weight: 500; }
+.ta-req p { margin: 0; }
+/* The step tracker of spec 12.4. */
+.ta-steps { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); margin: 0; padding: 0; list-style: none; }
+.ta-steps li { position: relative; display: grid; justify-items: center; gap: 7px; color: var(--text-muted); font-size: 12.5px; text-align: center; }
+.ta-steps li::before { content: ''; position: absolute; top: 11px; left: calc(-50% + 14px); right: calc(50% + 14px); height: 2px; border-radius: 2px; background: var(--portal-edge); }
+.ta-steps li:first-child::before { display: none; }
+.ta-steps .ta-dot { position: relative; z-index: 1; display: grid; place-items: center; width: 24px; height: 24px; border: 2px solid var(--portal-edge); border-radius: 50%; background: var(--portal-surface); }
+.ta-steps .is-done { color: var(--text-secondary); }
+.ta-steps .is-done::before, .ta-steps .is-current::before { background: var(--portal-cyan); }
+.ta-steps .is-done .ta-dot { border-color: var(--portal-cyan); background: var(--portal-cyan); color: var(--portal-surface); }
+.ta-steps .is-current { color: var(--white); font-weight: 600; }
+.ta-steps .is-current .ta-dot { border-color: var(--portal-champagne); box-shadow: 0 0 0 4px color-mix(in srgb, var(--portal-champagne) 18%, transparent), 0 0 14px color-mix(in srgb, var(--portal-champagne) 45%, transparent); }
+.ta-steps .is-current .ta-dot::after { content: ''; width: 8px; height: 8px; border-radius: 50%; background: var(--portal-champagne); }
+.ta-steps .is-stopped .ta-dot { border-color: var(--danger-600); background: var(--danger-100); color: var(--danger-text); }
+.ta-steps .is-stopped { color: var(--danger-text); font-weight: 600; }
+.ta-waiting { display: flex; align-items: center; gap: 8px; color: var(--text-secondary); font-size: 13px; }
+.ta-waiting .ta-i { color: var(--portal-champagne); }
+
+/* ── approvals / issue ─────────────────────────────────────────────────── */
+
+.ta-approval { display: grid; gap: 12px; padding: 16px 18px; }
+.ta-approval.is-selected { border-color: var(--portal-inner-edge-lit); box-shadow: var(--portal-card-glow-lit); }
+.ta-approval__head { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: 14px; }
+.ta-check { display: grid; place-items: center; width: 22px; height: 22px; border: 1px solid var(--portal-edge); border-radius: 6px; background: var(--portal-surface); color: var(--portal-cyan); }
+.ta-check.is-on { border-color: var(--portal-cyan); background: var(--info-100); }
+.ta-inline-table { width: 100%; border-collapse: collapse; font-size: 13.5px; }
+.ta-inline-table th { padding: 6px 10px; color: var(--text-muted); font-size: 11px; font-weight: 500; letter-spacing: .08em; text-align: left; text-transform: uppercase; border-bottom: 1px solid color-mix(in srgb, var(--portal-edge) 60%, transparent); }
+.ta-inline-table td { padding: 8px 10px; border-bottom: 1px solid color-mix(in srgb, var(--portal-edge) 35%, transparent); }
+.ta-inline-table tr:last-child td { border-bottom: 0; }
+.ta-inline-table .num { text-align: right; font-variant-numeric: tabular-nums; }
+.ta-inline-table.ta-fixed { table-layout: fixed; }
+.ta-inline-table td.num { color: var(--white); }
+.ta-pieces { display: flex; flex-wrap: wrap; gap: 6px; }
+
+/* ── counts ────────────────────────────────────────────────────────────── */
+
+.ta-banner { display: flex; align-items: center; gap: 12px; padding: 11px 16px; border: 1px solid color-mix(in srgb, var(--warn-600) 50%, transparent); border-radius: 10px; background: color-mix(in srgb, var(--warn-100) 88%, transparent); color: var(--warn-text); font-size: 13.5px; }
+.ta-banner strong { color: var(--white); font-weight: 600; }
+.ta-banner .ta-spacer { flex: 1; }
+.ta-banner--danger { border-color: var(--danger-200); background: color-mix(in srgb, var(--danger-100) 90%, transparent); color: var(--danger-text); }
+.ta-countbar { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 2fr) auto; align-items: center; gap: 22px; padding: 16px 20px; }
+.ta-countbar .progress { height: 8px; }
+.ta-countbar .ta-bignum { font-size: 26px; font-weight: 600; color: var(--white); font-variant-numeric: tabular-nums; }
+.ta-steps--count { grid-template-columns: repeat(5, minmax(0, 1fr)); max-width: 640px; }
+.ta-trackrow .ta-steps--count { flex: 1; min-width: 480px; }
+.ta-reason { min-width: 160px; }
+.ta-reason.is-missing { border-color: var(--warn-600); }
+.ta-entries { color: var(--text-muted); font-size: 12.5px; font-variant-numeric: tabular-nums; }
+.ta-entries s { color: var(--text-faint); }
+
+/* ── reports / settings ────────────────────────────────────────────────── */
+
+.ta-reportgrid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+.ta-report { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 6px 16px; padding: 18px 20px; }
+.ta-report .daily-icon { grid-row: span 3; }
+.ta-report h3 { margin: 0; font-size: 16px; font-weight: 500; }
+.ta-report p { margin: 0; color: var(--text-muted); font-size: 13px; line-height: 1.5; }
+.ta-report footer { display: flex; justify-content: space-between; align-items: center; margin-top: 6px; color: var(--text-faint); font-size: 12px; }
+.ta-settings { display: grid; grid-template-columns: 240px minmax(0, 1fr); gap: 14px; align-items: start; }
+.ta-sidenav { display: grid; gap: 4px; padding: 10px; }
+.ta-sidenav button { display: flex; align-items: center; gap: 10px; min-height: 40px; padding: 8px 12px; border: 0; border-radius: 8px; background: none; color: var(--text-secondary); font-size: 14px; text-align: left; }
+.ta-sidenav button:hover { background: var(--raised); color: var(--text); }
+.ta-sidenav button[aria-current='page'] { background: var(--info-100); color: var(--portal-cyan); font-weight: 600; }
+.ta-settingrow { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 20px; padding: 16px 0; border-bottom: 1px solid color-mix(in srgb, var(--portal-edge) 45%, transparent); }
+.ta-settingrow:last-child { border-bottom: 0; }
+.ta-settingrow strong { display: block; font-size: 14.5px; font-weight: 500; }
+.ta-settingrow p { margin: 4px 0 0; color: var(--text-muted); font-size: 13px; line-height: 1.5; }
+
+/* ── states ────────────────────────────────────────────────────────────── */
+
+.ta-state { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 12px; min-height: 340px; padding: 40px 24px; text-align: center; }
+.ta-state h2 { margin: 0; font-size: 19px; font-weight: 600; }
+.ta-state p { max-width: 460px; margin: 0; color: var(--text-muted); font-size: 14px; line-height: 1.6; }
+.ta-state .daily-icon { width: 56px; }
+.ta-state--warn .daily-icon { color: var(--warn-600); border-color: color-mix(in srgb, var(--warn-600) 45%, transparent); }
+.ta-state--danger .daily-icon { color: var(--danger-600); border-color: var(--danger-200); }
+.ta-state--ok .daily-icon { color: var(--ok-600); border-color: color-mix(in srgb, var(--ok-600) 45%, transparent); }
+.ta-details { width: min(560px, 100%); text-align: left; }
+.ta-details summary { color: var(--portal-cyan); font-size: 13px; cursor: pointer; }
+.ta-details pre { margin: 10px 0 0; padding: 12px 14px; border: 1px solid var(--portal-inner-edge); border-radius: 8px; background: var(--portal-surface); color: var(--text-secondary); font-family: var(--font-mono); font-size: 12px; line-height: 1.6; white-space: pre-wrap; user-select: text; }
+.ta-skel { display: block; border-radius: 7px; background: linear-gradient(90deg, var(--portal-inset) 0%, color-mix(in srgb, var(--portal-edge) 55%, transparent) 50%, var(--portal-inset) 100%); background-size: 200% 100%; animation: ta-shimmer 1.4s ease-in-out infinite; }
+@keyframes ta-shimmer { from { background-position: 100% 0; } to { background-position: -100% 0; } }
+.ta-skelrows { display: grid; gap: 12px; padding: 6px 2px; }
+.ta-skelrow { display: grid; grid-template-columns: 1.2fr 3fr 1.4fr 1fr 1fr 1.2fr; gap: 18px; }
+.ta-skelrow .ta-skel { height: 14px; }
+
+/* ── dialogs ───────────────────────────────────────────────────────────── */
+
+.ta-overlay { position: fixed; inset: 0; z-index: 30; display: grid; place-items: center; background: var(--modal-backdrop); backdrop-filter: blur(5px); }
+.ta-overlay .home-dialog { display: grid; gap: 16px; width: min(640px, calc(100% - 32px)); max-height: 86vh; overflow: auto; }
+.ta-overlay .home-dialog h2 { font-size: 21px; }
+.ta-overlay .home-dialog p { margin: 0; }
+.ta-dialog-foot { display: flex; justify-content: flex-end; gap: 10px; padding-top: 4px; }
+.ta-effect { display: grid; gap: 8px; }
+.ta-effect div { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 12px; padding: 10px 12px; border: 1px solid var(--portal-inner-edge); border-radius: 8px; background: var(--portal-inset); font-size: 14px; }
+.ta-effect b { font-variant-numeric: tabular-nums; }
+
+/* ── the <department> ASSET program ────────────────────────────────────── */
+
+/* The department page in TCF Connect, with the program pinned above its categories. */
+.ta-deptpage { max-width: 880px; color: var(--text); }
+.ta-deptpage .ta-stores button, .ta-stores .daily-department__open { color: inherit; }
+.ta-program { display: grid; grid-template-columns: 250px minmax(0, 1fr); align-items: center; gap: 26px; padding: 20px 26px 20px 16px; }
+.ta-program__art { display: block; padding: 0; border: 0; background: none; cursor: pointer; }
+.ta-program__art svg { display: block; width: 100%; height: auto; filter: drop-shadow(0 10px 18px var(--canvas)); }
+.ta-program__text { display: grid; gap: 10px; }
+.ta-program__text h2 { font-size: 26px; letter-spacing: -.02em; }
+.ta-program__text p { margin: 0; color: var(--text-secondary); font-size: 14.5px; line-height: 1.55; }
+/* The store row on Request: each department's program, by its picture. */
+.ta-stores .daily-department svg { width: auto; height: 118px; filter: drop-shadow(0 6px 10px var(--canvas)); }
+.ta-artsheet { max-width: 1180px; padding-bottom: 60px; color: var(--text); }
+.ta-artsheet button { color: inherit; }
+.ta-artsheet .home__eyebrow { margin: 18px 0 4px; font-size: 12px; }
+.ta-artgrid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; margin-top: 18px; }
+.ta-artcard { margin: 0; padding: 18px 18px 14px; }
+.ta-artcard > svg { display: block; width: 100%; height: auto; }
+.ta-artcard figcaption { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding-top: 6px; }
+.ta-artcard strong { font-weight: 600; }
+.ta-artsizes { display: grid; grid-template-columns: 460px minmax(0, 1fr); align-items: center; gap: 22px; }
+.ta-artsizes .daily-tool { min-height: 200px; }
+/* HOME sizes its program pictures with .service-artwork; the same box here. */
+.ta-tileart { display: block; height: clamp(66px, 13.4vh, 138px); }
+.ta-tileart svg { display: block; height: 100%; width: auto; }
+
+/* ── prototype controls: not part of the design ────────────────────────── */
+
+.ta-review { position: fixed; z-index: 40; left: 14px; bottom: 14px; display: flex; align-items: center; gap: 10px; padding: 8px 10px 8px 12px; border: 1px dashed var(--portal-champagne-edge); border-radius: 10px; background: var(--portal-surface); box-shadow: var(--shadow-toast); color: var(--text-muted); font-size: 12px; }
+.ta-review b { color: var(--portal-champagne); letter-spacing: .12em; font-size: 10.5px; }
+.ta-review select { min-height: 28px; padding: 2px 8px; border: 1px solid var(--portal-edge); border-radius: 6px; background: var(--portal-inset); color: var(--text); font: inherit; font-size: 12px; }
+body.is-capture .ta-review { display: none; }
+/* A capture shows the whole table rather than its first screenful. */
+body.is-capture .ta-scroll { max-height: none; }
+
+@media (prefers-reduced-motion: reduce) { .ta-skel, .ta-btn.is-busy .ta-i { animation: none; } }

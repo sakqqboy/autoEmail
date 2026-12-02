@@ -1,0 +1,164 @@
+/*
+ * The shell's own pages — departments, and tools that are not built yet.
+ *
+ * Same navy field as the home screen, so going in one level reads as going
+ * deeper rather than as landing somewhere unrelated.
+ */
+
+.page {
+  height: 100%;
+  overflow-y: auto;
+  /*
+   * Reserve the scrollbar whether or not this page needs one.
+   *
+   * `.page__inner` is centred in whatever is left after the scrollbar, so a
+   * page that scrolls sat 10px narrower than one that does not — and the same
+   * page shifted sideways the moment its content grew past the fold. Measured
+   * at 1440: a department page's column ran 87..1356 and an announcement page's
+   * 86..1346. Reserving it always is what makes them agree.
+   */
+  scrollbar-gutter: stable;
+  background: transparent;
+  padding: 18px 0 44px;
+}
+
+.page__inner {
+  /* The shared column — see `--page-width`. A page whose content is mostly
+     words narrows the content with `--read-width`, not this. */
+  width: var(--page-width);
+  margin-left: var(--page-gutter); margin-right: 0;
+}
+
+.page__head {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  margin-top: 0;
+}
+
+.page__badge {
+  position: relative;
+  z-index: 1;
+  width: 128px;
+  height: 128px;
+  flex: 0 0 128px;
+  transform-origin: top left;
+  filter: drop-shadow(0 5px 12px rgba(0, 0, 0, 0.35));
+  user-select: none;
+}
+
+/* A program reuses its card artwork as an identity mark, not as the large
+   department crest. It sits immediately before the program name. */
+.page--program .page__head { gap: 14px; }
+.page--program .page__badge {
+  width: 62px;
+  height: 62px;
+  flex-basis: 62px;
+  object-fit: contain;
+}
+
+.page__heading {
+  min-width: 0;
+}
+
+.page__meta { margin-top: 8px; }
+
+.page__title {
+  margin: 0;
+  font-size: 25px;
+  font-weight: 600;
+  letter-spacing: -0.015em;
+  color: var(--white);
+}
+
+.page__lede {
+  margin: 7px 0 0;
+  font-size: var(--text-body);
+  color: var(--navy-300);
+}
+
+/* --- a tool that is listed and not built -------------------------------- */
+
+/*
+ * `NotYetBuilt` in primitives.tsx says the same thing for a screen inside a
+ * tool, where the background is white. This is the navy-field version.
+ */
+.planned {
+  max-width: var(--read-width);
+  margin-top: 30px;
+  padding: 22px 24px 24px;
+  border: 1px dashed var(--navy-500);
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.03);
+}
+
+.planned__tag {
+  display: inline-block;
+  font-size: var(--text-label);
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--gold-400);
+}
+
+.planned__body {
+  margin: 13px 0 0;
+  max-width: 58ch;
+  font-size: var(--text-body);
+  line-height: 1.65;
+  color: var(--navy-300);
+}
+
+/* A run of small-caps label above a list. */
+.page__label {
+  margin: 32px 0 10px;
+  font-family: var(--font-mono);
+  font-size: var(--text-label);
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--navy-550);
+}
+
+/* --- arriving from the home screen -------------------------------------- */
+
+/*
+ * The half of the department transition that happens on this side of the route
+ * change. `DepartmentScreen` catches the badge and settles it into the heading
+ * above; these bring everything else up under it, so the page assembles around
+ * the picture instead of appearing behind it in one piece.
+ *
+ * The selector deliberately skips `.page__head`. Its badge is being animated
+ * from JavaScript at this exact moment, and a second animation on its parent
+ * would fade in the one element that has to stay solid the whole way.
+ */
+.page--arriving .page__back,
+.page--arriving .page__heading,
+.page--arriving .page__inner > *:not(.page__back):not(.page__head) {
+  animation: page-arrive 420ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.page--arriving .page__heading,
+.page--arriving .page__inner > *:not(.page__back):not(.page__head) {
+  animation-delay: 60ms;
+}
+
+@keyframes page-arrive {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .page--arriving .page__back,
+  .page--arriving .page__heading,
+  .page--arriving .page__inner > *:not(.page__back):not(.page__head) {
+    animation: none;
+  }
+}

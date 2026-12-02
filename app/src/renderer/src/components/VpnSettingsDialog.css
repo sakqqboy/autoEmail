@@ -1,0 +1,39 @@
+.vpn-settings { width: min(570px, calc(100vw - 32px)); max-height: calc(100vh - 40px); padding: 0; overflow: auto; border: 1px solid var(--portal-inner-edge); border-radius: 18px; background: #091f35; color: var(--text); box-shadow: 0 25px 70px #0009; }
+.vpn-settings::backdrop { background: #000b; }
+.vpn-settings__head { display: flex; align-items: center; gap: 15px; padding: 23px 25px; border-bottom: 1px solid var(--portal-edge); background: linear-gradient(110deg, #154468, #0b2945); }
+.vpn-settings__icon { display: grid; place-items: center; width: 52px; height: 52px; border: 1px solid var(--portal-gold-edge); border-radius: 14px; color: var(--portal-gold); background: #102d49; }
+.vpn-settings__head > div { flex: 1; }
+.vpn-settings__eyebrow { font-size: 9px; letter-spacing: .15em; color: var(--portal-gold); }
+.vpn-settings h2 { margin: 3px 0; color: var(--white); font-size: 23px; }
+.vpn-settings__head p { margin: 0; color: var(--text-secondary); font-size: 12px; }
+.vpn-settings button { display: inline-flex; align-items: center; justify-content: center; gap: 7px; padding: 10px 13px; border: 1px solid var(--portal-edge); border-radius: 9px; background: var(--portal-action); color: var(--text); font: inherit; font-size: 12px; cursor: pointer; }
+.vpn-settings button:hover:not(:disabled) { border-color: var(--portal-cyan); }
+.vpn-settings button:disabled { opacity: .5; cursor: default; }
+.vpn-settings button:focus-visible, .vpn-settings input:focus-visible { outline: 2px solid var(--portal-cyan); outline-offset: 3px; }
+.vpn-settings .vpn-settings__close { padding: 7px; }
+.vpn-settings__body { padding: 23px 25px; }
+.vpn-settings__connection { display: flex; align-items: center; justify-content: space-between; gap: 15px; padding: 15px; border: 1px solid var(--portal-edge); border-radius: 11px; background: #102b44; margin-bottom: 23px; }
+.vpn-settings__connection strong { display: block; color: var(--white); font-size: 13px; }
+.vpn-settings__connection div > span { display: block; color: var(--text-muted); font-size: 10px; margin-top: 5px; }
+.vpn-settings__status { padding: 5px 8px; border: 1px solid var(--portal-edge); border-radius: 20px; color: var(--text-secondary); font-size: 10px; white-space: nowrap; }
+.vpn-settings__status.is-connected { border-color: #45bba0; color: #79e6c3; background: #124d4540; }
+.vpn-settings label { display: block; margin-bottom: 8px; color: var(--white); font-size: 13px; font-weight: 600; }
+.vpn-settings input { box-sizing: border-box; width: 100%; padding: 12px; border: 1px solid var(--portal-inner-edge); border-radius: 9px; background: #06182a; color: var(--white); font: inherit; font-size: 14px; }
+.vpn-settings__hint { color: var(--text-muted); font-size: 11px; line-height: 1.6; }
+.vpn-settings__verification { display: flex; align-items: flex-start; gap: 12px; padding: 16px; margin: 22px 0; border: 1px solid var(--portal-gold-edge); border-radius: 11px; background: #b08c2010; }
+.vpn-settings__verification > svg { flex: 0 0 auto; color: var(--portal-gold); }
+.vpn-settings__verification strong { color: var(--portal-gold); font-size: 12px; }
+.vpn-settings__verification p { margin: 6px 0 0; color: var(--text-secondary); font-size: 11px; line-height: 1.65; }
+.vpn-settings__error, .vpn-settings__message { display: flex; align-items: center; gap: 8px; padding: 11px; border: 1px solid var(--portal-edge); border-radius: 9px; color: var(--portal-cyan); font-size: 12px; line-height: 1.5; }
+.vpn-settings__error { color: var(--portal-gold); border-color: var(--portal-gold-edge); }
+.vpn-settings__actions { display: flex; justify-content: flex-end; gap: 8px; margin-top: 22px; }
+.vpn-settings__actions > button:first-child { margin-right: auto; }
+.vpn-settings .vpn-settings__primary { background: #195582; border-color: #57a9d4; color: #fff; }
+.vpn-progress { box-sizing: border-box; width: min(420px, calc(100vw - 32px)); padding: 30px; text-align: center; }
+.vpn-progress::backdrop { background: rgb(1 12 24 / 82%); }
+.vpn-progress__spinner { color: var(--portal-cyan); animation: vpn-spin 1s linear infinite; }
+.vpn-progress h2 { margin: 12px 0 8px; }
+.vpn-progress__stage { margin: 0 0 16px; font-size: 15px; line-height: 1.65; color: var(--white); }
+.vpn-progress small { font-size: 12px; color: var(--text-secondary); font-variant-numeric: tabular-nums; }
+@keyframes vpn-spin { to { transform: rotate(360deg); } }
+@media (prefers-reduced-motion: reduce) { .vpn-progress__spinner { animation: none; } }
