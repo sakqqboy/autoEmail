@@ -48,7 +48,7 @@ app.whenReady().then(async()=>{
     await wait("!!document.querySelector('.signin-submit:not(:disabled)')")
     await run("document.querySelector('.signin-card').requestSubmit()")
     await wait("!!document.querySelector('.daily-department__open')")
-    await click('.daily-department__open','People, attendance and announcements')
+    await click('.daily-department__open','HR')
     await wait("[...document.querySelectorAll('.program-card')].some(e=>e.textContent.includes('Time Attendance'))")
     await click('.program-card','Time Attendance')
     await wait("document.querySelectorAll('.ta-records tbody tr').length===4")

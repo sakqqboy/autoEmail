@@ -48,6 +48,24 @@ export interface HomeTask {
   createdAt: string
 }
 
+const CLOCK_TIME = /^(?:[01]\d|2[0-3]):[0-5]\d$/
+
+export function validHomeTaskTimeRange(start: string, end: string): boolean {
+  return (!start && !end) || (CLOCK_TIME.test(start) && CLOCK_TIME.test(end) && start < end)
+}
+
+export function readHomeTaskDetails(details: string): { details: string; startTime: string; endTime: string } {
+  const range = /^Time: ([\d:]{5})–([\d:]{5})\r?\n\r?\n/.exec(details)
+  const [prefix, startTime, endTime] = range ?? []
+  if (!prefix || !startTime || !endTime || !validHomeTaskTimeRange(startTime, endTime)) return { details, startTime: '', endTime: '' }
+  return { details: details.slice(prefix.length), startTime, endTime }
+}
+
+/** Older clients and the shared Home API preserve the human-readable range in the task notes. */
+export function writeHomeTaskDetails(details: string, startTime: string, endTime: string): string {
+  return startTime && endTime ? `Time: ${startTime}–${endTime}\n\n${details}` : details
+}
+
 export interface ProgramUsage {
   count: number
   lastUsedAt: string

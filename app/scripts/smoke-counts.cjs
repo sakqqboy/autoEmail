@@ -44,7 +44,7 @@ app.whenReady().then(async () => {
     await win.loadURL(address)
     await waitFor(`!!document.querySelector('.signin-card')`)
     await evaluate(`(() => { const set = Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, 'value').set; for (const [selector, value] of [['input[autocomplete="username"]', 'TH5002'], ['input[autocomplete="current-password"]', 'preview']]) { const input = document.querySelector(selector); set.call(input, value); input.dispatchEvent(new Event('input', { bubbles: true })) } document.querySelector('.signin-card').requestSubmit() })()`)
-    await waitFor(`document.querySelectorAll('.daily-department').length === 5`)
+    await waitFor(`document.querySelectorAll('.daily-department').length === 6`)
     await clickText('.daily-department__open', 'IT')
     await waitFor(`document.querySelector('.dept-pinned__open')?.textContent.includes('IT ASSET')`)
     await clickText('.dept-pinned__open', 'IT ASSET')

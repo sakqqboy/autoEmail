@@ -5,8 +5,11 @@ import {
   homeTaskDayTone,
   homeDataKey,
   readHomeData,
+  readHomeTaskDetails,
   recordHomeProgramUse,
   saveHomeData,
+  validHomeTaskTimeRange,
+  writeHomeTaskDetails,
   type HomeData,
   type HomeStore
 } from '../src/shared/homeData'
@@ -100,6 +103,24 @@ describe('daily home local data', () => {
     expect(readHomeData(store, 'user-a').tasks).toEqual([
       { ...legacyTask, details: '', status: 'in-progress' }
     ])
+  })
+
+  it('preserves scheduled times and notes in the existing shared task format', () => {
+    const details = writeHomeTaskDetails('Prepare the figures\nand send the report.', '09:05', '11:30')
+    saveHomeData(store, 'user-a', { ...data, tasks: [{ ...data.tasks[0], details }] })
+    const saved = readHomeData(store, 'user-a').tasks[0]
+    expect(readHomeTaskDetails(saved.details)).toEqual({
+      details: 'Prepare the figures\nand send the report.', startTime: '09:05', endTime: '11:30'
+    })
+    expect(readHomeTaskDetails(data.tasks[0].details)).toEqual({ details: data.tasks[0].details, startTime: '', endTime: '' })
+    expect(readHomeTaskDetails(writeHomeTaskDetails('', '00:00', '00:30'))).toEqual({
+      details: '', startTime: '00:00', endTime: '00:30'
+    })
+    expect(validHomeTaskTimeRange('', '')).toBe(true)
+    expect(validHomeTaskTimeRange('09:05', '')).toBe(false)
+    expect(validHomeTaskTimeRange('09:05', '09:05')).toBe(false)
+    expect(validHomeTaskTimeRange('18:00', '09:05')).toBe(false)
+    expect(validHomeTaskTimeRange('24:00', '25:00')).toBe(false)
   })
 
   it('chooses the calendar edge from the most urgent task state', () => {

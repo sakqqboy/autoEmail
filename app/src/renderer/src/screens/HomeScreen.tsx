@@ -29,7 +29,7 @@ import { useSession } from '@renderer/state/session'
 import { useAuth } from '@renderer/state/auth'
 import './HomeScreen.css'
 import { DailyHome } from './DailyHome'
-import brandInfinity from '@renderer/assets/portal/tcf-connect-infinity.png'
+import { ConnectBrand } from '@renderer/components/ConnectBrand'
 
 const pause = (ms: number): Promise<void> => new Promise((resolve) => window.setTimeout(resolve, ms))
 
@@ -67,7 +67,6 @@ export function HomeScreen(): React.JSX.Element {
   const openModule = useNavigation((s) => s.openModule)
   const [query, setQuery] = useState('')
   const [view, setView] = useState<'home' | 'departments'>('home')
-  const [requestFocus, setRequestFocus] = useState(0)
   const [panel, setPanel] = useState<'services' | 'notifications' | null>(null)
   const [contact, setContact] = useState<DepartmentDefinition | null>(null)
   const searchInput = useRef<HTMLInputElement>(null)
@@ -110,10 +109,9 @@ export function HomeScreen(): React.JSX.Element {
     return () => { cancelled = true; window.clearInterval(timer) }
   }, [])
 
-  const navigateTo = (page: 'home' | 'departments' | 'requests'): void => {
-    setView(page === 'departments' ? 'departments' : 'home')
+  const navigateTo = (page: 'home' | 'departments'): void => {
+    setView(page)
     setQuery('')
-    setRequestFocus((value) => page === 'requests' ? value + 1 : 0)
     screen.current?.scrollTo({ top: 0 })
   }
 
@@ -196,17 +194,16 @@ export function HomeScreen(): React.JSX.Element {
       return
     }
 
-    // Any card โ€” the department grid's or the daily home's shortcut row โ€” holds
-    // exactly one picture, and it is the badge. Looking for the tag rather than
-    // a class is what lets both layouts share this.
+    // Start at the card artwork or the center of a text shortcut.
     const badge = card.querySelector<HTMLImageElement>('img')
     const copy = flying.current
-    if (!badge || !copy) {
+    if (!copy) {
       openDepartment(department)
       return
     }
 
-    const from = badge.getBoundingClientRect()
+    const entry = (badge ?? card).getBoundingClientRect()
+    const from = badge ? entry : new DOMRect(entry.left + (entry.width - entry.height) / 2, entry.top, entry.height, entry.height)
     copy.src = DEPARTMENT_BADGE[department]
     // Decode the original PNG before showing its flying copy. The artwork is
     // already cached by the card, so this normally resolves immediately and
@@ -235,7 +232,7 @@ export function HomeScreen(): React.JSX.Element {
       opacity: '1',
       transform: `scale(${initialScale})`
     })
-    badge.style.visibility = 'hidden'
+    if (badge) badge.style.visibility = 'hidden'
 
     // The other departments are the chosen card's own siblings, whichever list
     // it was clicked in. Nothing else shares a parent with a department card in
@@ -351,9 +348,8 @@ export function HomeScreen(): React.JSX.Element {
     <div className={`home home--${view}`} ref={screen}>
       <header className="home-topbar">
         <div className="home-topbar__inner">
-          <button className="home-brand" onClick={() => navigateTo('home')} aria-label="TCF Connect home">
-            <img src={brandInfinity} alt="" draggable={false} />
-            <span><b>TCF</b> Connect</span>
+          <button type="button" className="connect-brand-link home-brand" onClick={() => navigateTo('home')} aria-label="TCF Connect home">
+            <ConnectBrand />
           </button>
           {/*
             The search, in the middle of the bar.
@@ -434,7 +430,7 @@ export function HomeScreen(): React.JSX.Element {
       {supportOpen && <RemoteSupportDialog onClose={() => setSupportOpen(false)} />}
       <SoundSettingsDialog open={soundSettingsOpen} onClose={() => setSoundSettingsOpen(false)} />
 
-      {view === 'home' ? <><RunningElsewhere /><DailyHome key={authSession?.user.id} userId={authSession?.user.id || 'guest'} name={authSession?.user.name || ''} session={authSession} query={query} onDepartments={() => navigateTo('departments')} onContact={setContact} onUseServices={(department, card) => void choose(department, card)} requestFocus={requestFocus} /></> : <main className="home-main">
+      {view === 'home' ? <><RunningElsewhere /><DailyHome key={authSession?.user.id} userId={authSession?.user.id || 'guest'} name={authSession?.user.name || ''} session={authSession} query={query} onDepartments={() => navigateTo('departments')} onContact={setContact} onChat={() => showChat()} onUseServices={(department, card) => void choose(department, card)} /></> : <main className="home-main">
         <header className="home__head">
           <p className="home__eyebrow">Department Services</p>
           <h1 className="home__title">Choose the department you need</h1>

@@ -19,10 +19,6 @@
  */
 .home-topbar__inner { width: var(--page-width); margin-left: var(--page-gutter); margin-right: 0; padding: 0; min-height: 70px; display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 20px; }
 .home-topbar__search { display: flex; justify-content: center; min-width: 0; }
-.home-brand { display: flex; align-items: center; gap: 11px; padding: 0; border: 0; background: none; color: var(--white); font-size: clamp(20px, 1.85vw, 29px); font-weight: 600; white-space: nowrap; }
-.home-brand img { display: block; width: clamp(46px, 4.2vw, 66px); height: 36px; object-fit: contain; filter: drop-shadow(0 0 8px var(--portal-circuit-glow)); }
-.home--home .home-brand b { font-weight: 600; background: var(--home-hero-gold-text); background-clip: text; -webkit-background-clip: text; color: transparent; }
-.home--home .home-brand img { width: clamp(50px, 4.6vw, 72px); height: 40px; }
 .home .home-account :is(.home-notifications, .home-avatar) { width: 44px; height: 44px; background: transparent; border: .45px solid color-mix(in srgb, var(--metal-gold-mid) 68%, transparent); box-shadow: 0 0 5px color-mix(in srgb, var(--metal-gold-mid) 15%, transparent); }
 .home .home-account .gold-icon { width: 32px; height: 32px; filter: drop-shadow(0 0 2px color-mix(in srgb, var(--metal-gold-light) 34%, transparent)); }
 .home .home-account .home-notifications:hover, .home .home-profile > summary:hover .home-avatar { background: transparent; border-color: var(--metal-gold-light); box-shadow: 0 0 7px color-mix(in srgb, var(--metal-gold-light) 24%, transparent); }
@@ -165,7 +161,6 @@
   .dept__service { gap: 5px; }
 }
 @media (max-width: 1050px) {
-  .home-brand { font-size: 21px; gap: 6px; }
   .home__head { margin-left: 0; width: 75%; }
   .home__head h1 { font-size: 30px; white-space: normal; }
   .home__grid { gap: 14px; }
@@ -178,7 +173,6 @@
   .home-topbar__inner { grid-template-columns: auto 1fr; row-gap: 8px; padding: 12px 0; }
   .home-topbar__search { grid-column: 1 / -1; justify-content: stretch; }
   .home-topbar { flex-basis: auto; }
-  .home-brand { font-size: 18px; }
   .home-navigation { order: 3; width: 100%; }
   .home-navigation > summary { width: fit-content; }
   .home-account { gap: 6px; }

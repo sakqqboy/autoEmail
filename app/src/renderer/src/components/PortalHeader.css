@@ -39,24 +39,9 @@
   gap: 20px;
 }
 
-.portal-header__brand {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  padding: 0;
-  border: 0;
-  background: transparent;
-  color: var(--white);
-  font-size: 22px;
-  font-weight: 600;
-}
-
-.portal-header__brand b { color: var(--portal-gold); }
-.portal-header__brand img { width: 54px; height: 34px; object-fit: contain; }
 .portal-header__account :is(.home-notifications, .home-avatar) { width: 44px; height: 44px; }
 .portal-header__account .gold-icon { width: 32px; height: 32px; }
 
 @media (max-width: 620px) {
-  .portal-header__brand span { display: none; }
   .portal-header__account { gap: 6px; }
 }

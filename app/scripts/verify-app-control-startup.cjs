@@ -38,7 +38,7 @@ async function main() {
   assert.ok(ready.bridge && (ready.home || ready.login), 'Real Local application renders')
   let categories = null
   if (ready.home) {
-    await run("[...document.querySelectorAll('.daily-department__open')].find(e=>e.textContent.includes('Systems, accounts and support'))?.click()")
+    await run("[...document.querySelectorAll('.daily-department__open')].find(e=>e.textContent.includes('IT'))?.click()")
     for (let i = 0; i < 100; i++) { categories = await run("document.querySelectorAll('.it-category-entrance').length"); if (categories) break; await pause() }
   }
   let collapsed = null

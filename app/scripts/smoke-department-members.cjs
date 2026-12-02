@@ -19,9 +19,9 @@ app.whenReady().then(async () => {
   }
   try {
     await win.loadFile(join(__dirname, '../out/renderer/index.html'))
-    await waitFor("[...document.querySelectorAll('.daily-department__open')].some(b => b.textContent.includes('People, attendance and announcements'))")
+    await waitFor("[...document.querySelectorAll('.daily-department__open')].some(b => b.textContent.includes('HR'))")
     for (let attempt = 0; attempt < 4; attempt++) {
-      await run("[...document.querySelectorAll('.daily-department__open')].find(b => b.textContent.includes('People, attendance and announcements')).click()")
+      await run("[...document.querySelectorAll('.daily-department__open')].find(b => b.textContent.includes('HR')).click()")
       await new Promise((done) => setTimeout(done, 800))
       if (await run("Boolean(document.querySelector('.member-card'))")) break
     }

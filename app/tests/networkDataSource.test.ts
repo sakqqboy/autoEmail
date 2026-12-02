@@ -7,7 +7,7 @@ vi.mock('electron',()=>({app:{getPath:()=>state.directory,getVersion:()=> '0.6.7
 vi.mock('../src/main/local-build',()=>({isLocalBuild:()=>state.local}))
 vi.mock('../src/main/auth/session',()=>({requireAccessToken:()=> 'test-token',requireSignedIn:()=>({user:{id:state.owner},signedInAt:state.signedInAt})}))
 import { networkDataSource, selectNetworkDataSource } from '../src/main/network-monitor/data-source'
-import { requestFromRenderer } from '../src/main/api/tcf-asset'
+import { requestFromRenderer, supportApiUrl } from '../src/main/api/tcf-asset'
 const local='http://127.0.0.1:9060/api/v1',production='https://kpconnext.com/api/v1'
 const fetcher=vi.fn(async(_url:string|URL|Request,_init?:RequestInit)=>new Response(JSON.stringify({success:true,data:[]}),{headers:{'X-TCF-Network-Viewer':'stored-v1'}}))
 beforeEach(()=>{state.directory=mkdtempSync(join(tmpdir(),'tcf-network-source-'));state.packaged=false;state.local=false;state.owner='user-a';state.signedInAt='one';fetcher.mockClear();vi.stubEnv('TCF_CONNECT_API_URL',local);vi.stubEnv('TCF_CONNECT_LOCAL_PROFILE','');vi.stubEnv('PROGRAMDATA','')})
@@ -72,4 +72,25 @@ it('locks installed Local to Production even with an old Local environment and p
   expect(fetcher.mock.calls.map(call=>String(call[0]))).toEqual([
     production+'/workforce/presence',production+'/scanner-attendance/terminals/tcf/scans',production+'/network-monitor-viewer/live'
   ])
+})
+
+it('uses Production data in the source launcher without honoring old development preferences', async () => {
+  selectNetworkDataSource('development',local)
+  vi.stubEnv('TCF_CONNECT_LOCAL_PROFILE','1')
+  vi.stubEnv('TCF_CONNECT_API_URL',production)
+  vi.stubEnv('TCF_SUPPORT_DEV_API_URL','https://support-dev.example.test/api/v1')
+  expect(supportApiUrl()).toBe(production)
+  expect(networkDataSource(production)).toMatchObject({source:'production',canSelect:false,readOnly:true,apiUrl:production})
+  expect(() => selectNetworkDataSource('development',production)).toThrow()
+  await expect(requestFromRenderer({method:'POST',path:'/scanner-attendance/terminals/tcf/sync'},fetcher)).rejects.toThrow('read-only')
+  await expect(requestFromRenderer({method:'POST',path:'/network-monitor/discovery',body:{}},fetcher)).rejects.toThrow('read-only')
+  await requestFromRenderer({path:'/workspace/directory/employees'},fetcher)
+  await requestFromRenderer({path:'/app-control'},fetcher)
+  await requestFromRenderer({path:'/workforce/presence',query:{force:true,summary:true}},fetcher)
+  await requestFromRenderer({path:'/network-monitor/live'},fetcher)
+  expect(fetcher.mock.calls.map(([url])=>String(url))).toEqual([
+    production+'/workspace/directory/employees', production+'/app-control',
+    production+'/workforce/presence?summary=true', production+'/network-monitor-viewer/live'
+  ])
+  expect(fetcher.mock.calls.every(([,init])=>init?.redirect==='error')).toBe(true)
 })

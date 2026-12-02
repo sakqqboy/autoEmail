@@ -1,15 +1,15 @@
-import { app, ipcMain } from 'electron'
+import { ipcMain } from 'electron'
 import type { NetworkLiveState, NetworkAgentState } from '../../shared/networkMonitor'
 import type { IpcResult } from '../../shared/types'
 import { networkDataSource, selectNetworkDataSource } from '../network-monitor/data-source'
-import { assetApiUrl, requestFromRenderer } from '../api/tcf-asset'
+import { assetApiUrl, requestFromRenderer, usesProductionData } from '../api/tcf-asset'
 import { requireSignedIn } from '../auth/session'
 import { requireProgramAccess } from '../auth/program-access'
 import { changeDataServiceCredentials, dataServiceCommand, listDataServices, restartDataService } from '../network-monitor/data-service-control'
 
 /** Viewer transport only. Collection and its credentials belong to the office program. */
 export async function registerNetworkMonitorHandlers():Promise<void>{
- if (!app.isPackaged) {
+ if (!usesProductionData()) {
   ipcMain.handle('data-service:list', () => listDataServices())
   ipcMain.handle('data-service:command', (_event, id: unknown) => dataServiceCommand(id))
   ipcMain.handle('data-service:restart', (_event, id: unknown, generation: unknown, password: unknown) => restartDataService(id, generation, password))

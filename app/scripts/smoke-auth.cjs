@@ -203,6 +203,8 @@ server.listen(0, '127.0.0.1', () => {
       }
 
       smokeStage = 'open departments'
+      await window.webContents.executeJavaScript("document.querySelector('.daily-block--tools .daily-link').click()")
+      await waitFor("!!document.querySelector('.daily-programs-dialog[open]')")
       await window.webContents.executeJavaScript(`
         [...document.querySelectorAll('button')].find(button => button.textContent.includes('View all departments')).click()
       `)

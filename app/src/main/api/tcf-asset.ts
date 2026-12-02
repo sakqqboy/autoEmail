@@ -16,8 +16,8 @@ import { requireOfficeFile, requireOfficeHost } from '../network-monitor/office-
  *    than it supports, and the operator is told to update rather than left
  *    with a screen that half works.
  *
- * Distributed builds use the company VPS by default. Development still uses
- * loopback; explicit IT configuration takes precedence in either build.
+ * The desktop entry point pins both Local and Production to the company API.
+ * Standalone development adapters can still exercise the transport with fixtures.
  */
 import { app } from 'electron'
 import { readFile, readFileSync } from 'node:fs'
@@ -62,7 +62,11 @@ export function assetApiUrl(): string {
       }
     }
   }
-  return app.isPackaged ? CENTRAL_API_URL : ASSET_API_URL
+  return ASSET_API_URL
+}
+
+export function usesProductionData(): boolean {
+  return assetApiUrl() === CENTRAL_API_URL
 }
 
 /** True when IT deliberately pointed this workstation at the shared host. */
@@ -225,7 +229,8 @@ const ALLOWED: { method: string; path: RegExp }[] = [
 export async function requestFromRenderer<T>(request: AssetRequest, fetcher: typeof fetch = fetch, officeMode?: 'dev-office' | 'dev-remote'): Promise<T> {
   const method = request.method ?? 'GET'
   const path = request.path.trim()
-  if (app.isPackaged && /^\/(?:scanner-attendance|workforce)(?:\/|$)/.test(path) &&
+  const productionData = usesProductionData()
+  if (productionData && /^\/(?:scanner-attendance|workforce)(?:\/|$)/.test(path) &&
       (method !== 'GET' || request.body !== undefined || request.idempotencyKey !== undefined || officeMode)) {
     throw new AssetApiError({ code: 'FORBIDDEN', message: 'Office attendance is read-only on this computer.' })
   }
@@ -252,7 +257,7 @@ export async function requestFromRenderer<T>(request: AssetRequest, fetcher: typ
       return result
     }
   }
-  const query = app.isPackaged && path === '/workforce/presence'
+  const query = productionData && path === '/workforce/presence'
     ? { summary: request.query?.summary }
     : request.query
   return call<T>(`${path}${queryString(query)}`, {
@@ -281,6 +286,7 @@ export async function uploadMailAttachment(
   try {
     response = await fetcher(`${assetApiUrl()}/mail-jobs/${jobId}/items/${itemId}/attachment`, {
       method: 'POST',
+      redirect: 'error',
       headers: {
         Accept: 'application/json',
         Authorization: `Bearer ${requireAccessToken()}`,
@@ -319,6 +325,7 @@ export async function exportFromRenderer(request: AssetExportRequest, fetcher: t
   let response: Response
   try {
     response = await fetcher(`${assetApiUrl()}${path}${queryString(query)}`, {
+      redirect: 'error',
       headers: {
         Accept: request.format === 'xlsx'
           ? 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'
@@ -381,6 +388,7 @@ function cell(row: unknown, key: string): string {
 async function reportEnvelope(path: string, query: AssetRequest['query'], fetcher: typeof fetch): Promise<{ data: unknown; meta?: { page: number; pageSize: number; total: number } }> {
   await requireOfficeHost(new URL(assetApiUrl()).hostname)
   const response = await fetcher(`${assetApiUrl()}${path}${queryString(query)}`, {
+    redirect: 'error',
     headers: { Accept: 'application/json', Authorization: `Bearer ${requireAccessToken()}`, 'X-Client-Version': app.getVersion() },
     signal: AbortSignal.timeout(TIMEOUT_MS)
   })
@@ -434,8 +442,10 @@ interface CallOptions {
 }
 
 export function supportApiUrl(): string {
+  const baseUrl = assetApiUrl()
+  if (baseUrl === CENTRAL_API_URL) return baseUrl
   const pilot = process.env['TCF_CONNECT_LOCAL_PROFILE'] === '1' && process.env['TCF_SUPPORT_DEV_API_URL']?.trim()
-  if (!pilot) return assetApiUrl()
+  if (!pilot) return baseUrl
   const url = new URL(pilot)
   if (url.protocol !== 'https:' || url.username || url.password || url.search || url.hash || url.hostname === new URL(CENTRAL_API_URL).hostname) {
     throw new Error('Use an independent HTTPS development API for the remote support pilot.')
@@ -494,10 +504,11 @@ async function call<T>(path: string, options: CallOptions = {}): Promise<T> {
   if (body !== undefined) headers['Content-Type'] = 'application/json'
   if (idempotencyKey) headers['Idempotency-Key'] = idempotencyKey
 
+  const baseUrl = options.baseUrl ?? assetApiUrl()
   let response: Response
   try {
-    response = await request(`${options.baseUrl ?? assetApiUrl()}${path}`, {
-      ...(options.baseUrl || app.isPackaged ? { redirect: 'error' as const } : {}),
+    response = await request(`${baseUrl}${path}`, {
+      ...(options.baseUrl || baseUrl === CENTRAL_API_URL ? { redirect: 'error' as const } : {}),
       method,
       headers,
       body: body === undefined ? undefined : JSON.stringify(body),
@@ -508,7 +519,7 @@ async function call<T>(path: string, options: CallOptions = {}): Promise<T> {
       code: 'UNREACHABLE',
       message:
         'The stores server did not answer. It may not be running on this computer yet, or the address may have changed.',
-      details: [{ message: `${options.baseUrl ?? assetApiUrl()}${path}: ${error instanceof Error ? error.message : String(error)}` }]
+      details: [{ message: `${baseUrl}${path}: ${error instanceof Error ? error.message : String(error)}` }]
     })
   }
 
@@ -526,7 +537,7 @@ async function call<T>(path: string, options: CallOptions = {}): Promise<T> {
     throw new AssetApiError({
       code: 'UNREACHABLE',
       message: 'Something answered at the stores address, but it was not the stores server.',
-      details: [{ message: `${options.baseUrl ?? assetApiUrl()}${path} returned HTTP ${response.status} with no JSON body` }]
+      details: [{ message: `${baseUrl}${path} returned HTTP ${response.status} with no JSON body` }]
     })
   }
 

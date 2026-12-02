@@ -22,7 +22,7 @@ app.whenReady().then(async()=>{
   mkdirSync(output,{recursive:true})
   await win.loadFile(join(bundle,'renderer/index.html'))
   await wait("!!document.querySelector('.daily-departments')")
-  await run("[...document.querySelectorAll('.daily-department__open')].find(e=>e.textContent.includes('Systems, accounts and support')).click()")
+  await run("[...document.querySelectorAll('.daily-department__open')].find(e=>e.textContent.includes('IT')).click()")
   await wait("!!document.querySelector('.it-category-entrance--access')")
   await openControl()
   assert.equal(await run("document.querySelectorAll('.app-control__tabs button').length"),2)

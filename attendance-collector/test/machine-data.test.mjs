@@ -89,6 +89,17 @@ const table=[{DestinationPrefix:'192.168.1.0/24',InterfaceAlias:'Ethernet',Inter
 const config={devices:[{id:1,kind:'SERVER',enabled:true,ip:'192.168.1.10'},{id:2,kind:'SERVER',enabled:true,ip:'192.168.1.128'},{id:3,kind:'SERVER',enabled:true,ip:'192.168.1.253'}]}
 const storage={hostname:'internal',volumes:[{name:'C:',totalBytes:100,freeBytes:20,usedBytes:80}],vpn:null}
 const deps={settings:()=>({}),routeOptions:()=>({mode:'direct'}),hostname:()=> 'TCF-ITSERVER',interfaces:()=>links,readRoutes:async()=>table}
+test('partial DSM reading is uploaded with its diagnostic in the heartbeat only',async()=>{
+ const warning='NAS HTTP 5000: .128=auth498; .129=OK.'
+ const servers=serverCollection({...deps,settings:()=>({'tcf-nas':{transport:'web'}}),
+   read:async()=>({...storage,hostname:'http://192.168.1.129:5000/',warning})})
+ const {servers:readings,errors}=await servers({devices:config.devices.filter(d=>d.ip.endsWith('.128')).concat({enabled:true,ip:'192.168.1.129'})})
+ assert.deepEqual(errors,[warning])
+ assert.equal(readings.length,1)
+ assert.equal(readings[0].hostname,'http://192.168.1.129:5000/')
+ assert.deepEqual(readings[0].volumes,storage.volumes)
+ assert.equal('warning' in readings[0],false)
+})
 test('the installed service reads the fixed registered servers and telemetry survives into the network upload',async()=>{
  const calls=[],servers=serverCollection({...deps,read:async(server,_settings,source)=>{calls.push([server.ip,source]);return server.id==='vpn'?{hostname:'vpn',volumes:[],vpn:{ready:true,activeConnections:0,protocols:['OpenVPN']}}:storage}})
  const collect=networkCollection({servers,hpe:{snapshot:async()=>({devices:[]})},interfaces:()=>links,readRoutes:async()=>table,routeOptions:deps.routeOptions,readProbe:async()=>({state:'UP',latencyMs:1,error:null})})

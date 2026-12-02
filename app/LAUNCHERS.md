@@ -2,7 +2,7 @@
 
 บน Desktop มีทางลัดสองตัว:
 
-- **TCF Connect - Local** เปิด `Launch Local.cmd` จากโฟลเดอร์ source เริ่ม API และฐานข้อมูลพัฒนาในเครื่อง แล้วรัน `npm run dev` เพื่อโหลดโค้ดที่แก้ล่าสุดและติดตามการแก้ไขระหว่างเปิดอยู่ ข้อมูลโปรแกรมอยู่ที่ `%APPDATA%\tcf-connect-local` แยกจากชุด Production ต้องเปิดหน้าต่างคำสั่งค้างไว้ขณะใช้งาน Local
+- **TCF Connect - Local** เปิด `Launch Local.cmd` จากโฟลเดอร์ source และใช้ API กลาง `https://kpconnext.com/api/v1` ชุดเดียวกับ Production ถ้ามี Node.js และ npm จะโหลดโค้ดล่าสุดพร้อมติดตามการแก้ไข ถ้าไม่มีจะเปิด build ล่าสุดใน `app/out` ผ่าน Electron ที่อยู่ในโปรเจกต์ โปรไฟล์ของตัวเปิดจาก source อยู่ใน `%APPDATA%\tcf-connect-local-central` เพื่อเก็บข้อมูลเดิมที่เคยใช้กับฐาน Dev แยกไว้
 - **TCF Connect - Production** เปิด `Launch Production.cmd` ซึ่งรันไฟล์ที่ติดตั้งใน `%LOCALAPPDATA%\Programs\TCF Connect` และใช้ `https://kpconnext.com/api/v1` เสมอ การแก้ source หรือการสร้างแพ็กเกจในเครื่องไม่เปลี่ยนชุดนี้ จนกว่าจะมีการ deploy และอัปเดตไฟล์ที่ติดตั้ง
 
 หากทางลัดหาย ให้รัน `powershell.exe -NoProfile -ExecutionPolicy Bypass -File "Setup Shortcuts.ps1"` จากโฟลเดอร์นี้

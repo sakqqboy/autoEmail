@@ -1,16 +1,16 @@
 import { bangkokDateKey, companyDayInfo, COMPANY_HOLIDAY_YEARS } from '@shared/companyCalendar'
-import { isProgramEnabled, isProgramVisible } from '@shared/appControl'
+import { departmentPrograms, isProgramEnabled, isProgramVisible } from '@shared/appControl'
 import { useCallback, useEffect, useRef, useState } from 'react'
-import { ArrowLeft, ArrowRight, ChevronLeft, ChevronRight, LockKeyhole, Plus, Sparkles, Trash2, X } from 'lucide-react'
-import hubConnections from '@renderer/assets/portal/my-hub-connections.png'
+import { ArrowLeft, ArrowRight, CalendarDays, ChevronLeft, ChevronRight, Clock3, LockKeyhole, Pencil, Plus, Sparkles, Trash2, X } from 'lucide-react'
 import { GoldIcon } from '@renderer/components/GoldIcon'
 import { ServiceArtwork } from '@renderer/components/ServiceArtwork'
 import { ProfileCard } from '@renderer/components/ProfileCard'
 import { NewStarterWelcome } from '@renderer/components/NewStarterWelcome'
 import { DailyLeaveDialog } from '@renderer/components/DailyLeaveDialog'
+import { EmployeeProfileDialog } from '@renderer/components/EmployeeProfileDialog'
 import { AttendanceRecord } from './AttendanceRecord'
-import { announcementModuleId, DEPARTMENTS, findModule, MODULES, type DepartmentDefinition, type DepartmentId, type ModuleId } from '@shared/departments'
-import { DEPARTMENT_BADGE } from '@renderer/assets/departments'
+import { HomeConnections } from './HomeConnections'
+import { DEPARTMENTS, findModule, MODULES, type DepartmentDefinition, type DepartmentId, type ModuleId } from '@shared/departments'
 import { useNavigation } from '@renderer/state/navigation'
 import { useAppControl } from '@renderer/state/appControl'
 import { useNetworkAlarm } from '@renderer/state/networkMonitor'
@@ -19,15 +19,18 @@ import {
   homeTaskDayTone,
   frequentlyUsedProgramIds,
   readHomeData,
+  readHomeTaskDetails,
   saveHomeData,
+  validHomeTaskTimeRange,
   withProgramUse,
+  writeHomeTaskDetails,
   type HomeData,
   type HomeTask,
   type HomeTaskStatus,
   type RequestDraft
 } from '@shared/homeData'
 import { signedInProfile, type SignedInProfile } from '@shared/signedInProfile'
-import type { Announcement } from '@shared/announcements'
+import { profileFromUser } from '@shared/employeeProfile'
 import type { NewStarter } from '@shared/provisioning'
 import type { ConfigurationReminder } from '@shared/configurationReminders'
 import type { AuthSession } from '@shared/auth'
@@ -40,19 +43,6 @@ import './AttendanceRecord.css'
 
 /**
  * The workspace screen, laid out to the customer's mock-up.
- *
- * ── One screen, no scrollbar ──────────────────────────────────────────────
- *
- * Three programs are shown: the employee's most-opened programs, filled with
- * the agreed defaults until they have enough history of their own. View all
- * opens the complete directory grouped by department, while the five
- * department cards remain visible together below. Calendar stays beside them.
- *
- * ── Where the copy differs from the mock-up ──────────────────────────────
- *
- * Request drafts may still be opened from the service cards, but they are not
- * presented inside Calendar. A local draft has never been sent anywhere, so the
- * panel must not imply that it is a live request tracker.
  *
  * ── The globe has no box around it ───────────────────────────────────────
  *
@@ -108,6 +98,7 @@ const unground = (ground: number): { slope: number; intercept: number } =>
   ({ slope: -1 / (1 - ground), intercept: 1 / (1 - ground) })
 
 const WEEKDAYS = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat']
+const HERO_WEEKDAY = new Intl.DateTimeFormat('en-GB', { weekday: 'long', timeZone: 'Asia/Bangkok' })
 const dateKey = (year: number, month: number, day: number): string =>
   `${year}-${String(month + 1).padStart(2, '0')}-${String(day).padStart(2, '0')}`
 const readableDate = (date: string): string =>
@@ -117,9 +108,11 @@ const readableUpdated = (date: string): string =>
   new Intl.DateTimeFormat('en-GB', { day: 'numeric', month: 'short', year: 'numeric' })
     .format(new Date(date))
 
-type HubView = 'tasks' | 'pass' | 'remember'
-type TaskEditorState = { date: string; title: string; details: string; status: HomeTaskStatus }
-type HomeNotice = { id: string; title: string; meta: string; body: string; ticker?: string }
+type TaskEditorState = Pick<HomeTask, 'date' | 'title' | 'details' | 'status'> & {
+  taskId?: string
+  startTime: string
+  endTime: string
+}
 type ArrivalNotice = { id: string; name: string; key: string }
 
 const ArrivalNotification = ({ notice }: { notice: ArrivalNotice }): React.JSX.Element => {
@@ -184,12 +177,13 @@ const SEARCH_ALIASES: Record<string, string> = {
   legal: 'กฎหมาย สัญญา', ma: 'ควบรวม ซื้อกิจการ'
 }
 
-function AllProgramsDialog({ open, services, canOpen, onClose, onOpen }: {
+function AllProgramsDialog({ open, services, canOpen, onClose, onOpen, onDepartments }: {
   open: boolean
   services: readonly HomeService[]
   canOpen: (service: HomeService) => boolean
   onClose: () => void
   onOpen: (service: HomeService) => void
+  onDepartments: () => void
 }): React.JSX.Element {
   const dialog = useRef<HTMLDialogElement>(null)
   const available = services.filter(canOpen).length
@@ -209,6 +203,7 @@ function AllProgramsDialog({ open, services, canOpen, onClose, onOpen }: {
         <span>TCF Connect directory</span>
         <h2 id="daily-programs-title">All programs</h2>
         <p>{services.length} programs across all departments · {available} available with your access</p>
+        <button className="daily-link" type="button" onClick={onDepartments}>View all departments</button>
       </div>
       <button type="button" aria-label="Close all programs" onClick={onClose}><X size={20} aria-hidden /></button>
     </header>
@@ -246,54 +241,46 @@ function AllProgramsDialog({ open, services, canOpen, onClose, onOpen }: {
   </dialog>
 }
 
-export function DailyHome({ userId, name, session, query, onDepartments, onContact, onUseServices, requestFocus }: {
+export function DailyHome({ userId, name, session, query, onDepartments, onContact, onChat, onUseServices }: {
   userId: string; name: string
   /** Whose sign-in this is. The heading is their name — see `@shared/signedInProfile`. */
   session: AuthSession | null
   /** The search itself lives in the top bar now (`HomeScreen`); this only filters by it. */
   query: string
   onDepartments: () => void; onContact: (department: DepartmentDefinition) => void
-  /** Hands the whole card back, so the badge can be flown out of it. */
-  onUseServices: (department: DepartmentDefinition, card: HTMLElement) => void
-  requestFocus: number
+  onChat: () => void
+  onUseServices: (department: DepartmentDefinition, entry: HTMLElement) => void
 }): React.JSX.Element {
   const openModule = useNavigation((state) => state.openModule)
   const controls = useAppControl()
   const networkAlarm = useNetworkAlarm()
-  const openDepartment = useNavigation((state) => state.openDepartment)
   const [data, setData] = useState<HomeData>(() => readHomeData(localStorage, userId))
   const [notice, setNotice] = useState('')
   const [allProgramsOpen, setAllProgramsOpen] = useState(false)
   const [servicePage, setServicePage] = useState(0)
   const [editor, setEditor] = useState<RequestDraft | null>(null)
   const [taskEditor, setTaskEditor] = useState<TaskEditorState | null>(null)
+  const [calendarOpen, setCalendarOpen] = useState(false)
   const [calendarDate, setCalendarDate] = useState(() => {
     const [year, month] = bangkokDateKey().split('-').map(Number)
     return { year: year!, month: month! - 1 }
   })
-  const [hubView, setHubView] = useState<HubView>('tasks')
-  const [hubMenuOpen, setHubMenuOpen] = useState(false)
-  const [requestsOpen, setRequestsOpen] = useState(false)
+  const [draftList, setDraftList] = useState<{ department: DepartmentId; title: string } | null>(null)
   const [attendance, setAttendance] = useState(false)
-  /** What has been announced to this person's department — see `AnnouncementScreen`. */
-  const [announcements, setAnnouncements] = useState<Announcement[]>([])
+  const [todayKey, setTodayKey] = useState(bangkokDateKey)
   const [newStarters, setNewStarters] = useState<NewStarter[]>([])
   const [welcomeOpen, setWelcomeOpen] = useState(false)
   const [configurationReminders, setConfigurationReminders] = useState<ConfigurationReminder[]>([])
-  const [announcementIndex, setAnnouncementIndex] = useState(0)
-  const [tickerCycle, setTickerCycle] = useState(0)
-  const [announcementNow, setAnnouncementNow] = useState(Date.now())
-  const [reading, setReading] = useState(false)
   const [workforce, setWorkforce] = useState<WorkforcePresenceSummary | null>(null)
   const [workforceLoading, setWorkforceLoading] = useState(false)
   const [workforceError, setWorkforceError] = useState('')
   const [workforceOpen, setWorkforceOpen] = useState(false)
   const [leaveOpen, setLeaveOpen] = useState(false)
+  const [personalSection, setPersonalSection] = useState<'attendance' | 'leave' | null>(null)
   const [leaveCount, setLeaveCount] = useState<number | null>(null)
   const [leaveMessage, setLeaveMessage] = useState('Loading today\'s leave')
   const [arrivalQueue, setArrivalQueue] = useState<ArrivalNotice[]>([])
   const [arrivalNotice, setArrivalNotice] = useState<ArrivalNotice | null>(null)
-  const requests = useRef<HTMLDivElement>(null)
   const modal = useRef<HTMLDialogElement>(null)
   const localHomeRevision = useRef(0)
   const centralHomeSaves = useRef<Promise<void>>(Promise.resolve())
@@ -328,27 +315,6 @@ export function DailyHome({ userId, name, session, query, onDepartments, onConta
     return () => { live = false }
   }, [queueCentralHomeSave, userId])
   const seenArrivals = useRef<{ day: string; employeeIds: Set<string> } | null>(null)
-
-  /*
-   * Announcements are read from the TCF ASSET server, and the server is a thing
-   * that may not be running. A failure here is left silent on purpose: the home
-   * screen is the first thing seen after sign-in, and a red banner about the
-   * stores server is not what somebody opening their workspace needs. The panel
-   * simply stays as it was — see `AnnouncementScreen` for the page that does
-   * report the error, because there the operator came to use it.
-   */
-  useEffect(() => {
-    let cancelled = false
-    const refresh = (): void => {
-      setAnnouncementNow(Date.now())
-      void api.announcementsForMe().then((result) => {
-        if (!cancelled && result.ok) setAnnouncements(result.value)
-      })
-    }
-    refresh()
-    const timer = window.setInterval(refresh, 5000)
-    return () => { cancelled = true; window.clearInterval(timer) }
-  }, [userId])
 
   useEffect(() => {
     let cancelled = false
@@ -439,7 +405,10 @@ export function DailyHome({ userId, name, session, query, onDepartments, onConta
 
   useEffect(() => {
     const unsubscribe=window.api.organization?.onWorkforceChanged?.(()=>{void loadWorkforce(true)})
-    const boundary=watchAttendanceDay(()=>{void loadWorkforce(true)})
+    const boundary=watchAttendanceDay(()=>{
+      setTodayKey(bangkokDateKey())
+      void loadWorkforce(true)
+    })
     const resume=()=>boundary.check()
     window.addEventListener('focus',resume)
     document.addEventListener('visibilitychange',resume)
@@ -546,41 +515,29 @@ export function DailyHome({ userId, name, session, query, onDepartments, onConta
   )
   const departments = DEPARTMENTS.filter((department) =>
     matches(`${department.name} ${department.fullName} ${department.tagline} ${SEARCH_ALIASES[department.id]}`))
+  const ownDepartment = controls.department ?? profile?.departmentId
+  const departmentProgramsByOwner = new Map(controls.catalog.map((group) => [group.moduleId, group.ownerDepartment]))
+  const ownPrograms = controls.loaded && ownDepartment
+    ? departmentPrograms(ownDepartment, controls).filter((module) =>
+      (departmentProgramsByOwner.get(module.id) ?? module.department) === ownDepartment)
+    : []
   const frequentIds = frequentlyUsedProgramIds(
-    accessibleServices.map((service) => service.id), data.programUsage
+    ownPrograms.map((program) => program.id), data.programUsage
   )
   const visibleServices = search
     ? services
-    : frequentIds.flatMap((id) => accessibleServices.filter((service) => service.id === id))
+    : frequentIds.flatMap((id) => ownPrograms.filter((program) => program.id === id))
   const expiringConfigurations = configurationReminders.filter((reminder): reminder is ConfigurationReminder & {
     remindOn: string
     expiresOn: string
   } => reminder.kind === 'EXPIRING' && Boolean(reminder.remindOn && reminder.expiresOn))
-  const notices: HomeNotice[] = [
-    ...(newStarters.length ? [{
-      id: `new-starters-${newStarters[0]!.startDate}`,
-      title: 'Welcome to TCF',
-      meta: 'TCF Connect · New employees starting today',
-      body: `Please welcome ${newStarters.map((starter) => `${starter.displayName}${starter.jobTitle ? `, ${starter.jobTitle}` : ''}${starter.department ? ` (${starter.department})` : ''}`).join('; ')} to TCF.`,
-      ticker: `Welcome to TCF · ${newStarters.map((starter) => starter.displayName).join(', ')} ${newStarters.length === 1 ? 'starts' : 'start'} today`
-    }] : []),
-    ...announcements.filter((announcement) => Date.parse(announcement.startsAt) <= announcementNow &&
-      Date.parse(announcement.endsAt) > announcementNow).map((announcement) => ({
-      id: `announcement-${announcement.id}`,
-      title: announcement.title,
-      meta: `${announcement.fromDepartmentName} · ${announcement.postedByName}`,
-      body: announcement.body,
-      ticker: `ประกาศฝ่าย${({ accounting: 'บัญชี', audit: 'ตรวจสอบบัญชี', hr: 'บุคคล', it: 'ไอที', legal: 'กฎหมาย', ma: 'ควบรวม' } as const)[announcement.fromDepartment]} (${announcement.fromDepartmentName}) · ${announcement.title} · ${announcement.body.replace(/\s+/g, ' ')}`
-    }))
-  ]
-  const currentAnnouncement = notices[announcementIndex] ?? notices[0]
   const servicePages = Math.max(1, Math.ceil(visibleServices.length / 3))
   const activeServicePage = Math.min(servicePage, servicePages - 1)
   const calendarYear = calendarDate.year
   const calendarMonth = calendarDate.month
-  const todayKey = bangkokDateKey()
   const monthTitle = new Intl.DateTimeFormat('en-US', { month: 'long', year: 'numeric' })
     .format(new Date(calendarYear, calendarMonth, 1))
+  const monthKey = dateKey(calendarYear, calendarMonth, 1).slice(0, 7)
   const leadingDays = new Date(calendarYear, calendarMonth, 1).getDay()
   const monthDays = new Date(calendarYear, calendarMonth + 1, 0).getDate()
   const calendarCells = [
@@ -596,6 +553,13 @@ export function DailyHome({ userId, name, session, query, onDepartments, onConta
     createdAt: reminder.createdAt
   }))
   const allTasks = [...data.tasks, ...reminderTasks]
+  const calendarTaskCount = allTasks.filter((task) => task.date.startsWith(`${monthKey}-`)).length
+  const agenda = data.tasks
+    .filter((task) => task.date === todayKey)
+    .map((task) => ({ task, ...readHomeTaskDetails(task.details) }))
+    .sort((left, right) => (left.startTime || '24:00').localeCompare(right.startTime || '24:00'))
+  const validTaskTime = !taskEditor || validHomeTaskTimeRange(taskEditor.startTime, taskEditor.endTime)
+  const editorTasks = taskEditor ? data.tasks.filter((task) => task.date === taskEditor.date) : []
   const tasksByDate = allTasks.reduce<Map<string, HomeTask[]>>((tasks, task) => {
     tasks.set(task.date, [...(tasks.get(task.date) ?? []), task])
     return tasks
@@ -604,32 +568,21 @@ export function DailyHome({ userId, name, session, query, onDepartments, onConta
     const target = new Date(calendarYear, calendarMonth + offset, 1)
     setCalendarDate({ year: target.getFullYear(), month: target.getMonth() })
   }
+  const showCurrentMonth = (): void => {
+    const [year, month] = todayKey.split('-').map(Number)
+    setCalendarDate({ year: year!, month: month! - 1 })
+  }
   useEffect(() => { setServicePage(0) }, [query])
-  const noticeQueue = notices.map((item) => item.id).join('|')
-  useEffect(() => { setAnnouncementIndex(0); setTickerCycle(0) }, [noticeQueue])
   useEffect(() => {
     if (!notice) return
     const timer = window.setTimeout(() => setNotice(''), 4500)
     return () => window.clearTimeout(timer)
   }, [notice])
 
-  /*
-   * "My Requests" in the top bar used to scroll this panel into view. Nothing
-   * scrolls any more, so it draws attention where the panel already is.
-   */
   useEffect(() => {
-    if (!requestFocus) return
-    const panel = requests.current
-    if (!panel) return
-    panel.dataset.flash = 'true'
-    const timer = window.setTimeout(() => panel.removeAttribute('data-flash'), 1400)
-    return () => window.clearTimeout(timer)
-  }, [requestFocus])
-
-  useEffect(() => {
-    if (taskEditor || requestsOpen || editor || attendance || reading || workforceOpen) modal.current?.showModal()
+    if (calendarOpen || taskEditor || draftList || editor || attendance || workforceOpen) modal.current?.showModal()
     else modal.current?.close()
-  }, [taskEditor, requestsOpen, editor, attendance, reading, workforceOpen])
+  }, [calendarOpen, taskEditor, draftList, editor, attendance, workforceOpen])
 
   useEffect(() => {
     const video = cosmicLogo.current
@@ -688,17 +641,27 @@ export function DailyHome({ userId, name, session, query, onDepartments, onConta
     queueCentralHomeSave(next, true)
     return true
   }
-  const createDraft = (department: DepartmentId = 'hr', title = ''): void => {
-    setRequestsOpen(false)
+  const createDraft = (department: DepartmentId, title: string): void => {
+    setDraftList(null)
     setEditor({ id: crypto.randomUUID(), department, title, details: '', updatedAt: new Date().toISOString(), status: 'draft' })
   }
+  const openDrafts = (department: DepartmentId, title: string): void => {
+    if (data.drafts.length > 0) setDraftList({ department, title })
+    else createDraft(department, title)
+  }
   const close = (): void => {
+    setCalendarOpen(false)
     setTaskEditor(null)
-    setRequestsOpen(false)
+    setDraftList(null)
     setEditor(null)
     setAttendance(false)
-    setReading(false)
     setWorkforceOpen(false)
+  }
+  const openTaskEditor = (date: string, task?: HomeTask): void => {
+    setCalendarOpen(false)
+    setTaskEditor(task
+      ? { taskId: task.id, date, title: task.title, status: task.status, ...readHomeTaskDetails(task.details) }
+      : { date, title: '', details: '', status: 'in-progress', startTime: '', endTime: '' })
   }
   const contact = (id: DepartmentId): void => { close(); onContact(DEPARTMENTS.find((department) => department.id === id)!) }
   const launch = (id: string): void => {
@@ -706,10 +669,58 @@ export function DailyHome({ userId, name, session, query, onDepartments, onConta
     if (module && !isProgramEnabled(module, controls)) return
     if (!findModule(id as ModuleId)) persist(withProgramUse(data, id))
     if (id === 'attendance') setAttendance(true)
-    else if (id === 'documents') createDraft('hr', 'Document request')
-    else if (id === 'it-support') createDraft('it', 'IT issue')
+    else if (id === 'documents') openDrafts('hr', 'Document request')
+    else if (id === 'it-support') openDrafts('it', 'IT issue')
     else openModule(id as ModuleId)
   }
+
+  const calendar = (
+    <div className="daily-calendar">
+      <div className="daily-calendar__head">
+        <div className="daily-calendar__heading">
+          <div className="daily-calendar__month-nav">
+            <button type="button" aria-label="Previous month" title="Previous month"
+              onClick={() => moveCalendar(-1)}><ChevronLeft size={16} aria-hidden /></button>
+            <select aria-label="Calendar year" value={calendarYear} onChange={event => setCalendarDate({ year: Number(event.target.value), month: calendarMonth })}>{[...new Set([...COMPANY_HOLIDAY_YEARS, calendarYear])].sort().map(year => <option key={year} value={year}>{year}</option>)}</select>
+            <button type="button" aria-label="Next month" title="Next month"
+              onClick={() => moveCalendar(1)}><ChevronRight size={16} aria-hidden /></button>
+            <button type="button" className="daily-calendar__jump" onClick={showCurrentMonth}>Today</button>
+          </div>
+        </div>
+        <small>{calendarTaskCount} {calendarTaskCount === 1 ? 'task' : 'tasks'} scheduled this month</small>
+      </div>
+      <div className="daily-calendar__weekdays" aria-hidden="true">
+        {WEEKDAYS.map((day) => <span key={day}>{day}</span>)}
+      </div>
+      <div className="daily-calendar__grid" role="grid" aria-label={`${monthTitle} company calendar`}>
+        {calendarCells.map((day, index) => {
+          if (day === null) return <span className="daily-calendar__blank" key={`blank-${index}`} aria-hidden="true" />
+          const key = dateKey(calendarYear, calendarMonth, day)
+          const dayTasks = tasksByDate.get(key) ?? []
+          const count = dayTasks.length
+          const isToday = key === todayKey
+          const dayInfo = companyDayInfo(key)
+          const holidayLabel = [...dayInfo.holidays.map(holiday => holiday.name), ...(dayInfo.weeklyDayOff ? ['Company weekly day off'] : [])].join('; ')
+          const tone = homeTaskDayTone(dayTasks, key, todayKey)
+          return <button key={key} role="gridcell" data-date={key} title={holidayLabel || undefined}
+            className={`daily-calendar__day${dayInfo.isDayOff ? ' is-company-day-off' : ''}${isToday ? ' is-today' : ''}${tone ? ` has-tasks is-${tone}` : ''}`}
+            aria-label={`${readableDate(key)}${holidayLabel ? `, ${holidayLabel}` : ''}${isToday ? ', today' : ''}${count ? `, ${count} ${count === 1 ? 'task' : 'tasks'}` : ', no tasks'}`}
+            onClick={() => openTaskEditor(key)}>
+            <span className="daily-calendar__number">{day}</span>
+            {isToday && <span className="daily-calendar__today" title="Today"><Sparkles size={13} aria-hidden /></span>}
+            {count > 0 && <span className="daily-calendar__count">{count}</span>}
+            {dayInfo.holidays[0] && <span className="daily-calendar__holiday-name">{dayInfo.holidays[0].name}</span>}
+          </button>
+        })}
+      </div>
+      <div className="daily-calendar__legend" aria-label="Calendar legend">
+        <span><i className="daily-calendar__legend-today" aria-hidden />Today</span>
+        <span><i className="daily-calendar__legend-holiday" aria-hidden />Company day off</span>
+        <span><i className="daily-calendar__legend-task" aria-hidden />Scheduled task</span>
+      </div>
+      {!COMPANY_HOLIDAY_YEARS.some(year => year === calendarYear) && <p className="daily-calendar__hint">The annual company holiday schedule is not available for {calendarYear}.</p>}
+    </div>
+  )
 
   return <main className="daily">
     <header className="daily-hero">
@@ -730,203 +741,128 @@ export function DailyHome({ userId, name, session, query, onDepartments, onConta
         <video ref={cosmicLogo} src={infinityGlobeVideo} autoPlay loop muted playsInline preload="auto" disablePictureInPicture />
       </div>
       <ProfileCard profile={profile} fallbackName={name} />
+      <time className="daily-hero__date" dateTime={todayKey}>
+        <span className="daily-hero__weekday">{HERO_WEEKDAY.format(new Date(todayKey))}</span>{' '}
+        <span>{readableDate(todayKey)}</span>
+      </time>
       <p className="daily-hero__motto">Together<br />For a brigh<span ref={orbitAnchor}>t</span>er<br />Tomorrow<i aria-hidden="true" /></p>
     </header>
 
-    <aside className="daily-announcements" aria-labelledby="daily-announcements">
-      <span className="daily-announcements__icon"><GoldIcon kind="announcement" /></span>
-      <h2 id="daily-announcements">Announcements</h2>
-      <span className="daily-announcements__divider" aria-hidden="true" />
-      <div className="daily-announcements__body">
-        {currentAnnouncement ? <span key={`${currentAnnouncement.id}-${tickerCycle}`}
-          className="daily-announcements__ticker"
-          onAnimationEnd={() => { setAnnouncementIndex((index) => (index + 1) % notices.length); setTickerCycle((cycle) => cycle + 1) }}>
-          {currentAnnouncement.ticker ?? `${currentAnnouncement.title} · ${currentAnnouncement.body.replace(/\s+/g, ' ')}`}
-        </span> : <span className="daily-announcements__empty">An announcement sent to your department will appear here.</span>}
-      </div>
-      {notices.length > 0 && <button className="daily-link daily-announcements__read" onClick={() => setReading(true)}>Read</button>}
-    </aside>
-
-    <div className="daily-body">
-      <div className="daily-column">
-        <section className="daily-block daily-block--tools" aria-labelledby="daily-tools">
-          <div className="daily-block__head">
-            <h2 id="daily-tools"><GoldIcon kind="bookmark" />{search ? 'Search results' : 'Frequently used'}</h2>
-            {servicePages > 1 && <div className="daily-pagination"><button aria-label="Previous programs" disabled={!activeServicePage} onClick={() => setServicePage(activeServicePage - 1)}><ArrowLeft size={14} /></button><span>{activeServicePage + 1} / {servicePages}</span><button aria-label="Next programs" disabled={activeServicePage === servicePages - 1} onClick={() => setServicePage(activeServicePage + 1)}><ArrowRight size={14} /></button></div>}
-            <button className="daily-link" onClick={() => setAllProgramsOpen(true)}>
-              View all<ArrowRight size={16} aria-hidden />
+    <div className="daily-shortcuts">
+      <nav className="daily-departments" aria-label="Departments">
+        {departments.map((department) => (
+          <div className="daily-department" key={department.id}>
+            <button type="button" className="daily-department__open" title={department.tagline}
+              onClick={(event) => onUseServices(department, event.currentTarget.parentElement ?? event.currentTarget)}>
+              {label(department)}
             </button>
           </div>
-          {visibleServices.length ? (
-            <div className="daily-tools">
-              {visibleServices.slice(activeServicePage * 3, activeServicePage * 3 + 3).map((service) => (
-                <article className={`daily-tool${networkAlarm && service.id === 'network-monitor' ? ' network-alarm' : ''}`} key={service.id}>
-                  <button className="daily-tool__open"
-                    aria-label={`Open ${service.name}`}
-                    onClick={() => launch(service.id)} title={service.summary}>
-                    <span className="daily-tool__art" aria-hidden><ServiceArtwork service={service.id} /></span>
-                    <div className="daily-card__copy"><h3>{service.name}</h3>{networkAlarm && service.id === 'network-monitor' ? <span className="network-program-warning">Device alert</span> : null}<small>{service.summary}</small></div>
-                  </button>
-                </article>
-              ))}
-            </div>
-          ) : (
-            <div className="daily-empty">
-              {search ? 'No program or service matches that search.' : 'No program is available with your access.'}
-            </div>
-          )}
-        </section>
-
-        <section className="daily-block daily-block--departments" aria-labelledby="daily-departments">
-          <div className="daily-block__head">
-            <h2 id="daily-departments"><GoldIcon kind="departments" />All departments</h2>
-            <button className="daily-link" onClick={onDepartments}>View all departments<ArrowRight size={16} aria-hidden /></button>
+        ))}
+        {departments.length === 0 && <span>No matching departments</span>}
+      </nav>
+      <div className="daily-shortcuts__actions">
+        {session && <div className="daily-personal" aria-label="Personal records" role="group">
+          <button type="button" className="daily-personal__button" aria-haspopup="dialog" onClick={() => setPersonalSection('attendance')}>
+            <span className="daily-personal__icon"><Clock3 size={21} aria-hidden /></span>
+            <small>My attendance</small>
+          </button>
+          <button type="button" className="daily-personal__button" aria-haspopup="dialog" onClick={() => setPersonalSection('leave')}>
+            <span className="daily-personal__icon"><CalendarDays size={21} aria-hidden /></span>
+            <small>My leave</small>
+          </button>
+        </div>}
+        <div className={`daily-workforce${workforce ? ` is-${workforce.status}` : ''}${workforceLoading ? ' is-loading' : ''}`}
+          aria-live="polite"
+          aria-label={`${workforce?.present ?? 'Unknown'} employees at the office today, ${leaveCount ?? 'unknown'} on leave, out of ${workforce?.total ?? 'unknown'} ${(workforce?.coverage?.excludedEmployees??0)>0?'TCF employees covered by attendance sources':'total employees'}`}
+          title={workforceError || workforce?.message || (workforce?.updatedAt
+            ? `Updated ${new Intl.DateTimeFormat('en-GB', { hour: '2-digit', minute: '2-digit' }).format(new Date(workforce.updatedAt))}`
+            : 'Loading today\'s attendance')}>
+          <div className="daily-workforce__item">
+            <button className="daily-workforce__metric daily-workforce__metric--present" type="button"
+              aria-label={`${workforce?.present ?? 'Unknown'} employees at the office today. Open arrival list.`}
+              onClick={() => {
+                setWorkforceOpen(true)
+                void loadWorkforce()
+              }}>
+              <i className="daily-workforce__status" aria-hidden="true" />
+              <strong>{workforce?.present ?? '—'}</strong>
+            </button>
+            <small>At office</small>
           </div>
-          {departments.length ? (
-            <div className="daily-departments">
-              {departments.map((department) => (
-                <article className="daily-department" key={department.id}>
-                  <button className="daily-department__open" title={department.tagline} onClick={(event) => {
-                    // The same one movement the department grid uses: the card is
-                    // handed over whole so `HomeScreen` can fly its badge out of
-                    // it. Opening straight through is the fallback for a card
-                    // with no frame to find.
-                    const card = event.currentTarget.closest<HTMLElement>('.daily-department')
-                    if (card) onUseServices(department, card)
-                    else openDepartment(department.id)
-                  }}>
-                    <img src={DEPARTMENT_BADGE[department.id]} alt="" draggable={false} />
-                    <div className="daily-card__copy"><h3>{label(department)}</h3><small>{department.tagline}</small></div>
-                  </button>
-                </article>
-              ))}
+          <div className="daily-workforce__item" title={leaveMessage}>
+            <button type="button" className="daily-workforce__metric daily-workforce__metric--leave"
+              aria-haspopup="dialog" onClick={() => setLeaveOpen(true)}
+              aria-label={`${leaveCount === null ? leaveMessage : `${leaveCount} employees on leave today`}. Open leave details.`}>
+              <strong>{leaveCount ?? '—'}</strong>
+            </button>
+            <small>Leave</small>
+          </div>
+          <div className="daily-workforce__item" title={(workforce?.coverage?.excludedEmployees??0)>0?`TCF attendance scope: ${workforce!.coverage!.includedEmployees} employees covered; ${workforce!.coverage!.excludedEmployees} employees from paused sources excluded.`:'All employees'}>
+            <div className="daily-workforce__metric daily-workforce__metric--all"
+              aria-label={`${workforce?.total ?? 'Unknown'} ${(workforce?.coverage?.excludedEmployees??0)>0?'TCF employees covered by attendance sources':'total employees'}`}>
+              <strong>{workforce?.total ?? '—'}</strong>
             </div>
-          ) : (
-            <div className="daily-empty">No department matches that search.</div>
-          )}
-        </section>
+            <small>{(workforce?.coverage?.excludedEmployees??0)>0?'Covered':'All'}</small>
+          </div>
+        </div>
       </div>
-
-      <section className="daily-hub" aria-labelledby="daily-hub-title">
-        <h2 id="daily-hub-title" className="daily-hub__title">Calendar {calendarYear}</h2>
-        <div className="daily-panel" ref={requests}>
-          <div className={`daily-workforce${workforce ? ` is-${workforce.status}` : ''}${workforceLoading ? ' is-loading' : ''}`}
-            aria-live="polite"
-            aria-label={`${workforce?.present ?? 'Unknown'} employees at the office today, ${leaveCount ?? 'unknown'} on leave, out of ${workforce?.total ?? 'unknown'} ${(workforce?.coverage?.excludedEmployees??0)>0?'TCF employees covered by attendance sources':'total employees'}`}
-            title={workforceError || workforce?.message || (workforce?.updatedAt
-              ? `Updated ${new Intl.DateTimeFormat('en-GB', { hour: '2-digit', minute: '2-digit' }).format(new Date(workforce.updatedAt))}`
-              : 'Loading today\'s attendance')}>
-            <div className="daily-workforce__item">
-              <button className="daily-workforce__metric daily-workforce__metric--present" type="button"
-                aria-label={`${workforce?.present ?? 'Unknown'} employees at the office today. Open arrival list.`}
-                onClick={() => {
-                  setWorkforceOpen(true)
-                  void loadWorkforce()
-                }}>
-                <i className="daily-workforce__status" aria-hidden="true" />
-                <strong>{workforce?.present ?? '—'}</strong>
-              </button>
-              <small>At office</small>
-            </div>
-            <div className="daily-workforce__item" title={leaveMessage}>
-              <button type="button" className="daily-workforce__metric daily-workforce__metric--leave"
-                aria-haspopup="dialog" onClick={() => setLeaveOpen(true)}
-                aria-label={`${leaveCount === null ? leaveMessage : `${leaveCount} employees on leave today`}. Open leave details.`}>
-                <strong>{leaveCount ?? '—'}</strong>
-              </button>
-              <small>Leave</small>
-            </div>
-            <div className="daily-workforce__item" title={(workforce?.coverage?.excludedEmployees??0)>0?`TCF attendance scope: ${workforce!.coverage!.includedEmployees} employees covered; ${workforce!.coverage!.excludedEmployees} employees from paused sources excluded.`:'All employees'}>
-              <div className="daily-workforce__metric daily-workforce__metric--all"
-                aria-label={`${workforce?.total ?? 'Unknown'} ${(workforce?.coverage?.excludedEmployees??0)>0?'TCF employees covered by attendance sources':'total employees'}`}>
-                <strong>{workforce?.total ?? '—'}</strong>
-              </div>
-              <small>{(workforce?.coverage?.excludedEmployees??0)>0?'Covered':'All'}</small>
-            </div>
-          </div>
-          <button className="daily-hub-menu-button" aria-label="Open Calendar menu" title="Calendar menu"
-            aria-expanded={hubMenuOpen} onClick={() => setHubMenuOpen(!hubMenuOpen)}>
-            <img src={hubConnections} alt="" draggable={false} />
-          </button>
-          {hubMenuOpen && <nav className="daily-hub-menu-panel" aria-label="Calendar sections">
-              {([
-                ['tasks', 'My Task'],
-                ['pass', 'My Pass'],
-                ['remember', 'My Remember']
-              ] as const).map(([view, text]) => (
-                <button key={view} className={hubView === view ? 'is-active' : ''}
-                  aria-current={hubView === view ? 'page' : undefined}
-                  onClick={() => {
-                    setHubView(view)
-                    setHubMenuOpen(false)
-                  }}>{text}</button>
-              ))}
-          </nav>}
-
-          {hubView === 'tasks' ? <div className="daily-calendar">
-            <div className="daily-calendar__head">
-              <div className="daily-calendar__heading">
-                <span>Holidays &amp; tasks</span>
-                <div className="daily-calendar__month-nav">
-                  <button type="button" aria-label="Previous month" title="Previous month"
-                    onClick={() => moveCalendar(-1)}><ChevronLeft size={16} aria-hidden /></button>
-                  <strong>{new Intl.DateTimeFormat('en-US', { month: 'long' }).format(new Date(calendarYear, calendarMonth, 1))}</strong>
-                  <select aria-label="Calendar year" value={calendarYear} onChange={event => setCalendarDate({ year: Number(event.target.value), month: calendarMonth })}>{[...new Set([...COMPANY_HOLIDAY_YEARS, calendarYear])].sort().map(year => <option key={year} value={year}>{year}</option>)}</select>
-                  <button type="button" aria-label="Next month" title="Next month"
-                    onClick={() => moveCalendar(1)}><ChevronRight size={16} aria-hidden /></button>
-                </div>
-              </div>
-              <small>{allTasks.length} {allTasks.length === 1 ? 'task' : 'tasks'} scheduled</small>
-            </div>
-            <div className="daily-calendar__weekdays" aria-hidden="true">
-              {WEEKDAYS.map((day) => <span key={day}>{day}</span>)}
-            </div>
-            <div className="daily-calendar__grid" role="grid" aria-label={`${monthTitle} company calendar`}>
-              {calendarCells.map((day, index) => {
-                if (day === null) return <span className="daily-calendar__blank" key={`blank-${index}`} aria-hidden="true" />
-                const key = dateKey(calendarYear, calendarMonth, day)
-                const dayTasks = tasksByDate.get(key) ?? []
-                const count = dayTasks.length
-                const isToday = key === todayKey
-                const dayInfo = companyDayInfo(key)
-                const holidayLabel = [...dayInfo.holidays.map(holiday => holiday.name), ...(dayInfo.weeklyDayOff ? ['Company weekly day off'] : [])].join('; ')
-                const tone = homeTaskDayTone(dayTasks, key, todayKey)
-                return <button key={key} role="gridcell" data-date={key} title={holidayLabel || undefined}
-                  className={`daily-calendar__day${dayInfo.isDayOff ? ' is-company-day-off' : ''}${isToday ? ' is-today' : ''}${tone ? ` has-tasks is-${tone}` : ''}`}
-                  aria-label={`${readableDate(key)}${holidayLabel ? `, ${holidayLabel}` : ''}${isToday ? ', today' : ''}${count ? `, ${count} ${count === 1 ? 'task' : 'tasks'}` : ', no tasks'}`}
-                  onClick={() => setTaskEditor({ date: key, title: '', details: '', status: 'in-progress' })}>
-                  <span className="daily-calendar__number">{day}</span>
-                  {isToday && <span className="daily-calendar__today" title="Today"><Sparkles size={15} aria-hidden /></span>}
-                  {count > 0 && <span className="daily-calendar__count">{count}</span>}
-                </button>
-              })}
-            </div>
-            <p className="daily-calendar__hint"><span className="daily-calendar__holiday-key" aria-hidden /> Gold: company days off · Choose a date for details and tasks.</p>
-            {!COMPANY_HOLIDAY_YEARS.some(year => year === calendarYear) && <p className="daily-calendar__hint">The annual company holiday schedule is not available for {calendarYear}.</p>}
-          </div> : <div className="daily-hub-placeholder">
-            <h3>{hubView === 'pass' ? 'My Pass' : 'My Remember'}</h3>
-            <p>{hubView === 'pass' ? 'No passes are connected yet.' : 'Nothing saved here yet.'}</p>
-          </div>}
-        </div>
-        <div className="daily-hub-actions" aria-label="Calendar quick actions">
-          <button className="daily-hub-action daily-hub-action--announcement" type="button"
-            aria-label="Create an announcement from my department"
-            title={profile?.departmentId ? 'Create announcement' : 'Department unavailable'}
-            disabled={!profile?.departmentId}
-            onClick={() => {
-              if (profile?.departmentId) openModule(announcementModuleId(profile.departmentId))
-            }}>
-            <GoldIcon kind="announcement-line" />
-            <span>{profile?.departmentId ? 'Create announcement' : 'Department unavailable'}</span>
-          </button>
-          <button className="daily-hub-action daily-hub-action--request" type="button" aria-label="My Request" title="My Request"
-            onClick={() => setRequestsOpen(true)}>
-            <GoldIcon kind="request-line" />
-            <span>My Request</span>
-          </button>
-        </div>
-      </section>
     </div>
+
+    <section className="daily-agenda" aria-labelledby="daily-agenda-title">
+      <h2 id="daily-agenda-title"><Clock3 size={18} aria-hidden />Today agenda</h2>
+      {agenda.length > 0 ? (
+        <ul className="daily-agenda__items" aria-label="Today's scheduled tasks">
+          {agenda.map(({ task, startTime, endTime }) => (
+            <li key={task.id}>
+              <button type="button" className="daily-agenda__task" title={task.title} onClick={() => openTaskEditor(todayKey, task)}>
+                <span>{startTime ? `${startTime}–${endTime}` : 'No time set'}</span>
+                <strong>{task.title}</strong>
+              </button>
+            </li>
+          ))}
+        </ul>
+      ) : (
+        <div className="daily-agenda__empty">
+          <span>No tasks scheduled today.</span>
+          <button type="button" className="daily-link" onClick={() => openTaskEditor(todayKey)}>
+            <Plus size={16} aria-hidden />Add a task
+          </button>
+        </div>
+      )}
+      <button type="button" className="daily-agenda__calendar" aria-haspopup="dialog" onClick={() => setCalendarOpen(true)}>
+        View calendar<ArrowRight size={16} aria-hidden />
+      </button>
+    </section>
+
+    <section className="daily-block daily-block--tools" aria-labelledby="daily-tools">
+      <div className="daily-block__head">
+        <h2 id="daily-tools"><GoldIcon kind="bookmark" />{search ? 'Search results' : 'Frequently used'}</h2>
+        {servicePages > 1 && <div className="daily-pagination"><button aria-label="Previous programs" disabled={!activeServicePage} onClick={() => setServicePage(activeServicePage - 1)}><ArrowLeft size={14} /></button><span>{activeServicePage + 1} / {servicePages}</span><button aria-label="Next programs" disabled={activeServicePage === servicePages - 1} onClick={() => setServicePage(activeServicePage + 1)}><ArrowRight size={14} /></button></div>}
+        <button className="daily-link" onClick={() => setAllProgramsOpen(true)}>
+          View all<ArrowRight size={16} aria-hidden />
+        </button>
+      </div>
+      {visibleServices.length ? (
+        <div className={search ? 'daily-tools' : 'daily-tools daily-tools--ranked'}>
+          {visibleServices.slice(activeServicePage * 3, activeServicePage * 3 + 3).map((service) => (
+            <article className={`daily-tool${networkAlarm && service.id === 'network-monitor' ? ' network-alarm' : ''}`} key={service.id}>
+              <button className="daily-tool__open"
+                aria-label={`Open ${service.name}`}
+                onClick={() => launch(service.id)} title={service.summary}>
+                <span className="daily-tool__art" aria-hidden><ServiceArtwork service={service.id} /></span>
+                <div className="daily-card__copy"><h3>{service.name}</h3>{networkAlarm && service.id === 'network-monitor' ? <span className="network-program-warning">Device alert</span> : null}<small>{service.summary}</small></div>
+              </button>
+            </article>
+          ))}
+        </div>
+      ) : (
+        <div className="daily-empty">
+          {search ? 'No program or service matches that search.' : !controls.loaded ? 'Checking program access…' : !ownDepartment ? 'Your department is unavailable.' : 'No program is available in your department with your access.'}
+        </div>
+      )}
+    </section>
+
+    <HomeConnections onChat={onChat} onContact={onContact} />
 
     {arrivalNotice && <ArrivalNotification key={arrivalNotice.key} notice={arrivalNotice} />}
 
@@ -939,17 +875,23 @@ export function DailyHome({ userId, name, session, query, onDepartments, onConta
       const module = findModule(service.id as ModuleId)
       return !module || isProgramVisible(module, controls)
     })} canOpen={canUseService}
-      onClose={() => setAllProgramsOpen(false)} onOpen={(service) => launch(service.id)} />
+      onClose={() => setAllProgramsOpen(false)} onOpen={(service) => launch(service.id)}
+      onDepartments={() => { setAllProgramsOpen(false); onDepartments() }} />
 
     {leaveOpen && <DailyLeaveDialog onClose={() => setLeaveOpen(false)} />}
-    <dialog ref={modal} className={`home-dialog daily-dialog${attendance ? ' daily-dialog--attendance' : ''}${workforceOpen ? ' daily-dialog--workforce' : ''}`} aria-labelledby="daily-dialog-title" onCancel={close}>
+    {session && personalSection && <EmployeeProfileDialog subject={profileFromUser(session.user)}
+      section={personalSection} onClose={() => setPersonalSection(null)} />}
+    <dialog ref={modal} className={`home-dialog daily-dialog${calendarOpen ? ' daily-dialog--calendar' : ''}${attendance ? ' daily-dialog--attendance' : ''}${workforceOpen ? ' daily-dialog--workforce' : ''}`} aria-labelledby="daily-dialog-title" onCancel={close}>
       <div className="home-dialog__head">
-        <h2 id="daily-dialog-title">{taskEditor ? `Calendar · ${readableDate(taskEditor.date)}` : requestsOpen ? 'My Request' : editor ? 'Request draft' : attendance ? 'Attendance record' : workforceOpen ? 'At office today' : 'Announcements'}</h2>
+        <h2 id="daily-dialog-title" aria-live={calendarOpen ? 'polite' : undefined}>{calendarOpen ? monthTitle : taskEditor ? `Calendar · ${readableDate(taskEditor.date)}` : draftList ? 'Saved request drafts' : editor ? 'Request draft' : attendance ? 'Attendance record' : 'At office today'}</h2>
         <button aria-label="Close dialog" onClick={close}><X size={21} /></button>
       </div>
-      {requestsOpen ? (
+      {calendarOpen ? calendar : draftList ? (
         <div className="daily-request-list">
-          {data.drafts.length ? data.drafts.map((draft) => (
+          <button type="button" className="daily-link" onClick={() => createDraft(draftList.department, draftList.title)}>
+            <Plus size={16} aria-hidden /> New draft
+          </button>
+          {data.drafts.map((draft) => (
             <article key={draft.id}>
               <div>
                 <strong>{draft.title || 'Untitled request'}</strong>
@@ -957,31 +899,33 @@ export function DailyHome({ userId, name, session, query, onDepartments, onConta
                 {draft.details && <p>{draft.details}</p>}
               </div>
               <button type="button" onClick={() => {
-                setRequestsOpen(false)
+                setDraftList(null)
                 setEditor(draft)
               }}>Open</button>
             </article>
-          )) : <p className="daily-request-list__empty">No request drafts yet.</p>}
+          ))}
         </div>
       ) : taskEditor ? (
         <form className="daily-task-editor" onSubmit={(event) => {
           event.preventDefault()
           const title = taskEditor.title.trim()
-          const details = taskEditor.details.trim()
-          if (!title || !details) return
+          if (!title || !validTaskTime) return
+          const previous = data.tasks.find((task) => task.id === taskEditor.taskId)
+          if (taskEditor.taskId && !previous) return
+          const task: HomeTask = {
+            id: previous?.id ?? crypto.randomUUID(),
+            title,
+            details: writeHomeTaskDetails(taskEditor.details.trim(), taskEditor.startTime, taskEditor.endTime),
+            status: taskEditor.status,
+            date: taskEditor.date,
+            createdAt: previous?.createdAt ?? new Date().toISOString()
+          }
           if (persist({
             ...data,
-            tasks: [...data.tasks, {
-              id: crypto.randomUUID(),
-              title,
-              details,
-              status: taskEditor.status,
-              date: taskEditor.date,
-              createdAt: new Date().toISOString()
-            }]
+            tasks: previous ? data.tasks.map((entry) => entry.id === previous.id ? task : entry) : [...data.tasks, task]
           })) {
-            setTaskEditor({ ...taskEditor, title: '', details: '', status: 'in-progress' })
-            setNotice('Task added to Calendar.')
+            openTaskEditor(task.date)
+            setNotice(previous ? 'Task updated.' : 'Task added to Calendar.')
           }
         }}>
           {companyDayInfo(taskEditor.date).isDayOff && <section className="daily-calendar-details" aria-label="Company holiday details">
@@ -1003,31 +947,37 @@ export function DailyHome({ userId, name, session, query, onDepartments, onConta
                 </div>
               </div>
             ))}
-            {data.tasks.filter((task) => task.date === taskEditor.date).length ?
-              data.tasks.filter((task) => task.date === taskEditor.date).map((task) => (
-                <div className={`daily-task-item is-${task.status}`} key={task.id}>
-                  <div className="daily-task-item__copy">
-                    <strong>{task.title}</strong>
-                    {task.details && <p>{task.details}</p>}
+            {editorTasks.length ?
+              editorTasks.map((task) => {
+                const { details, startTime, endTime } = readHomeTaskDetails(task.details)
+                return (
+                  <div className={`daily-task-item is-${task.status}`} key={task.id}>
+                    <div className="daily-task-item__copy">
+                      <button type="button" className="daily-task-item__edit" aria-label={`Edit ${task.title}`}
+                        onClick={() => openTaskEditor(task.date, task)}><strong>{task.title}</strong><Pencil size={13} aria-hidden /></button>
+                      {startTime && <small className="daily-task-item__time">{startTime}–{endTime}</small>}
+                      {details && <p>{details}</p>}
+                    </div>
+                    <select value={task.status} aria-label={`Status for ${task.title}`}
+                      onChange={(event) => {
+                        const status = event.target.value as HomeTaskStatus
+                        if (persist({
+                          ...data,
+                          tasks: data.tasks.map((candidate) => candidate.id === task.id ? { ...candidate, status } : candidate)
+                        })) setNotice('Task status updated.')
+                      }}>
+                      {Object.entries(TASK_STATUS_LABEL).map(([status, text]) =>
+                        <option key={status} value={status}>{text}</option>)}
+                    </select>
+                    <button type="button" aria-label={`Delete ${task.title}`} onClick={() => {
+                      if (persist({ ...data, tasks: data.tasks.filter((candidate) => candidate.id !== task.id) })) {
+                        if (taskEditor.taskId === task.id) openTaskEditor(taskEditor.date)
+                        setNotice('Task removed from Calendar.')
+                      }
+                    }}><Trash2 size={16} aria-hidden /></button>
                   </div>
-                  <select value={task.status} aria-label={`Status for ${task.title}`}
-                    onChange={(event) => {
-                      const status = event.target.value as HomeTaskStatus
-                      if (persist({
-                        ...data,
-                        tasks: data.tasks.map((candidate) => candidate.id === task.id ? { ...candidate, status } : candidate)
-                      })) setNotice('Task status updated.')
-                    }}>
-                    {Object.entries(TASK_STATUS_LABEL).map(([status, text]) =>
-                      <option key={status} value={status}>{text}</option>)}
-                  </select>
-                  <button type="button" aria-label={`Delete ${task.title}`} onClick={() => {
-                    if (persist({ ...data, tasks: data.tasks.filter((candidate) => candidate.id !== task.id) })) {
-                      setNotice('Task removed from Calendar.')
-                    }
-                  }}><Trash2 size={16} aria-hidden /></button>
-                </div>
-              )) : expiringConfigurations.some((reminder) => reminder.remindOn === taskEditor.date)
+                )
+              }) : expiringConfigurations.some((reminder) => reminder.remindOn === taskEditor.date)
                 ? null
                 : <p>No tasks scheduled for this date.</p>}
           </div>
@@ -1036,8 +986,24 @@ export function DailyHome({ userId, name, session, query, onDepartments, onConta
               onChange={(event) => setTaskEditor({ ...taskEditor, title: event.target.value })}
               placeholder="What needs to be done?" />
           </label>
+          <div className="daily-task-editor__schedule">
+            <label>Task date
+              <input type="date" required value={taskEditor.date} onChange={(event) => {
+                if (/^\d{4}-\d{2}-\d{2}$/.test(event.target.value)) setTaskEditor({ ...taskEditor, date: event.target.value })
+              }} />
+            </label>
+            <label>Start time
+              <input type="time" value={taskEditor.startTime}
+                onChange={(event) => setTaskEditor({ ...taskEditor, startTime: event.target.value })} />
+            </label>
+            <label>End time
+              <input type="time" value={taskEditor.endTime}
+                onChange={(event) => setTaskEditor({ ...taskEditor, endTime: event.target.value })} />
+            </label>
+          </div>
+          {!validTaskTime && <p role="alert">Enter both times, with the end after the start.</p>}
           <label>Details
-            <textarea required rows={3} maxLength={1000} value={taskEditor.details}
+            <textarea rows={3} maxLength={1000} value={taskEditor.details}
               onChange={(event) => setTaskEditor({ ...taskEditor, details: event.target.value })}
               placeholder="Add the task details." />
           </label>
@@ -1051,7 +1017,9 @@ export function DailyHome({ userId, name, session, query, onDepartments, onConta
           <div className="daily-form-actions">
             <button type="button" className="daily-link" onClick={close}>Cancel</button>
             <button type="submit" className="daily-primary"
-              disabled={!taskEditor.title.trim() || !taskEditor.details.trim()}><Plus size={17} aria-hidden />Add task</button>
+              disabled={!taskEditor.title.trim() || !validTaskTime}>
+              {taskEditor.taskId ? 'Save changes' : <><Plus size={17} aria-hidden />Add task</>}
+            </button>
           </div>
         </form>
       ) : editor ? (
@@ -1147,17 +1115,7 @@ export function DailyHome({ userId, name, session, query, onDepartments, onConta
             </article>)}
           </>}
         </div>
-      ) : (
-        <div className="daily-announcement-list">
-          {notices.map((announcement) => (
-            <article key={announcement.id}>
-              <h3>{announcement.title}</h3>
-              <p className="daily-announcement-from">{announcement.meta}</p>
-              <p className="daily-announcement-body">{announcement.body}</p>
-            </article>
-          ))}
-        </div>
-      )}
+      ) : null}
     </dialog>
     {welcomeOpen && newStarters.length ? <NewStarterWelcome starters={newStarters} viewerId={userId}
       onClose={() => setWelcomeOpen(false)} /> : null}

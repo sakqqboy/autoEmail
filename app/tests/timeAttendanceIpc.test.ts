@@ -7,7 +7,7 @@ import { DEFAULT_TERMINAL } from '../src/shared/timeAttendance'
 const scope=vi.hoisted(()=>({
   handlers:new Map<string,(...args:unknown[])=>Promise<unknown>>(),
   session:{user:{id:'hr-user',employeeId:'TH1001'}} as {user:{id:string;employeeId:string}}|null,
-  department:'hr',disabled:[] as string[],databaseReads:0,database:null as unknown,packaged:false,
+  department:'hr',disabled:[] as string[],databaseReads:0,database:null as unknown,packaged:false,centralSource:false,
   api:vi.fn(),write:vi.fn(),saveDialog:vi.fn(),connect:vi.fn()
 }))
 vi.mock('electron',()=>({app:{get isPackaged(){return scope.packaged}},ipcMain:{handle:(name:string,action:(...args:unknown[])=>Promise<unknown>)=>scope.handlers.set(name,action)},
@@ -17,7 +17,10 @@ vi.mock('../src/main/auth/session',()=>({requireSignedIn:()=>{
   if(!scope.session)throw new Error('Please sign in to TCF Connect first.')
   return scope.session
 }}))
-vi.mock('../src/main/api/tcf-asset',()=>({assetApiUrl:()=>'https://central.example/api/v1',getMe:async()=>({department:{portalDepartment:scope.department},roles:[]}),requestFromRenderer:scope.api}))
+vi.mock('../src/main/api/tcf-asset',()=>({
+  assetApiUrl:()=>'https://central.example/api/v1', usesProductionData:()=>scope.packaged||scope.centralSource,
+  getMe:async()=>({department:{portalDepartment:scope.department},roles:[]}),requestFromRenderer:scope.api
+}))
 vi.mock('../src/main/database/connection',()=>({getAppDatabase:()=>{scope.databaseReads++;return scope.database}}))
 vi.mock('@graphland/zkteco',()=>({COMMANDS:{},ZKTecoClient:class {connect=scope.connect}}))
 import { registerTimeAttendanceHandlers,stopTimeAttendanceForSignOut } from '../src/main/ipc/time-attendance'
@@ -30,7 +33,7 @@ const records=[{id:501,userId:'00017',uid:'',employeeName:'Central employee',sca
 const page={records,total:1,summary:{total:1,today:1,peopleToday:1,hourly:Array(24).fill(0)}}
 const csv='\uFEFF"Scan time (device local)","Device user ID"\r\n"2026-11-04 08:30:00+07:00","00017"\r\n'
 beforeEach(()=>{
-  scope.session={user:{id:'hr-user',employeeId:'TH1001'}};scope.department='hr';scope.disabled=[];scope.databaseReads=0;scope.packaged=false;scope.handlers.clear()
+  scope.session={user:{id:'hr-user',employeeId:'TH1001'}};scope.department='hr';scope.disabled=[];scope.databaseReads=0;scope.packaged=false;scope.centralSource=false;scope.handlers.clear()
   scope.api.mockReset();scope.write.mockReset();scope.connect.mockReset();scope.saveDialog.mockReset();scope.saveDialog.mockResolvedValue({canceled:true})
   scope.api.mockImplementation(async(request:{path:string})=>{
     if(request.path==='/app-control')return {disabled:scope.disabled,enabled:[],canManage:false,access:{'time-attendance':scope.department==='hr'?'manage':'none'}}
@@ -46,8 +49,9 @@ afterEach(()=>{stopTimeAttendanceForSignOut();(scope.database as DatabaseSync).c
 const call=(channel:string,input?:unknown):Promise<unknown>=>scope.handlers.get(`time-attendance:${channel}`)!({sender:{}},input)
 
 describe('central Time Attendance IPC',()=>{
-  it('lets an installed viewer read stored records while refusing scanner actions',async()=>{
-    scope.packaged=true
+  it.each(['installed viewer','source viewer using the central API'])('lets a %s read stored records while refusing scanner actions',async viewer=>{
+    scope.packaged=viewer==='installed viewer'
+    scope.centralSource=!scope.packaged
     expect(await call('settings')).toMatchObject({ok:true,value:{readOnly:true}})
     expect(await call('records',target)).toMatchObject({ok:true,value:page})
     for(const action of ['test','sync','start'])expect(await call(action,target)).toMatchObject({ok:false})

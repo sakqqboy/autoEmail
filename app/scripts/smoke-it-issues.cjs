@@ -32,7 +32,7 @@ app.whenReady().then(async()=>{
       await wait("!!document.querySelector('.daily-department__open,.it-issues__scope')")
       // A new session may resume the same program after logout.
       if(!await run("!!document.querySelector('.it-issues__scope')")){
-        await click('.daily-department__open','Systems, accounts and support');await wait("!!document.querySelector('.program-card--it-issue-report')")
+        await click('.daily-department__open','IT');await wait("!!document.querySelector('.program-card--it-issue-report')")
         await click('.program-card--it-issue-report','IT Issue Case Report')
       }
       await wait("!!document.querySelector('.it-issues__scope')");await wait("!document.querySelector('.it-issues__list [role=status]')")

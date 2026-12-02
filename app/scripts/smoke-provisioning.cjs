@@ -28,8 +28,8 @@ app.whenReady().then(async () => {
     await win.loadFile(process.env.PROVISIONING_QA_RENDERER || join(__dirname, '../out/renderer/index.html'))
     await until("!!document.querySelector('.daily-department__open')")
     await click('.daily-department__open', process.env.PROVISIONING_QA_IT
-      ? 'Systems, accounts and support'
-      : 'People, attendance and announcements')
+      ? 'IT'
+      : 'HR')
     await until("!!document.querySelector('.program-card')")
     if (process.env.PROVISIONING_QA_IT) {
       assert.equal(await run(`[...document.querySelectorAll('.programs-panel__content .program-card')]

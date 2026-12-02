@@ -73,7 +73,7 @@ app.whenReady().then(async()=>{
     await pause(100)
     await run("document.querySelector('input[autocomplete=username]').closest('form').requestSubmit()")
     await wait("!!document.querySelector('.daily-department__open')")
-    await click('.daily-department__open','Systems, accounts and support')
+    await click('.daily-department__open','IT')
     await wait("[...document.querySelectorAll('.program-card')].some(e=>e.textContent.includes('Network Monitor'))")
     await click('.program-card','Network Monitor')
     await wait("!!document.querySelector('.network-monitor__toolbar')")

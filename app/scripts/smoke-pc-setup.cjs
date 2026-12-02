@@ -17,7 +17,7 @@ app.whenReady().then(async()=>{
   try {
     await win.loadFile(join(process.env.PC_SETUP_BUNDLE || resolve(__dirname,'../out'),'renderer/index.html'))
     await wait("!!document.querySelector('.daily-departments')")
-    await run("[...document.querySelectorAll('.daily-department__open')].find(e=>e.textContent.includes('Systems, accounts and support')).click()")
+    await run("[...document.querySelectorAll('.daily-department__open')].find(e=>e.textContent.includes('IT')).click()")
     await wait("!!document.querySelector('.it-category-entrance--support')")
     await run("document.querySelector('.it-category-entrance--support').click()")
     await wait("!!document.querySelector('.program-card--pc-setup')")

@@ -80,6 +80,44 @@ test('HTTP .128 successful read reports exact endpoint and measured capacity onl
  assert(!JSON.stringify(value).includes('fixture'))
 })
 
+for(const lastOctet of [128,129]){
+  test('healthy NAS interface keeps reporting when .'+lastOctet+' has a stored auth498',async()=>{
+    const addresses=['192.168.1.128','192.168.1.129']
+    const failed='192.168.1.'+lastOctet
+    const healthy=addresses.find(ip=>ip!==failed)
+    const settings={username:'administrator',password:'fixture',addresses,webUrl:'http://192.168.1.128:5000/'}
+    let rejected={},failedLogins=0,successfulReads=0
+    const read=synologyReader({loadPins:()=>({}),loadRejected:()=>rejected,saveRejected:value=>{rejected=value},request:async({ip,fields})=>{
+      if(fields.method==='query')return {json:{success:true,data:metadata}}
+      if(fields.method==='login'){
+        if(ip===failed){failedLogins++;return {json:{success:false,error:{code:498}}}}
+        return {json:{success:true,data:{sid:'session'}}}
+      }
+      successfulReads++
+      return {json:{success:true,data:{shares:[share],total:1}}}
+    }})
+    for(let i=0;i<2;i++){
+      const result=await read({id:'tcf-nas',ip:addresses[0]},settings,'192.168.1.40')
+      assert.equal(result.hostname,'http://'+healthy+':5000/')
+      assert.deepEqual(result.volumes,[{name:'/volume1',totalBytes:100,freeBytes:30,usedBytes:70}])
+      assert.ok(result.warning.includes('.'+lastOctet+'=auth498'))
+    }
+    assert.equal(failedLogins,1)
+    assert.equal(successfulReads,2)
+  })
+}
+
+test('conflicting volume identities still prevent a combined NAS reading',async()=>{
+  const addresses=['192.168.1.128','192.168.1.129']
+  const read=synologyReader({loadPins:()=>({}),request:async({ip,fields})=>{
+    const volume={additional:{...share.additional,real_path:ip===addresses[0]?'/volume1/IT':'/volume2/IT'}}
+    const data=fields.method==='query'?metadata:fields.method==='login'?{sid:'session'}:{shares:[volume],total:1}
+    return {json:{success:true,data}}
+  }})
+  await assert.rejects(read({id:'tcf-nas',ip:addresses[0]},
+    {addresses,username:'administrator',password:'fixture',webUrl:'http://192.168.1.128:5000/'},'192.168.1.40'),/different volume identities/)
+})
+
 
 test('both NAS addresses authenticate with the replacement and storage is not double counted',async()=>{
  const logins=[]

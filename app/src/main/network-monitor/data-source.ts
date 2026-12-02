@@ -7,7 +7,7 @@ import type { NetworkDataSource, NetworkDataSourceId } from '../../shared/networ
 import type { AssetRequest } from '../../shared/asset'
 
 let revision = 0
-const canSelect = (): boolean => !app.isPackaged
+const canSelect = (apiUrl: string): boolean => !app.isPackaged && apiUrl !== PRODUCTION_ASSET_API_URL
 const file = (): string => join(app.getPath('userData'), 'network-data-source.json')
 function preferences(): Record<string, NetworkDataSourceId> {
   try {
@@ -20,14 +20,14 @@ function preferences(): Record<string, NetworkDataSourceId> {
   }
 }
 export function networkDataSource(developmentApi: string): NetworkDataSource {
-  const selectable = canSelect()
+  const selectable = canSelect(developmentApi)
   const source = selectable ? preferences()[requireSignedIn().user.id] ?? 'development' : 'production'
   if (source !== 'development' && source !== 'production') throw new Error('Choose a valid Network Monitor data source.')
   return { source, canSelect: selectable, readOnly: source === 'production' || new URL(developmentApi).origin === new URL(PRODUCTION_ASSET_API_URL).origin,
     apiUrl: source === 'production' ? PRODUCTION_ASSET_API_URL : developmentApi, revision }
 }
 export function selectNetworkDataSource(source: unknown, developmentApi: string): NetworkDataSource {
-  if (!canSelect() || (source !== 'development' && source !== 'production')) throw new Error('This data source is not available in this viewer.')
+  if (!canSelect(developmentApi) || (source !== 'development' && source !== 'production')) throw new Error('This data source is not available in this viewer.')
   const owner = requireSignedIn().user.id
   writeFileSync(file(), JSON.stringify({ ...preferences(), [owner]: source }), 'utf8')
   revision++

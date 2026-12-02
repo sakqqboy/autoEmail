@@ -132,7 +132,7 @@ app.whenReady().then(async()=>{
   await wait("document.querySelector('.vpn-settings__error')?.textContent.includes('cancelled')")
   await run("document.querySelector('.vpn-settings__close').click()")
   profilePhase=false
-  await click('.daily-department__open','Systems, accounts and support')
+  await click('.daily-department__open','IT')
   await wait("!!document.querySelector('.it-category-entrance--network')")
   await run("document.querySelector('.home-profile summary').click()")
   await click('.home-profile__menu button','TCF VPN')

@@ -75,7 +75,7 @@ app.whenReady().then(async () => {
     const assertFits = async () => {
       assert.deepEqual(await run(`(() => {
         const home = document.querySelector('.home');
-        const elements = [...document.querySelectorAll('.daily-tool, .daily-department, .daily-panel, .daily-announcements, .daily-help')];
+        const elements = [...document.querySelectorAll('.daily-tool, .daily-department, .daily-panel, .daily-help')];
         return { scroll: home.scrollHeight > home.clientHeight + 1 || home.scrollWidth > home.clientWidth + 1,
           outside: elements.some(element => { const box = element.getBoundingClientRect(); return box.bottom > innerHeight || box.top < 0 || box.right > innerWidth; }) };
       })()`), { scroll: false, outside: false })
@@ -149,13 +149,12 @@ app.whenReady().then(async () => {
     await click('[aria-label="Previous requests"]')
     await assertFits()
 
-    await click('.home-navigation summary')
-    await click('.home-nav button:nth-child(2)')
-    assert.equal(await run('document.querySelectorAll(".dept").length'), 5)
+    await click('.daily-block--tools .daily-link')
+    await click('.daily-programs-dialog[open] .daily-link')
+    assert.equal(await run('document.querySelectorAll(".dept").length'), 6)
     await screenshot('scene-departments.png')
-    await click('.home-navigation summary')
-    await click('.home-nav button:first-child')
-    await click('.daily-department:nth-child(2) .daily-department__open')
+    await click('.home-brand')
+    await click('.daily-department__open[title="People, attendance and announcements"]')
     // The department opens on its category grid; HR seeds a single General
     // category holding all four tools, so open it before counting them.
     await waitFor('.dept-tile')

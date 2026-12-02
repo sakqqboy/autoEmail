@@ -103,18 +103,25 @@ export function synologyReader({loadPins,savePins,loadRejected=()=>({}),saveReje
     let volumes
     const outcomes=[]
     for(const ip of ips){
+      let rows
       try{
-        const rows=await read(ip,settings.webUrl?{...settings,webUrl:`http://${ip}:5000/`}:settings,source)
-        if(volumes&&JSON.stringify(volumes.map(({name,totalBytes})=>({name,totalBytes})))!==JSON.stringify(rows.map(({name,totalBytes})=>({name,totalBytes}))))throw Error('NAS interfaces report different volume identities.')
-        volumes??=rows;outcomes.push({ip,status:'OK'})
+        rows=await read(ip,settings.webUrl?{...settings,webUrl:`http://${ip}:5000/`}:settings,source)
       }catch(e){
         if(!settings.webUrl)throw e
         const code=/authentication rejected \(code (\d+)\)/.exec(e.message??'')?.[1]
         const http=/^DSM HTTP (\d+)$/.exec(e.message??'')?.[1]
         outcomes.push({ip,status:code?'auth'+code:http?'http'+http:'unavailable'})
+        continue
       }
+      if(volumes&&JSON.stringify(volumes.map(({name,totalBytes})=>({name,totalBytes})))!==JSON.stringify(rows.map(({name,totalBytes})=>({name,totalBytes}))))throw Error('NAS interfaces report different volume identities.')
+      volumes??=rows
+      outcomes.push({ip,status:'OK'})
     }
-    if(outcomes.some(o=>o.status!=='OK'))throw Object.assign(Error('NAS HTTP 5000: '+outcomes.map(o=>'.'+o.ip.split('.').at(-1)+'='+o.status).join('; ')+'.'),{auth:outcomes.some(o=>o.status.startsWith('auth'))})
-    return {hostname:settings.webUrl?ips.map(ip=>`http://${ip}:5000/`).join(' / '):ips.join(' / '),volumes,vpn:null}
+    const sources=outcomes.filter(outcome=>outcome.status==='OK')
+    const warning=sources.length===ips.length?null:
+      'NAS HTTP 5000: '+outcomes.map(({ip,status})=>'.'+ip.split('.').at(-1)+'='+status).join('; ')+'.'
+    if(!volumes)throw Object.assign(Error(warning),{auth:outcomes.every(o=>o.status.startsWith('auth'))})
+    const hostname=sources.map(({ip})=>settings.webUrl?`http://${ip}:5000/`:ip).join(' / ')
+    return {hostname,volumes,vpn:null,...(warning?{warning}:{})}
   }
 }

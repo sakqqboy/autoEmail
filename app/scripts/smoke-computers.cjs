@@ -26,7 +26,7 @@ app.whenReady().then(async () => {
     await win.loadFile(join(__dirname, '../out/renderer/index.html'))
     await wait("!!document.querySelector('.daily-department__open')")
     await new Promise(resolve => setTimeout(resolve, 1300))
-    await click('.daily-department__open', 'Systems, accounts and support')
+    await click('.daily-department__open', 'IT')
     await wait("document.querySelectorAll('.program-card').length > 0")
     assert.equal(await run("!!document.querySelector('.programs-panel__content .program-card--new-employee-computers')"), false)
     assert.equal(await run("[...document.querySelectorAll('.request-action strong')].map(el => el.textContent).join('|')"), 'From Other department|My request')

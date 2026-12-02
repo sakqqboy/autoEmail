@@ -33,7 +33,7 @@ app.whenReady().then(async () => {
     mkdirSync(output, { recursive: true })
     await win.loadFile(join(bundle, 'renderer/index.html'))
     await wait("!!document.querySelector('.daily-departments')")
-    await run("[...document.querySelectorAll('.daily-department__open')].find(e=>e.textContent.includes('Systems, accounts and support')).click()")
+    await run("[...document.querySelectorAll('.daily-department__open')].find(e=>e.textContent.includes('IT')).click()")
     await wait("document.querySelectorAll('.it-category-entrance').length===5")
     await wait("[...document.querySelectorAll('.it-category-entrance img')].every(img=>img.complete&&img.naturalWidth>0)")
     await run('document.fonts.ready.then(()=>true)')

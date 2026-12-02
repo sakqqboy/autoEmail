@@ -35,7 +35,7 @@ app.whenReady().then(async () => {
     assert.equal(await run(chat),2)
     await run("document.querySelector('[aria-label=\"Close dialog\"]').click(); window.computerSmoke.arrive()")
     await wait(`${bell} === 1`)
-    await run("[...document.querySelectorAll('.daily-department__open')].find(el=>el.textContent.includes('Systems, accounts and support')).click()")
+    await run("[...document.querySelectorAll('.daily-department__open')].find(el=>el.textContent.includes('IT')).click()")
     await wait("!!document.querySelector('.portal-header')")
     assert.equal(await run(bell),1)
     assert.equal(await run(chat),2)

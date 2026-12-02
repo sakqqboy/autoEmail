@@ -1,4 +1,5 @@
-const relevant = /^\/api\/v1\/(?:network-monitor(?:\/live)?|workforce\/(?:presence|member-status|attendance)|scanner-attendance\/(?:settings|terminals\/(?:tcf|iapf)\/(?:state|scans|sync)))$/;
+const centralOrigin = 'https://kpconnext.com';
+const relevant = /^\/api\/v1\/(?:network-monitor-viewer(?:\/(?:live|incidents))?|workforce\/(?:presence|member-status|attendance)|scanner-attendance\/(?:settings|terminals\/(?:tcf|iapf)\/(?:state|scans|export)))$/;
 const sections = ['internet','devices','office','servers','summary','monitor','hpe-status'];
 const clock = () => new Date().toLocaleTimeString('en-GB', {timeZone:'Asia/Bangkok'});
 function print(...parts) {
@@ -40,11 +41,11 @@ function describe(url, data) {
 
 function enable() {
   const original=globalThis.fetch;
-  print('[DEV CHECK] Viewing requests to 127.0.0.1:9060. Times are Bangkok time.');
+  print('[DEV CHECK] Viewing requests to', centralOrigin + '/api/v1.', 'Times are Bangkok time.');
   globalThis.fetch=async function(input, init) {
     const address=typeof input==='string' || input instanceof URL ? input.toString() : input.url;
     const url=URL.canParse(address)?new URL(address):null;
-    if(!url || url.origin!=='http://127.0.0.1:9060' || !url.pathname.startsWith('/api/v1/')) return original(input, init);
+    if(!url || url.origin!==centralOrigin || !url.pathname.startsWith('/api/v1/')) return original(input, init);
     const tracked=relevant.test(url.pathname);
     const group=url.pathname.split('/')[3];
     const safePath=tracked?url.pathname.slice('/api/v1'.length):'/'+(/^[a-z][a-z-]{0,40}$/.test(group)?group:'other')+' (other API)';

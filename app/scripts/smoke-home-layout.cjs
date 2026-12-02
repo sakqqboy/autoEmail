@@ -36,13 +36,12 @@ app.whenReady().then(async () => {
       const colors = selector => [...document.querySelectorAll(selector)].map(card => getComputedStyle(card).borderTopColor);
       return { blend: video.mixBlendMode, filter: video.filter,
         halo: getComputedStyle(document.querySelector('.daily-cosmic-logo'), '::before').content,
-        programs: colors('.daily-tool'), departments: colors('.daily-department') };
+        programs: colors('.daily-tool') };
     })()`)
     assert.equal(finish.blend, 'normal')
     assert.equal(finish.halo, 'none')
     assert.ok(finish.filter.includes('brightness(0.82)') && !finish.filter.includes('drop-shadow'), finish.filter)
     assert.equal(new Set(finish.programs).size, 1, 'Frequently used cards should share the Document Request border colour')
-    assert.ok(finish.departments.every((color) => color !== 'rgba(0, 0, 0, 0)'), 'department borders should remain visible')
     assert.equal(await run("document.querySelectorAll('.daily-card__arrow').length"), 0)
     assert.equal(await run(`(() => [...document.querySelectorAll('.daily-tool__open')].some(card => {
       const box = card.getBoundingClientRect();
@@ -50,7 +49,7 @@ app.whenReady().then(async () => {
     }))()`), false, 'program artwork and labels must stay inside their cards')
     assert.deepEqual(await run(`(() => {
       const home = document.querySelector('.home');
-      const elements = [...document.querySelectorAll('.daily-hero, .daily-tool, .daily-department, .daily-panel, .daily-announcements, .daily-help')];
+      const elements = [...document.querySelectorAll('.daily-hero, .daily-tool, .daily-department, .daily-panel, .daily-help')];
       return { scroll: home.scrollHeight > home.clientHeight + 1 || home.scrollWidth > home.clientWidth + 1,
         outside: elements.some(element => { const box = element.getBoundingClientRect(); return box.bottom > innerHeight || box.top < 0 || box.right > innerWidth || box.left < 0; }) };
     })()`), { scroll: false, outside: false })

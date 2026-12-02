@@ -34,7 +34,7 @@ app.whenReady().then(async () => {
   }
   const layout = () => run(`(() => {
     const home = document.querySelector('.home');
-    const selectors = '.daily-tool, .daily-department, .daily-panel, .daily-announcements, .daily-hub-actions';
+    const selectors = '.daily-tool, .daily-department, .daily-panel, .daily-hub-actions';
     return { width:innerWidth, height:innerHeight, horizontalOverflow:home.scrollWidth > home.clientWidth + 1,
       verticalScroll:home.scrollHeight > home.clientHeight + 1,
       clipped:[...document.querySelectorAll(selectors)].filter(el => { const b=el.getBoundingClientRect(); return b.left < 0 || b.right > innerWidth+1; }).map(el=>el.className),

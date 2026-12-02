@@ -15,7 +15,7 @@ app.whenReady().then(async()=>{
  const capture=async name=>{await pause(500);win.webContents.invalidate();await pause(250);await writeFile(join(__dirname,'../out',name),(await win.webContents.capturePage()).toPNG())}
  try{
   await win.loadFile(join(process.env.PC_SETUP_BUNDLE||join(__dirname,'../out'),'renderer/index.html'));await wait("!!document.querySelector('.daily-department__open')")
-  await click('.daily-department__open','Systems, accounts and support');await wait("!!document.querySelector('.program-card')")
+  await click('.daily-department__open','IT');await wait("!!document.querySelector('.program-card')")
   await click('.program-card','IT ASSET');await wait("document.querySelectorAll('.it-asset-row').length===6");await pause(1000)
   await wait("document.querySelector('.it-register__hero-art img')?.complete && document.querySelector('.it-register__hero-art img')?.naturalWidth>0")
   const edges=await run("[...document.querySelectorAll('.it-register__hero,.it-metric,.it-category,.it-collection')].map(e=>[e.className,getComputedStyle(e).borderTopWidth])")

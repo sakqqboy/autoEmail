@@ -115,9 +115,9 @@ app.whenReady().then(async () => {
     await new Promise((r) => setTimeout(r, 900))
 
     if (screen === 'home-audit') {
-      const home=await win.webContents.executeJavaScript(`({count:document.querySelectorAll('.daily-department').length,audit:[...document.querySelectorAll('.daily-department')].some(card=>card.textContent.includes('Audit')&&card.querySelector('img')?.naturalWidth>0)})`)
+      const home=await win.webContents.executeJavaScript(`({count:document.querySelectorAll('.daily-department').length,audit:[...document.querySelectorAll('.daily-department')].some(card=>card.textContent.includes('Audit')&&!card.querySelector('img, svg'))})`)
       if(home.count!==6||!home.audit)throw Error('Home does not show six departments including Audit')
-      console.log('PASS Home: six departments including Audit with loaded artwork')
+      console.log('PASS Home: six text-only department shortcuts including Audit')
       await finish()
       return
     }
@@ -127,7 +127,7 @@ app.whenReady().then(async () => {
         const transition = await win.webContents.executeJavaScript(`
           (async () => {
             const button = [...document.querySelectorAll('.daily-department__open')]
-              .find((entry) => entry.textContent.includes('People, attendance and announcements'))
+              .find((entry) => entry.textContent.includes('HR'))
             if (!button) throw new Error('HR department card was not found')
             button.click()
             for (let attempt = 0; attempt < 120; attempt += 1) {
@@ -159,7 +159,10 @@ app.whenReady().then(async () => {
       }
       if (screen === 'home-departments') {
         await win.webContents.executeJavaScript(
-          clickScript('.daily-block--departments .daily-link', 'View all departments', 900)
+          clickScript('.daily-block--tools .daily-link', 'View all', 300)
+        )
+        await win.webContents.executeJavaScript(
+          clickScript('.daily-programs-dialog[open] .daily-link', 'View all departments', 900)
         )
       }
       if (screen === 'home-hub-menu') {
@@ -312,7 +315,7 @@ app.whenReady().then(async () => {
      * nothing at all — which showed up as the program cards being missing one
      * run in three.
      */
-    const tagline = smokeDepartment === 'Audit' ? 'Audit, assurance and financial review' : smokeDepartment === 'IT' ? 'Systems, accounts and support' : 'People, attendance and announcements'
+    const tagline = smokeDepartment === 'Audit' ? 'Audit' : smokeDepartment === 'IT' ? 'IT' : 'HR'
     let onDepartment = false
     for (let attempt = 0; attempt < 4 && !onDepartment; attempt += 1) {
       await win.webContents.executeJavaScript(clickScript('.daily-department__open', tagline, 2000))

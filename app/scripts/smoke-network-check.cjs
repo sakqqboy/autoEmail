@@ -54,7 +54,7 @@ app.whenReady().then(async()=>{
   await run(`(()=>{const set=Object.getOwnPropertyDescriptor(HTMLInputElement.prototype,'value').set;for(const [selector,value] of [['input[autocomplete=username]','MONITOR'],['input[autocomplete=current-password]','local-smoke-only']]){const e=document.querySelector(selector);set.call(e,value);e.dispatchEvent(new Event('input',{bubbles:true}))}})()`)
   await pause(100);await run("document.querySelector('input[autocomplete=username]').closest('form').requestSubmit()")
   await wait("!!document.querySelector('.daily-department__open')")
-  await run("[...document.querySelectorAll('.daily-department__open')].find(e=>e.textContent.includes('Systems, accounts and support')).click()")
+  await run("[...document.querySelectorAll('.daily-department__open')].find(e=>e.textContent.includes('IT')).click()")
   await wait("[...document.querySelectorAll('.program-card')].some(e=>e.textContent.includes('Network Monitor'))")
   await run("[...document.querySelectorAll('.program-card')].find(e=>e.textContent.includes('Network Monitor')).click()")
   await wait("!!document.querySelector('#network-device-8')")

@@ -47,9 +47,10 @@ function amount(value: number | null): string {
   return value === null ? '—' : NUMBER_FORMAT.format(value)
 }
 
-export function EmployeeProfileDialog({ subject, onClose }: {
+export function EmployeeProfileDialog({ subject, onClose, section }: {
   subject: EmployeeProfileSubject
   onClose: () => void
+  section?: 'attendance' | 'leave'
 }): React.JSX.Element {
   const dialog = useRef<HTMLDialogElement>(null)
   const [month, setMonth] = useState(currentMonth)
@@ -62,6 +63,9 @@ export function EmployeeProfileDialog({ subject, onClose }: {
   const [attendanceLoading, setAttendanceLoading] = useState(true)
   const [attendanceError, setAttendanceError] = useState('')
   const [refresh, setRefresh] = useState(0)
+  const showLeave = section !== 'attendance'
+  const showAttendance = section !== 'leave'
+  const showLeaveRecords = showLeave && (section === 'leave' || selectedLeave !== null)
 
   useEffect(() => {
     dialog.current?.showModal()
@@ -69,6 +73,7 @@ export function EmployeeProfileDialog({ subject, onClose }: {
   }, [])
 
   useEffect(() => {
+    if (!showLeave) return
     let active = true
     setLeave(null)
     setLeaveError('')
@@ -80,9 +85,10 @@ export function EmployeeProfileDialog({ subject, onClose }: {
       if (active) { setLeave([]); setLeaveError('Leave balances could not be loaded from TCG Workspace.') }
     })
     return () => { active = false }
-  }, [subject.id, refresh])
+  }, [showLeave, subject.id, refresh])
 
   useEffect(() => {
+    if (!showAttendance) return
     let active = true
     setAttendanceLoading(true)
     setAttendanceError('')
@@ -96,10 +102,10 @@ export function EmployeeProfileDialog({ subject, onClose }: {
       if (active) { setAttendanceError('Attendance could not be loaded from the finger scanner.'); setAttendanceLoading(false) }
     })
     return () => { active = false }
-  }, [subject.id, month, refresh])
+  }, [showAttendance, subject.id, month, refresh])
 
   useEffect(() => {
-    if (!selectedLeave) return
+    if (!showLeaveRecords) return
     let active = true
     setRecords(null); setRecordsError('')
     void window.api.profile.leaveRecords(subject.id).then((result) => {
@@ -108,8 +114,10 @@ export function EmployeeProfileDialog({ subject, onClose }: {
       else { setRecords([]); setRecordsError(result.error.detail || result.error.message) }
     }).catch(() => { if (active) { setRecords([]); setRecordsError('Leave records could not be loaded from TCG Workspace.') } })
     return () => { active = false }
-  }, [subject.id, selectedLeave?.code, refresh])
-  const selectedRecords = records?.filter((item) => [selectedLeave?.code, selectedLeave?.name].some((key) => key?.trim().toLowerCase() === item.type.trim().toLowerCase())) ?? []
+  }, [showLeaveRecords, subject.id, refresh])
+  const visibleRecords = selectedLeave
+    ? records?.filter((item) => [selectedLeave.code, selectedLeave.name].some((key) => key.trim().toLowerCase() === item.type.trim().toLowerCase())) ?? []
+    : records ?? []
 
   const fields = [
     ['Employee ID', subject.employeeCode], ['Nickname', subject.nickname], ['Email', subject.email],
@@ -124,19 +132,19 @@ export function EmployeeProfileDialog({ subject, onClose }: {
     <div className="employee-profile-dialog__surface">
       <header className="employee-profile-dialog__head">
         <div className="employee-profile-dialog__avatar" aria-hidden><EmployeePhoto id={subject.id} fallback={<UserRound size={30} />} /></div>
-        <div><span>EMPLOYEE PROFILE</span><h2 id="employee-profile-title">{subject.name}</h2>
+        <div><span>{section === 'attendance' ? 'MY ATTENDANCE' : section === 'leave' ? 'MY LEAVE' : 'EMPLOYEE PROFILE'}</span><h2 id="employee-profile-title">{subject.name}</h2>
           <p>{[subject.position, subject.department].filter(Boolean).join(' · ') || 'TCG Workspace'}</p></div>
         <button type="button" className="employee-profile-dialog__close" aria-label="Close profile" onClick={onClose}><X size={20} /></button>
       </header>
 
       <div className="employee-profile-dialog__body">
-        <section className="employee-profile-dialog__section" aria-labelledby="employee-profile-basic">
+        {!section && <section className="employee-profile-dialog__section" aria-labelledby="employee-profile-basic">
           <h3 id="employee-profile-basic">Basic information</h3>
           <div className="employee-profile-dialog__facts">{fields.map(([label, value]) =>
             <div key={label}><span>{label}</span><strong>{value}</strong></div>)}</div>
-        </section>
+        </section>}
 
-        <section className="employee-profile-dialog__section" aria-labelledby="employee-profile-leave">
+        {showLeave && <section className="employee-profile-dialog__section" aria-labelledby="employee-profile-leave">
           <div className="employee-profile-dialog__section-head"><div><h3 id="employee-profile-leave">Current leave balance</h3>
             <p>Live balance from TCG Workspace · days</p></div>
             <button type="button" aria-label="Refresh profile data" title="Refresh profile data" onClick={() => setRefresh((value) => value + 1)}><RefreshCw size={16} /></button>
@@ -152,19 +160,19 @@ export function EmployeeProfileDialog({ subject, onClose }: {
                   <p>{amount(item.used)} used · {amount(item.quota)} allowance</p>
                 <span className="employee-profile-dialog__leave-link">View leave details →</span>
                 </button>)}</div>}
-          {selectedLeave ? <section className="employee-profile-dialog__leave-details" aria-label={`${selectedLeave.name} details`}>
-            <div className="employee-profile-dialog__section-head"><h3>{selectedLeave.name} · Leave records</h3>
-              <button type="button" aria-label="Close leave details" onClick={() => setSelectedLeave(null)}><X size={16} /></button></div>
+          {showLeaveRecords ? <section className="employee-profile-dialog__leave-details" aria-label={selectedLeave ? `${selectedLeave.name} details` : 'Leave records'}>
+            <div className="employee-profile-dialog__section-head"><h3>{selectedLeave ? `${selectedLeave.name} · Leave records` : 'Leave records'}</h3>
+              {selectedLeave && <button type="button" aria-label={section === 'leave' ? 'Clear leave type filter' : 'Close leave details'} onClick={() => setSelectedLeave(null)}><X size={16} /></button>}</div>
             {recordsError ? <p role="alert" className="employee-profile-dialog__state is-error">{recordsError}</p>
               : records === null ? <p className="employee-profile-dialog__state">Loading leave records…</p>
-                : selectedRecords.length === 0 ? <p className="employee-profile-dialog__state">No leave records for this type.</p>
-                  : <div className="employee-profile-dialog__table-wrap"><table><thead><tr><th>Start date</th><th>End date</th><th>Days</th><th>Reason</th><th>Status</th></tr></thead>
-                    <tbody>{selectedRecords.map((item) => <tr key={item.id}><td>{item.startDate || '—'}</td><td>{item.endDate || '—'}</td>
+                : visibleRecords.length === 0 ? <p className="employee-profile-dialog__state">{selectedLeave ? 'No leave records for this type.' : 'No leave records available.'}</p>
+                  : <div className="employee-profile-dialog__table-wrap"><table><thead><tr>{!selectedLeave && <th>Type</th>}<th>Start date</th><th>End date</th><th>Days</th><th>Reason</th><th>Status</th></tr></thead>
+                    <tbody>{visibleRecords.map((item) => <tr key={item.id}>{!selectedLeave && <td>{item.type || '—'}</td>}<td>{item.startDate || '—'}</td><td>{item.endDate || '—'}</td>
                       <td>{amount(item.days)}</td><td className="employee-profile-dialog__reason">{item.reason || 'Not specified'}</td><td>{item.status || '—'}</td></tr>)}</tbody></table></div>}
           </section> : null}
-        </section>
+        </section>}
 
-        <section className="employee-profile-dialog__section" aria-labelledby="employee-profile-attendance">
+        {showAttendance && <section className="employee-profile-dialog__section" aria-labelledby="employee-profile-attendance">
           <div className="employee-profile-dialog__section-head"><div><h3 id="employee-profile-attendance">Attendance</h3>
             <p>First and last scan from the finger scanner · hours show the scan span</p></div>
             <div className="employee-profile-dialog__month">
@@ -191,7 +199,7 @@ export function EmployeeProfileDialog({ subject, onClose }: {
                       <td><span className={`employee-profile-dialog__status is-${presentation.tone}`}>{presentation.label}</span></td></tr>
                   })}</tbody>
                 </table></div>}
-        </section>
+        </section>}
       </div>
     </div>
   </dialog>

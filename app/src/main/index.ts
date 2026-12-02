@@ -49,11 +49,14 @@ if (app.isPackaged) {
 }
 // Acquire the same Electron instance lock before restoring either edition's profile.
 const primaryInstance = app.requestSingleInstanceLock()
-app.setPath('userData', localProfile ? join(app.getPath('appData'), 'tcf-connect-local') : defaultProfile)
+// The source launcher previously used a development database. Give its central
+// viewer a clean profile so old drafts and directory caches never seed Production.
+const profileName = isDev ? 'tcf-connect-local-central' : 'tcf-connect-local'
+app.setPath('userData', localProfile ? join(app.getPath('appData'), profileName) : defaultProfile)
 if (localProfile) {
   process.env['TCF_CONNECT_LOCAL_PROFILE'] = '1'
 }
-process.env['TCF_CONNECT_API_URL'] = isDev ? 'http://127.0.0.1:9060/api/v1' : PRODUCTION_ASSET_API_URL
+process.env['TCF_CONNECT_API_URL'] = PRODUCTION_ASSET_API_URL
 
 function createWindow(): BrowserWindow {
   const window = new BrowserWindow({

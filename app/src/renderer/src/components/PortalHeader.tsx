@@ -10,7 +10,7 @@ import { ChevronDown, LogOut, Mail, ShieldCheck, Settings, SlidersHorizontal, Vo
 import { PRESENCE_OPTIONS, type PresenceStatus } from '@shared/presence'
 import {useProfilePresence} from '@renderer/state/profilePresence'
 import type { ConfigurationReminder } from '@shared/configurationReminders'
-import brandInfinity from '@renderer/assets/portal/tcf-connect-infinity.png'
+import { ConnectBrand } from '@renderer/components/ConnectBrand'
 import { GoldIcon } from '@renderer/components/GoldIcon'
 import { useChat } from '@renderer/state/chat'
 import { SoundSettingsDialog } from '@renderer/components/SoundSettingsDialog'
@@ -96,9 +96,8 @@ export function PortalHeader(): React.JSX.Element {
   return <>
     <header className="portal-header">
       <div className="portal-header__inner">
-        <button type="button" className="portal-header__brand" onClick={goHome} aria-label="TCF Connect home">
-          <img src={brandInfinity} alt="" draggable={false} />
-          <span><b>TCF</b> Connect</span>
+        <button type="button" className="connect-brand-link portal-header__brand" onClick={goHome} aria-label="TCF Connect home">
+          <ConnectBrand />
         </button>
         <div className="portal-header__account home-account">
           <button className="home-notifications" aria-label={chatLabel} onClick={() => showChat()}>

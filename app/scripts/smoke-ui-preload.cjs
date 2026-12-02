@@ -107,6 +107,18 @@ const ROWS = [
 // as the one IT person in the set.
 const VIEWER_IT = process.env.SMOKE_VIEWER === 'it'
 let SMOKE_PRESENCE = 'online'
+const rankedHome = process.env.SMOKE_HOME_RANKED === '1'
+const lastUsedAt = '2026-11-01T08:00:00.000Z'
+let workspaceHome = {
+  data: { favorites: [], programUsage: rankedHome ? {
+    'it-issue-report': { count: 99, lastUsedAt },
+    'attendance-mail-sender': { count: 12, lastUsedAt },
+    'time-attendance': { count: 7, lastUsedAt },
+    'employee-directory': { count: 5, lastUsedAt }
+  } : {}, drafts: [], tasks: [] },
+  rowVersion: rankedHome ? 1 : 0,
+  updatedAt: rankedHome ? lastUsedAt : null
+}
 let SMOKE_COMPUTER_PICKED = false
 let SMOKE_COMPUTER_UNABLE = false
 const SMOKE_DISABLED_PROGRAMS = new Set()
@@ -402,7 +414,7 @@ contextBridge.exposeInMainWorld('api', {
           ]
         } }
       }
-      if (path === '/announcements/for-me') return { ok: true, value: process.env.SMOKE_NEW_STARTER === '1'
+      if (path === '/announcements/for-me') return { ok: true, value: process.env.SMOKE_NEW_STARTER === '1' || rankedHome
         ? [{ id: 41, title: 'Department team update', body: 'Please review the updated team schedule.',
           postedAt: new Date().toISOString(), startsAt: new Date(Date.now() - 60_000).toISOString(),
           endsAt: new Date(Date.now() + 86_400_000).toISOString(), allDepartments: true,
@@ -419,11 +431,8 @@ contextBridge.exposeInMainWorld('api', {
         } }
       }
       if (path === '/workspace/home') {
-        return { ok: true, value: {
-          data: { favorites: [], programUsage: {}, drafts: [], tasks: [] },
-          rowVersion: method === 'PUT' ? 1 : 0,
-          updatedAt: method === 'PUT' ? new Date().toISOString() : null
-        } }
+        if (method === 'PUT') workspaceHome = { data: body, rowVersion: workspaceHome.rowVersion + 1, updatedAt: new Date().toISOString() }
+        return { ok: true, value: workspaceHome }
       }
       if (path === '/configuration-reminders' || path === '/configuration-reminders/for-me') {
         return { ok: true, value: [] }

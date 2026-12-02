@@ -1,12 +1,12 @@
 import { requireOfficeFile } from '../network-monitor/office-target'
 import { requireProgramAccess } from '../auth/program-access'
-import { app, BrowserWindow, dialog, ipcMain } from 'electron'
+import { BrowserWindow, dialog, ipcMain } from 'electron'
 import { writeFile } from 'node:fs/promises'
 import type { IpcResult } from '../../shared/types'
 import type { TerminalSettings,TimeAttendancePage,TimeAttendanceState } from '../../shared/timeAttendance'
 import { attendanceQuery, attendanceToday, terminalRequest } from '../../shared/timeAttendance'
 import { requireSignedIn } from '../auth/session'
-import { requestFromRenderer } from '../api/tcf-asset'
+import { requestFromRenderer, usesProductionData } from '../api/tcf-asset'
 import { localDeviceRoute } from '../network-monitor/local-office-device'
 
 interface CentralTerminal extends TerminalSettings {id:string;supported:boolean;enabled:boolean;message:string|null}
@@ -63,7 +63,7 @@ export function registerTimeAttendanceHandlers():void {
     if(input!==undefined&&(typeof input!=='string'||!['tcf','iapf'].includes(input)))throw new Error('Invalid terminal selection.')
     const choices=await terminals(),target=await terminal(input as string|undefined,choices);current()
     const result=await requestFromRenderer<CentralState>({path:`${path(target)}/state`})
-    return {settings:settings(target),state:state(result,target),terminals:choices,readOnly:app.isPackaged}
+    return {settings:settings(target),state:state(result,target),terminals:choices,readOnly:usesProductionData()}
   })
   handle('time-attendance:records',async(_event,input,current)=>{
     const query=attendanceQuery(input),target=await terminal(query);current();sameEndpoint(query,target)
@@ -71,7 +71,7 @@ export function registerTimeAttendanceHandlers():void {
     return requestFromRenderer<TimeAttendancePage>({path:`${path(target)}/scans`,query:filters})
   })
   for(const channel of ['time-attendance:test','time-attendance:sync','time-attendance:start'])handle(channel,async(_event,input,current)=>{
-    if(app.isPackaged)throw new Error('This viewer reads attendance records saved on Production.')
+    if(usesProductionData())throw new Error('This viewer reads attendance records saved on Production.')
     await requireProgramAccess('time-attendance', true)
     const request=terminalRequest(input),target=await terminal(request);current();sameEndpoint(request,target)
     if(request.commKey!==undefined)throw new Error('Terminal credentials are managed on the central server.')

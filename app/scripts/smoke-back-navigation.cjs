@@ -32,7 +32,7 @@ app.whenReady().then(async()=>{
  try{
   await win.loadFile(join(process.env.PC_SETUP_BUNDLE||resolve(__dirname,'../out'),'renderer/index.html'))
   await wait("!!document.querySelector('.daily-department__open')")
-  await run("[...document.querySelectorAll('.daily-department__open')].find(e=>e.textContent.includes('Systems, accounts and support')).click()")
+  await run("[...document.querySelectorAll('.daily-department__open')].find(e=>e.textContent.includes('IT')).click()")
   await wait("!!document.querySelector('.department-page')")
   await check('department','.page__back','.page__badge','.page__inner')
   await open('people','employee-directory');await wait("!!document.querySelector('.directory-title-artwork')")

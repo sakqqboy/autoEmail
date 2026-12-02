@@ -11,7 +11,7 @@ import type {
 } from '../../shared/organization'
 import type { IpcResult } from '../../shared/types'
 import type { WorkforcePresenceSummary } from '../../shared/workforcePresence'
-import { assetApiUrl, isCentralAssetApiConfigured, requestFromRenderer } from '../api/tcf-asset'
+import { assetApiUrl, isCentralAssetApiConfigured, requestFromRenderer, usesProductionData } from '../api/tcf-asset'
 import { readWorkforcePresence } from '../attendance/workforce-presence'
 import { readSession, requireAccessToken, requireSignedIn } from '../auth/session'
 import { watchLocalPresence } from '../attendance/local-presence-events'
@@ -33,7 +33,7 @@ export function registerOrganizationHandlers(): void {
     if(enabled!==true)return
     try{
       requireSignedIn()
-      const unwatch=watchLocalPresence({local:!app.isPackaged&&process.env['TCF_CONNECT_LOCAL_PROFILE']==='1',baseUrl:assetApiUrl(),
+      const unwatch=watchLocalPresence({local:!usesProductionData()&&process.env['TCF_CONNECT_LOCAL_PROFILE']==='1',baseUrl:assetApiUrl(),
         owner:()=>readSession()?.user.id??'',token:requireAccessToken,version:app.getVersion(),
         changed:()=>{if(!event.sender.isDestroyed())event.sender.send('organization:presence-changed')}
       })

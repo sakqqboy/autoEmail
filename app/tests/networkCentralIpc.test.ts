@@ -16,6 +16,7 @@ vi.mock('../src/main/network-monitor/manage-proxy',()=>({createNetworkManagement
 vi.mock('../src/main/api/tcf-asset',()=>({
   AssetApiError:class extends Error {},
   assetApiUrl:()=>scope.apiUrl,
+  usesProductionData:()=>scope.packaged,
   getMe:async()=>({department:{portalDepartment:scope.department}}),
   requestFromRenderer:async(request:{path:string})=>request.path==='/app-control'?{disabled:[],enabled:[],canManage:scope.department==='it',access:{'network-monitor':scope.department==='it'?'manage':'none'}}:scope.api(request)
 }))

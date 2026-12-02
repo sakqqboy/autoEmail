@@ -80,8 +80,10 @@ export function serverCollection({settings,routeOptions,hostname=os.hostname,int
         if(!source)throw Error('Waiting for physical office LAN.')
         const settings=server.id==='tcf-nas'?{...configured[server.id],addresses:['192.168.1.128','192.168.1.129'].filter(ip=>config.devices.some(d=>d.enabled&&d.ip===ip))}:configured[server.id]
         if(settings?.addresses?.some(ip=>officeSource(ip,links,table,options)!==source))throw Error('NAS interfaces require the same physical LAN.')
-        const reading=validateReading(await read(server,settings,source),server.id)
+        const result=await read(server,settings,source)
+        const reading=validateReading(result,server.id)
         if(officeSource(server.ip,interfaces(),await readRoutes(),options)!==source)throw Error('Office route changed during read.')
+        if(server.id==='tcf-nas'&&settings.transport==='web'&&result.warning)errors.push(result.warning)
         servers.push({...reading,id:server.id,checkedAt:new Date(now()).toISOString()});failures.delete(server.id)
       }catch(error){
         const {auth,message}=readerFailure(error)
